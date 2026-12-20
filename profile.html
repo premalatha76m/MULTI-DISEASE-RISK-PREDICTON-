@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="{{ 'ta' if current_language == 'Tamil' else 'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ t.get('my_profile', 'My Profile') }} -
+        Multi Disease Prediction System
+    </title>
+
+    <style>
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(59, 130, 246, 0.15),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    rgba(139, 92, 246, 0.15),
+                    transparent 35%
+                ),
+                #07111f;
+
+            color: #f8fafc;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+            width: 100%;
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 12px 6%;
+
+            background: rgba(7, 17, 31, 0.96);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            backdrop-filter: blur(15px);
+        }
+
+
+        /* =====================================================
+           BRAND
+        ===================================================== */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            flex-shrink: 0;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            font-size: 21px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(37, 99, 235, 0.30);
+        }
+
+        .brand-text h2 {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-text span {
+            display: block;
+            margin-top: 2px;
+
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-links a {
+            padding: 9px 12px;
+
+            border-radius: 9px;
+
+            color: #cbd5e1;
+            font-size: 13px;
+
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .nav-links a.active {
+            color: white;
+
+            background:
+                rgba(37, 99, 235, 0.18);
+
+            border:
+                1px solid rgba(59, 130, 246, 0.25);
+        }
+
+
+        /* =====================================================
+           LANGUAGE
+        ===================================================== */
+
+        .language-box {
+            margin-left: 8px;
+        }
+
+        .language-box select {
+            padding: 8px 11px;
+
+            border-radius: 9px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.12);
+
+            background: #101c2d;
+            color: #e2e8f0;
+
+            outline: none;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+        .language-box select:focus {
+            border-color: #3b82f6;
+        }
+
+
+        /* =====================================================
+           MOBILE MENU BUTTON
+        ===================================================== */
+
+        .menu-button {
+            display: none;
+
+            border: none;
+            background: transparent;
+
+            color: white;
+
+            font-size: 26px;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           MOBILE NAV
+        ===================================================== */
+
+        .nav-links.mobile-open {
+            display: flex;
+
+            position: absolute;
+
+            top: 72px;
+            right: 4%;
+
+            flex-direction: column;
+            align-items: stretch;
+
+            min-width: 220px;
+
+            padding: 14px;
+
+            background: #101c2d;
+
+            border-radius: 12px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .nav-links.mobile-open a {
+            display: block;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .container {
+            width: min(1100px, 92%);
+
+            margin:
+                45px auto 60px;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .small-title {
+            color: #60a5fa;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 8px;
+        }
+
+        .page-header h1 {
+            font-size:
+                clamp(28px, 4vw, 40px);
+
+            line-height: 1.2;
+
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #94a3b8;
+
+            max-width: 650px;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           FLASH MESSAGES
+        ===================================================== */
+
+        .flash-container {
+            margin-bottom: 22px;
+        }
+
+        .flash-message {
+            padding: 13px 16px;
+
+            border-radius: 11px;
+
+            margin-bottom: 10px;
+
+            font-size: 13px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .flash-message.success {
+            background:
+                rgba(34, 197, 94, 0.10);
+
+            color: #86efac;
+        }
+
+        .flash-message.danger {
+            background:
+                rgba(239, 68, 68, 0.10);
+
+            color: #fca5a5;
+        }
+
+        .flash-message.warning {
+            background:
+                rgba(245, 158, 11, 0.10);
+
+            color: #fcd34d;
+        }
+
+        .flash-message.info {
+            background:
+                rgba(59, 130, 246, 0.10);
+
+            color: #93c5fd;
+        }
+
+
+        /* =====================================================
+           PROFILE LAYOUT
+        ===================================================== */
+
+        .profile-layout {
+            display: grid;
+
+            grid-template-columns: 330px 1fr;
+
+            gap: 25px;
+
+            align-items: start;
+        }
+
+
+        /* =====================================================
+           PROFILE CARD
+        ===================================================== */
+
+        .profile-card {
+            background:
+                rgba(15, 29, 48, 0.88);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 22px;
+
+            padding: 30px;
+
+            text-align: center;
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.25);
+
+            backdrop-filter: blur(15px);
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+
+            margin:
+                0 auto 18px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white;
+
+            font-size: 38px;
+            font-weight: 700;
+
+            border:
+                5px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 15px 35px
+                rgba(37, 99, 235, 0.25);
+        }
+
+        .profile-card h2 {
+            font-size: 21px;
+            margin-bottom: 5px;
+        }
+
+        .email {
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+
+            word-break: break-word;
+        }
+
+
+        /* =====================================================
+           ACCOUNT STATUS
+        ===================================================== */
+
+        .account-status {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(34, 197, 94, 0.12);
+
+            color: #86efac;
+
+            border:
+                1px solid rgba(34, 197, 94, 0.20);
+
+            font-size: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+            box-shadow:
+                0 0 8px
+                rgba(34, 197, 94, 0.8);
+        }
+
+
+        /* =====================================================
+           PROFILE BUTTONS
+        ===================================================== */
+
+        .profile-actions {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .profile-btn {
+            width: 100%;
+
+            padding: 11px 15px;
+
+            border-radius: 10px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            background:
+                rgba(255, 255, 255, 0.04);
+
+            color: #e2e8f0;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            transition: 0.25s ease;
+        }
+
+        .profile-btn:hover {
+            background:
+                rgba(255, 255, 255, 0.09);
+
+            transform:
+                translateY(-1px);
+        }
+
+        .profile-btn.primary {
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            border-color: transparent;
+
+            color: white;
+        }
+
+        .profile-btn.logout {
+            color: #fca5a5;
+
+            border-color:
+                rgba(239, 68, 68, 0.18);
+        }
+
+        .profile-btn.logout:hover {
+            background:
+                rgba(239, 68, 68, 0.10);
+        }
+
+
+        /* =====================================================
+           CONTENT AREA
+        ===================================================== */
+
+        .content-area {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 22px;
+        }
+
+
+        /* =====================================================
+           INFORMATION CARD
+        ===================================================== */
+
+        .info-card {
+            background:
+                rgba(15, 29, 48, 0.88);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 20px;
+
+            padding: 27px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.20);
+        }
+
+        .card-heading {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 22px;
+        }
+
+        .heading-icon {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background:
+                rgba(59, 130, 246, 0.12);
+
+            border:
+                1px solid rgba(59, 130, 246, 0.15);
+
+            font-size: 17px;
+        }
+
+        .card-heading h3 {
+            font-size: 17px;
+        }
+
+        .card-heading p {
+            color: #64748b;
+
+            font-size: 11px;
+
+            margin-top: 3px;
+        }
+
+
+        /* =====================================================
+           INFORMATION GRID
+        ===================================================== */
+
+        .info-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 16px;
+        }
+
+        .info-item {
+            padding: 16px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(255, 255, 255, 0.035);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .info-label {
+            display: block;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            color: #e2e8f0;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            word-break: break-word;
+        }
+
+
+        /* =====================================================
+           STATISTICS
+        ===================================================== */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 14px;
+        }
+
+        .stat-box {
+            padding: 20px 15px;
+
+            text-align: center;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255, 255, 255, 0.035);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.06);
+
+            transition: 0.25s ease;
+        }
+
+        .stat-box:hover {
+            transform:
+                translateY(-3px);
+
+            background:
+                rgba(255, 255, 255, 0.055);
+        }
+
+        .stat-icon {
+            font-size: 23px;
+
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            font-size: 25px;
+
+            font-weight: 700;
+
+            color: white;
+
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           SECURITY
+        ===================================================== */
+
+        .security-note {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 13px;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(59, 130, 246, 0.07);
+
+            border:
+                1px solid rgba(59, 130, 246, 0.13);
+        }
+
+        .security-note-icon {
+            font-size: 20px;
+        }
+
+        .security-note strong {
+            display: block;
+
+            color: #dbeafe;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+        }
+
+        .security-note p {
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            text-align: center;
+
+            padding:
+                25px 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.06);
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: #94a3b8;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .nav-links a {
+                display: none;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                max-width: 500px;
+
+                width: 100%;
+
+                margin: auto;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding:
+                    12px 4%;
+            }
+
+            .brand-text h2 {
+                font-size: 14px;
+            }
+
+            .brand-text span {
+                display: none;
+            }
+
+            .container {
+                width: 92%;
+
+                margin-top: 30px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-card {
+                padding: 20px;
+            }
+
+            .profile-card {
+                padding: 24px 18px;
+            }
+
+            .language-box select {
+                padding:
+                    7px 8px;
+
+                font-size: 11px;
+            }
+        }
+
+
+        @media (max-width: 450px) {
+
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+
+                font-size: 18px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .card-heading {
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+    ===================================================== -->
+
+    <nav class="navbar">
+
+        <a href="{{ url_for('dashboard') }}" class="brand">
+
+            <div class="brand-icon">
+                🧬
+            </div>
+
+            <div class="brand-text">
+
+                <h2>
+                    Multi Disease Prediction
+                </h2>
+
+                <span>
+                    AI-Based Health Analysis
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="{{ url_for('dashboard') }}">
+                {{ t.get('dashboard', 'Dashboard') }}
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                {{ t.get('history', 'History') }}
+            </a>
+
+            <a href="{{ url_for('statistics') }}">
+                {{ t.get('statistics', 'Statistics') }}
+            </a>
+
+            <a href="{{ url_for('profile') }}" class="active">
+                {{ t.get('profile', 'Profile') }}
+            </a>
+
+            <a href="{{ url_for('settings') }}">
+                {{ t.get('settings', 'Settings') }}
+            </a>
+
+
+            <!-- LANGUAGE -->
+
+            <div class="language-box">
+
+                <form
+                    action="{{ url_for('set_language') }}"
+                    method="POST"
+                >
+
+                    <select
+                        name="language"
+                        onchange="this.form.submit()"
+                        aria-label="Select Language"
+                    >
+
+                        <option
+                            value="English"
+                            {% if current_language == 'English' %}
+                                selected
+                            {% endif %}
+                        >
+                            English
+                        </option>
+
+                        <option
+                            value="Tamil"
+                            {% if current_language == 'Tamil' %}
+                                selected
+                            {% endif %}
+                        >
+                            தமிழ்
+                        </option>
+
+                    </select>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="menu-button"
+            onclick="toggleMenu()"
+            aria-label="Open menu"
+        >
+            ☰
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="container">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div class="small-title">
+                {{ t.get('account', 'Account') }}
+            </div>
+
+            <h1>
+                {{ t.get('my_profile', 'My Profile') }}
+            </h1>
+
+            <p>
+                {{ t.get(
+                    'profile_description',
+                    'View your account information and prediction activity.'
+                ) }}
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             FLASH MESSAGES
+        ================================================= -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =================================================
+             PROFILE LAYOUT
+        ================================================= -->
+
+        <div class="profile-layout">
+
+
+            <!-- LEFT PROFILE CARD -->
+
+            <section class="profile-card">
+
+                <div class="avatar">
+
+                    {% if user_name %}
+                        {{ user_name[0]|upper }}
+                    {% else %}
+                        U
+                    {% endif %}
+
+                </div>
+
+
+                <h2>
+                    {{ user_name|default('User', true) }}
+                </h2>
+
+
+                <div class="email">
+                    {{ user_email|default('Email not available', true) }}
+                </div>
+
+
+                <div class="account-status">
+
+                    <span class="status-dot"></span>
+
+                    {{ t.get(
+                        'active_account',
+                        'Active Account'
+                    ) }}
+
+                </div>
+
+
+                <div class="profile-actions">
+
+                    <a
+                        href="{{ url_for('settings') }}"
+                        class="profile-btn primary"
+                    >
+                        ⚙️
+                        {{ t.get(
+                            'account_settings',
+                            'Account Settings'
+                        ) }}
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('history') }}"
+                        class="profile-btn"
+                    >
+                        📋
+                        {{ t.get(
+                            'view_history',
+                            'View Prediction History'
+                        ) }}
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('statistics') }}"
+                        class="profile-btn"
+                    >
+                        📊
+                        {{ t.get(
+                            'view_statistics',
+                            'View Statistics'
+                        ) }}
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('logout') }}"
+                        class="profile-btn logout"
+                        onclick="return confirmLogout();"
+                    >
+                        🚪
+                        {{ t.get('logout', 'Logout') }}
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT CONTENT -->
+
+            <section class="content-area">
+
+
+                <!-- ACCOUNT INFORMATION -->
+
+                <div class="info-card">
+
+                    <div class="card-heading">
+
+                        <div class="heading-icon">
+                            👤
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                {{ t.get(
+                                    'account_information',
+                                    'Account Information'
+                                ) }}
+                            </h3>
+
+                            <p>
+                                {{ t.get(
+                                    'personal_details',
+                                    'Your registered account details'
+                                ) }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-grid">
+
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                {{ t.get(
+                                    'full_name',
+                                    'Full Name'
+                                ) }}
+                            </span>
+
+                            <div class="info-value">
+                                {{ user_name|default(
+                                    'Not available',
+                                    true
+                                ) }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                {{ t.get(
+                                    'email',
+                                    'Email Address'
+                                ) }}
+                            </span>
+
+                            <div class="info-value">
+                                {{ user_email|default(
+                                    'Not available',
+                                    true
+                                ) }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                {{ t.get(
+                                    'user_id',
+                                    'User ID'
+                                ) }}
+                            </span>
+
+                            <div class="info-value">
+
+                                {% if user_id %}
+                                    #{{ user_id }}
+                                {% else %}
+                                    Not available
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                {{ t.get(
+                                    'language',
+                                    'Language'
+                                ) }}
+                            </span>
+
+                            <div class="info-value">
+
+                                {% if current_language == 'Tamil' %}
+                                    தமிழ்
+                                {% else %}
+                                    English
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                {{ t.get(
+                                    'member_since',
+                                    'Member Since'
+                                ) }}
+                            </span>
+
+                            <div class="info-value">
+                                {{ created_at|default(
+                                    'Not available',
+                                    true
+                                ) }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                {{ t.get(
+                                    'account_status',
+                                    'Account Status'
+                                ) }}
+                            </span>
+
+                            <div class="info-value">
+                                {{ t.get(
+                                    'active',
+                                    'Active'
+                                ) }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PREDICTION ACTIVITY -->
+
+                <div class="info-card">
+
+                    <div class="card-heading">
+
+                        <div class="heading-icon">
+                            📊
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                {{ t.get(
+                                    'prediction_activity',
+                                    'Prediction Activity'
+                                ) }}
+                            </h3>
+
+                            <p>
+                                {{ t.get(
+                                    'prediction_activity_desc',
+                                    'Overview of your disease prediction activity'
+                                ) }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stats-grid">
+
+
+                        <div class="stat-box">
+
+                            <div class="stat-icon">
+                                🔬
+                            </div>
+
+                            <div class="stat-number">
+                                {{ total_predictions|default(0, true) }}
+                            </div>
+
+                            <div class="stat-label">
+                                {{ t.get(
+                                    'total_predictions',
+                                    'Total Predictions'
+                                ) }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-box">
+
+                            <div class="stat-icon">
+                                🩸
+                            </div>
+
+                            <div class="stat-number">
+                                {{ diabetes_count|default(0, true) }}
+                            </div>
+
+                            <div class="stat-label">
+                                {{ t.get(
+                                    'diabetes_predictions',
+                                    'Diabetes'
+                                ) }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-box">
+
+                            <div class="stat-icon">
+                                ❤️
+                            </div>
+
+                            <div class="stat-number">
+                                {{ heart_count|default(0, true) }}
+                            </div>
+
+                            <div class="stat-label">
+                                {{ t.get(
+                                    'heart_predictions',
+                                    'Heart Disease'
+                                ) }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-box">
+
+                            <div class="stat-icon">
+                                🎗️
+                            </div>
+
+                            <div class="stat-number">
+                                {{ cancer_count|default(0, true) }}
+                            </div>
+
+                            <div class="stat-label">
+                                {{ t.get(
+                                    'cancer_predictions',
+                                    'Breast Cancer'
+                                ) }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-box">
+
+                            <div class="stat-icon">
+                                📅
+                            </div>
+
+                            <div class="stat-number">
+                                {{ recent_predictions|default(0, true) }}
+                            </div>
+
+                            <div class="stat-label">
+                                {{ t.get(
+                                    'recent_predictions',
+                                    'Recent Predictions'
+                                ) }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-box">
+
+                            <div class="stat-icon">
+                                🌐
+                            </div>
+
+                            <div class="stat-number">
+
+                                {% if current_language == 'Tamil' %}
+                                    TA
+                                {% else %}
+                                    EN
+                                {% endif %}
+
+                            </div>
+
+                            <div class="stat-label">
+                                {{ t.get(
+                                    'selected_language',
+                                    'Selected Language'
+                                ) }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY -->
+
+                <div class="info-card">
+
+                    <div class="card-heading">
+
+                        <div class="heading-icon">
+                            🔐
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                {{ t.get(
+                                    'security',
+                                    'Security & Privacy'
+                                ) }}
+                            </h3>
+
+                            <p>
+                                {{ t.get(
+                                    'security_desc',
+                                    'Information about your account security'
+                                ) }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-note">
+
+                        <div class="security-note-icon">
+                            🛡️
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                {{ t.get(
+                                    'password_security',
+                                    'Password Protected Account'
+                                ) }}
+                            </strong>
+
+                            <p>
+                                {{ t.get(
+                                    'security_message',
+                                    'Your password is stored using secure password hashing. Prediction records are associated with your account.'
+                                ) }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        <strong>
+            Multi Disease Prediction System
+        </strong>
+
+        <br>
+
+        {{ t.get(
+            'footer_text',
+            'AI-assisted disease risk prediction for educational and research purposes.'
+        ) }}
+
+        <br><br>
+
+        © 2026 Multi Disease Prediction System
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        function confirmLogout() {
+            return window.confirm(
+                "Are you sure you want to logout?"
+            );
+        }
+
+
+        function toggleMenu() {
+
+            const navLinks =
+                document.getElementById("navLinks");
+
+            navLinks.classList.toggle("mobile-open");
+        }
+
+
+        document.addEventListener(
+            "click",
+            function (event) {
+
+                const navLinks =
+                    document.getElementById("navLinks");
+
+                const menuButton =
+                    document.querySelector(".menu-button");
+
+                if (
+                    !navLinks.contains(event.target) &&
+                    !menuButton.contains(event.target)
+                ) {
+                    navLinks.classList.remove(
+                        "mobile-open"
+                    );
+                }
+
+            }
+        );
+
+
+        window.setTimeout(
+            function () {
+
+                const messages =
+                    document.querySelectorAll(
+                        ".flash-message"
+                    );
+
+                messages.forEach(
+                    function (message) {
+
+                        message.style.transition =
+                            "opacity 0.5s ease";
+
+                        message.style.opacity = "0";
+
+                        window.setTimeout(
+                            function () {
+                                message.remove();
+                            },
+                            500
+                        );
+
+                    }
+                );
+
+            },
+            5000
+        );
+
+    </script>
+
+</body>
+
+</html>

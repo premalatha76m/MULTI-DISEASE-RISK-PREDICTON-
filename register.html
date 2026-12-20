@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="{{ 'ta' if current_language == 'Tamil' else 'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="{% if current_language == 'Tamil' %}பல நோய் கணிப்பு அமைப்பில் கணக்கை உருவாக்கவும்{% else %}Create an account for Multi Disease Prediction System{% endif %}"
+    >
+
+    <title>
+        {% if current_language == 'Tamil' %}
+            கணக்கு உருவாக்கவும் | பல நோய் கணிப்பு அமைப்பு
+        {% else %}
+            Create Account | Multi Disease Prediction System
+        {% endif %}
+    </title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(
+                135deg,
+                #dbeafe,
+                #e0f2fe,
+                #dcfce7
+            );
+            color: #212529;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .top-navbar {
+            background: linear-gradient(
+                135deg,
+                #0d6efd,
+                #084298
+            );
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .brand {
+            color: #ffffff;
+            font-size: 1.12rem;
+            font-weight: 700;
+        }
+
+        .brand:hover {
+            color: #ffffff;
+        }
+
+        .brand-icon {
+            margin-right: 8px;
+            font-size: 1.35rem;
+        }
+
+        /* ================= MAIN ================= */
+
+        .register-section {
+            min-height: calc(100vh - 145px);
+            display: flex;
+            align-items: center;
+            padding: 45px 15px;
+        }
+
+        /* ================= CARD ================= */
+
+        .register-card {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 55px rgba(15, 23, 42, 0.18);
+        }
+
+        /* ================= HEADER ================= */
+
+        .register-header {
+            background: linear-gradient(
+                135deg,
+                #198754,
+                #157347
+            );
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 20px;
+        }
+
+        .register-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.16);
+            border: 2px solid rgba(255, 255, 255, 0.30);
+            font-size: 28px;
+        }
+
+        .register-header h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin: 0 0 7px;
+        }
+
+        .register-header p {
+            margin: 0;
+            font-size: 0.88rem;
+            opacity: 0.92;
+        }
+
+        /* ================= BODY ================= */
+
+        .register-body {
+            padding: 35px;
+        }
+
+        /* ================= FLASH ================= */
+
+        .alert {
+            border: none;
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #343a40;
+            margin-bottom: 8px;
+        }
+
+        .form-label i {
+            color: #198754;
+            margin-right: 5px;
+        }
+
+        .input-group {
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        .input-group-text {
+            min-width: 48px;
+            justify-content: center;
+            background: #f1f5f9;
+            border-color: #dee2e6;
+            color: #6c757d;
+        }
+
+        .form-control {
+            min-height: 48px;
+            border-color: #dee2e6;
+            font-size: 0.88rem;
+        }
+
+        .form-control:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: #adb5bd;
+        }
+
+        /* ================= PASSWORD BUTTON ================= */
+
+        .password-toggle {
+            min-width: 50px;
+            background: #ffffff;
+            border-color: #dee2e6;
+            color: #6c757d;
+        }
+
+        .password-toggle:hover {
+            background: #f8f9fa;
+            color: #198754;
+        }
+
+        /* ================= PASSWORD HELP ================= */
+
+        .password-help {
+            margin-top: 6px;
+            color: #6c757d;
+            font-size: 0.76rem;
+        }
+
+        /* ================= REGISTER BUTTON ================= */
+
+        .register-btn {
+            width: 100%;
+            min-height: 50px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(
+                135deg,
+                #198754,
+                #157347
+            );
+            color: #ffffff;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .register-btn:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(25, 135, 84, 0.25);
+        }
+
+        /* ================= LINKS ================= */
+
+        .account-text {
+            color: #6c757d;
+            font-size: 0.86rem;
+        }
+
+        .login-link {
+            color: #198754;
+            font-weight: 700;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        .home-link {
+            color: #6c757d;
+            font-size: 0.82rem;
+        }
+
+        .home-link:hover {
+            color: #198754;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .register-footer {
+            text-align: center;
+            background: #111827;
+            color: #ffffff;
+            padding: 20px 15px;
+            font-size: 0.78rem;
+        }
+
+        .register-footer small {
+            color: #9ca3af;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 576px) {
+
+            .register-section {
+                padding: 25px 12px;
+            }
+
+            .register-body {
+                padding: 25px 20px;
+            }
+
+            .register-header {
+                padding: 27px 15px;
+            }
+
+            .register-header h1 {
+                font-size: 1.4rem;
+            }
+
+            .register-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 23px;
+            }
+
+            .brand {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="top-navbar">
+        <div class="container">
+
+            <a
+                href="{{ url_for('index') }}"
+                class="brand"
+            >
+                <i class="fa-solid fa-heart-pulse brand-icon"></i>
+
+                {% if current_language == 'Tamil' %}
+                    பல நோய் கணிப்பு அமைப்பு
+                {% else %}
+                    Multi Disease Prediction System
+                {% endif %}
+
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- ================= REGISTER SECTION ================= -->
+
+    <main class="register-section">
+
+        <div class="container">
+
+            <div class="register-card">
+
+                <!-- HEADER -->
+
+                <div class="register-header">
+
+                    <div class="register-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <h1>
+                        {% if current_language == 'Tamil' %}
+                            உங்கள் கணக்கை உருவாக்கவும்
+                        {% else %}
+                            Create Your Account
+                        {% endif %}
+                    </h1>
+
+                    <p>
+                        {% if current_language == 'Tamil' %}
+                            நோய் கணிப்பு அமைப்பை பயன்படுத்த பதிவு செய்யவும்
+                        {% else %}
+                            Register to access the disease prediction system
+                        {% endif %}
+                    </p>
+
+                </div>
+
+
+                <!-- BODY -->
+
+                <div class="register-body">
+
+                    <!-- FLASH MESSAGES -->
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+
+                        {% if messages %}
+
+                            {% for category, message in messages %}
+
+                                <div
+                                    class="alert
+                                    {% if category == 'success' %}
+                                        alert-success
+                                    {% elif category == 'danger' %}
+                                        alert-danger
+                                    {% elif category == 'warning' %}
+                                        alert-warning
+                                    {% else %}
+                                        alert-info
+                                    {% endif %}
+                                    alert-dismissible fade show"
+                                    role="alert"
+                                >
+
+                                    {% if category == 'success' %}
+
+                                        <i class="fa-solid fa-circle-check me-2"></i>
+
+                                    {% elif category == 'danger' %}
+
+                                        <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+                                    {% elif category == 'warning' %}
+
+                                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+
+                                    {% else %}
+
+                                        <i class="fa-solid fa-circle-info me-2"></i>
+
+                                    {% endif %}
+
+                                    {{ message }}
+
+                                    <button
+                                        type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="alert"
+                                        aria-label="Close"
+                                    ></button>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    {% endwith %}
+
+
+                    <!-- REGISTRATION FORM -->
+
+                    <form
+                        id="registerForm"
+                        action="{{ url_for('register') }}"
+                        method="POST"
+                        autocomplete="on"
+                    >
+
+                        <!-- FULL NAME -->
+
+                        <div class="mb-4">
+
+                            <label
+                                for="name"
+                                class="form-label"
+                            >
+
+                                <i class="fa-solid fa-user"></i>
+
+                                {% if current_language == 'Tamil' %}
+                                    முழு பெயர்
+                                {% else %}
+                                    Full Name
+                                {% endif %}
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    class="form-control"
+                                    placeholder="{% if current_language == 'Tamil' %}உங்கள் முழு பெயரை உள்ளிடவும்{% else %}Enter your full name{% endif %}"
+                                    minlength="2"
+                                    autocomplete="name"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="mb-4">
+
+                            <label
+                                for="email"
+                                class="form-label"
+                            >
+
+                                <i class="fa-solid fa-envelope"></i>
+
+                                {% if current_language == 'Tamil' %}
+                                    மின்னஞ்சல் முகவரி
+                                {% else %}
+                                    Email Address
+                                {% endif %}
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="{% if current_language == 'Tamil' %}உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடவும்{% else %}Enter your email address{% endif %}"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="mb-4">
+
+                            <label
+                                for="password"
+                                class="form-label"
+                            >
+
+                                <i class="fa-solid fa-lock"></i>
+
+                                {% if current_language == 'Tamil' %}
+                                    கடவுச்சொல்
+                                {% else %}
+                                    Password
+                                {% endif %}
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="{% if current_language == 'Tamil' %}கடவுச்சொல்லை உருவாக்கவும்{% else %}Create a password{% endif %}"
+                                    minlength="6"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="btn password-toggle"
+                                    id="togglePassword"
+                                    aria-label="{% if current_language == 'Tamil' %}கடவுச்சொல்லை காட்டவும்{% else %}Show password{% endif %}"
+                                >
+
+                                    <i
+                                        class="fa-solid fa-eye"
+                                        id="passwordIcon"
+                                    ></i>
+
+                                </button>
+
+                            </div>
+
+                            <div class="password-help">
+
+                                <i class="fa-solid fa-circle-info me-1"></i>
+
+                                {% if current_language == 'Tamil' %}
+                                    கடவுச்சொல்லில் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.
+                                {% else %}
+                                    Password must contain at least 6 characters.
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFIRM PASSWORD -->
+
+                        <div class="mb-4">
+
+                            <label
+                                for="confirm_password"
+                                class="form-label"
+                            >
+
+                                <i class="fa-solid fa-shield-halved"></i>
+
+                                {% if current_language == 'Tamil' %}
+                                    கடவுச்சொல்லை உறுதிப்படுத்தவும்
+                                {% else %}
+                                    Confirm Password
+                                {% endif %}
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="confirm_password"
+                                    name="confirm_password"
+                                    class="form-control"
+                                    placeholder="{% if current_language == 'Tamil' %}கடவுச்சொல்லை மீண்டும் உள்ளிடவும்{% else %}Confirm your password{% endif %}"
+                                    minlength="6"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="btn password-toggle"
+                                    id="toggleConfirmPassword"
+                                    aria-label="{% if current_language == 'Tamil' %}உறுதி கடவுச்சொல்லை காட்டவும்{% else %}Show confirm password{% endif %}"
+                                >
+
+                                    <i
+                                        class="fa-solid fa-eye"
+                                        id="confirmPasswordIcon"
+                                    ></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TERMS -->
+
+                        <div class="form-check mb-4">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="terms"
+                                name="terms"
+                                required
+                            >
+
+                            <label
+                                class="form-check-label small text-muted"
+                                for="terms"
+                            >
+
+                                {% if current_language == 'Tamil' %}
+                                    இந்த அமைப்பின் விதிமுறைகள் மற்றும் நிபந்தனைகளுக்கு நான் ஒப்புக்கொள்கிறேன்.
+                                {% else %}
+                                    I agree to the terms and conditions of this system.
+                                {% endif %}
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- REGISTER BUTTON -->
+
+                        <button
+                            type="submit"
+                            class="register-btn"
+                        >
+
+                            <i class="fa-solid fa-user-check me-2"></i>
+
+                            {% if current_language == 'Tamil' %}
+                                கணக்கை உருவாக்கவும்
+                            {% else %}
+                                Create Account
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- LINKS -->
+
+                <div class="text-center pb-4 px-3">
+
+                    <p class="account-text mb-2">
+
+                        {% if current_language == 'Tamil' %}
+                            ஏற்கனவே கணக்கு உள்ளதா?
+                        {% else %}
+                            Already have an account?
+                        {% endif %}
+
+                        <a
+                            href="{{ url_for('login') }}"
+                            class="login-link"
+                        >
+
+                            {% if current_language == 'Tamil' %}
+                                இங்கே உள்நுழையவும்
+                            {% else %}
+                                Login here
+                            {% endif %}
+
+                        </a>
+
+                    </p>
+
+
+                    <a
+                        href="{{ url_for('index') }}"
+                        class="home-link"
+                    >
+
+                        <i class="fa-solid fa-arrow-left me-1"></i>
+
+                        {% if current_language == 'Tamil' %}
+                            முகப்புக்குத் திரும்பு
+                        {% else %}
+                            Back to Home
+                        {% endif %}
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="register-footer">
+
+        <div>
+
+            <i class="fa-solid fa-heart-pulse text-danger me-1"></i>
+
+            {% if current_language == 'Tamil' %}
+                © 2026 பல நோய் கணிப்பு அமைப்பு
+            {% else %}
+                © 2026 Multi Disease Prediction System
+            {% endif %}
+
+        </div>
+
+        <small>
+
+            {% if current_language == 'Tamil' %}
+                Flask, SQLite மற்றும் Machine Learning பயன்படுத்தி உருவாக்கப்பட்டது
+            {% else %}
+                Developed using Flask, SQLite and Machine Learning
+            {% endif %}
+
+        </small>
+
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        // Get password fields
+
+        const password = document.getElementById("password");
+
+        const confirmPassword =
+            document.getElementById("confirm_password");
+
+
+        // Get buttons
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const toggleConfirmPassword =
+            document.getElementById("toggleConfirmPassword");
+
+
+        // Get icons
+
+        const passwordIcon =
+            document.getElementById("passwordIcon");
+
+        const confirmPasswordIcon =
+            document.getElementById("confirmPasswordIcon");
+
+
+        // Show / hide password
+
+        togglePassword.addEventListener("click", function () {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                passwordIcon.classList.remove("fa-eye");
+
+                passwordIcon.classList.add("fa-eye-slash");
+
+                this.setAttribute(
+                    "aria-label",
+                    "{% if current_language == 'Tamil' %}கடவுச்சொல்லை மறைக்கவும்{% else %}Hide password{% endif %}"
+                );
+
+            } else {
+
+                password.type = "password";
+
+                passwordIcon.classList.remove("fa-eye-slash");
+
+                passwordIcon.classList.add("fa-eye");
+
+                this.setAttribute(
+                    "aria-label",
+                    "{% if current_language == 'Tamil' %}கடவுச்சொல்லை காட்டவும்{% else %}Show password{% endif %}"
+                );
+
+            }
+
+        });
+
+
+        // Show / hide confirm password
+
+        toggleConfirmPassword.addEventListener(
+            "click",
+            function () {
+
+                if (confirmPassword.type === "password") {
+
+                    confirmPassword.type = "text";
+
+                    confirmPasswordIcon.classList.remove(
+                        "fa-eye"
+                    );
+
+                    confirmPasswordIcon.classList.add(
+                        "fa-eye-slash"
+                    );
+
+                    this.setAttribute(
+                        "aria-label",
+                        "{% if current_language == 'Tamil' %}உறுதி கடவுச்சொல்லை மறைக்கவும்{% else %}Hide confirm password{% endif %}"
+                    );
+
+                } else {
+
+                    confirmPassword.type = "password";
+
+                    confirmPasswordIcon.classList.remove(
+                        "fa-eye-slash"
+                    );
+
+                    confirmPasswordIcon.classList.add(
+                        "fa-eye"
+                    );
+
+                    this.setAttribute(
+                        "aria-label",
+                        "{% if current_language == 'Tamil' %}உறுதி கடவுச்சொல்லை காட்டவும்{% else %}Show confirm password{% endif %}"
+                    );
+
+                }
+
+            }
+        );
+
+
+        // Registration form validation
+
+        const registerForm =
+            document.getElementById("registerForm");
+
+
+        registerForm.addEventListener(
+            "submit",
+            function (event) {
+
+                if (
+                    password.value !==
+                    confirmPassword.value
+                ) {
+
+                    event.preventDefault();
+
+                    confirmPassword.setCustomValidity(
+                        "{% if current_language == 'Tamil' %}கடவுச்சொற்கள் பொருந்தவில்லை.{% else %}Passwords do not match.{% endif %}"
+                    );
+
+                    confirmPassword.reportValidity();
+
+                } else {
+
+                    confirmPassword.setCustomValidity("");
+
+                }
+
+            }
+        );
+
+
+        // Clear validation message while typing
+
+        confirmPassword.addEventListener(
+            "input",
+            function () {
+
+                if (
+                    password.value !==
+                    confirmPassword.value
+                ) {
+
+                    confirmPassword.setCustomValidity(
+                        "{% if current_language == 'Tamil' %}கடவுச்சொற்கள் பொருந்தவில்லை.{% else %}Passwords do not match.{% endif %}"
+                    );
+
+                } else {
+
+                    confirmPassword.setCustomValidity("");
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

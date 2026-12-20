@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="{{ 'ta' if current_language == 'Tamil' else 'en' }}">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ t.get('dashboard', 'Dashboard') }} |
+        {{ t.get('app_name', 'Multi Disease Prediction System') }}
+    </title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #dbeafe 0%,
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    #ccfbf1 0%,
+                    transparent 32%
+                ),
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #f8f5ff,
+                    #ecfeff
+                );
+
+            color: #1e293b;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .custom-navbar {
+            background:
+                linear-gradient(
+                    135deg,
+                    #312e81,
+                    #4c1d95,
+                    #0f766e
+                );
+
+            padding: 14px 0;
+
+            box-shadow:
+                0 8px 25px rgba(49, 46, 129, 0.25);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* BRAND */
+
+        .brand {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .brand:hover {
+            color: white;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(255,255,255,0.16);
+
+            font-size: 20px;
+        }
+
+        /* NAV LINKS */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link-custom {
+            color: #ffffff;
+
+            padding: 9px 12px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: all 0.25s ease;
+        }
+
+        .nav-link-custom:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* LANGUAGE */
+
+        .language-form {
+            margin: 0;
+        }
+
+        .language-select {
+            border: 1px solid rgba(255,255,255,0.35);
+
+            background: rgba(255,255,255,0.12);
+
+            color: white;
+
+            padding: 8px 10px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            outline: none;
+            cursor: pointer;
+        }
+
+        .language-select option {
+            background: #312e81;
+            color: white;
+        }
+
+        /* LOGOUT */
+
+        .logout-btn {
+            border: 1px solid rgba(255,255,255,0.30);
+
+            background: rgba(255,255,255,0.12);
+
+            color: white;
+
+            padding: 9px 15px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: all 0.25s ease;
+
+            white-space: nowrap;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: white;
+        }
+
+        /* =====================================================
+           MAIN CONTENT
+        ===================================================== */
+
+        .main-content {
+            padding: 45px 15px 60px;
+        }
+
+        /* =====================================================
+           WELCOME
+        ===================================================== */
+
+        .welcome-card {
+            max-width: 1000px;
+
+            margin: 0 auto 38px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #f8fafc
+                );
+
+            border-radius: 22px;
+
+            padding: 38px 30px;
+
+            text-align: center;
+
+            box-shadow:
+                0 15px 40px rgba(15,23,42,0.10);
+
+            border: 1px solid #e2e8f0;
+        }
+
+        .welcome-icon {
+            width: 72px;
+            height: 72px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dbeafe,
+                    #ede9fe
+                );
+
+            color: #4f46e5;
+
+            font-size: 30px;
+        }
+
+        .welcome-card h1 {
+            font-size: 30px;
+            font-weight: 800;
+
+            margin-bottom: 10px;
+
+            color: #0f172a;
+        }
+
+        .welcome-card h1 span {
+            color: #4f46e5;
+        }
+
+        .welcome-card p {
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 15px;
+        }
+
+        /* =====================================================
+           SECTION HEADING
+        ===================================================== */
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+            font-weight: 800;
+
+            color: #0f172a;
+
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+
+            font-size: 13px;
+
+            margin: 0;
+        }
+
+        /* =====================================================
+           DISEASE CARDS
+        ===================================================== */
+
+        .disease-card {
+            height: 100%;
+
+            background: #ffffff;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 30px rgba(15,23,42,0.08);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .disease-card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 45px rgba(15,23,42,0.14);
+        }
+
+        .card-top {
+            height: 7px;
+        }
+
+        .diabetes-top {
+            background:
+                linear-gradient(
+                    90deg,
+                    #0f766e,
+                    #22c55e
+                );
+        }
+
+        .heart-top {
+            background:
+                linear-gradient(
+                    90deg,
+                    #dc2626,
+                    #f97316
+                );
+        }
+
+        .cancer-top {
+            background:
+                linear-gradient(
+                    90deg,
+                    #7c3aed,
+                    #ec4899
+                );
+        }
+
+        .disease-card-body {
+            padding: 30px 25px;
+
+            text-align: center;
+        }
+
+        .disease-icon {
+            width: 76px;
+            height: 76px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 32px;
+        }
+
+        .diabetes-icon {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .heart-icon {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .cancer-icon {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .disease-card h3 {
+            font-size: 19px;
+            font-weight: 800;
+
+            margin-bottom: 12px;
+
+            color: #0f172a;
+        }
+
+        .disease-card p {
+            min-height: 70px;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            margin-bottom: 22px;
+        }
+
+        /* =====================================================
+           PREDICTION BUTTON
+        ===================================================== */
+
+        .predict-btn {
+            width: 100%;
+
+            padding: 12px 18px;
+
+            border-radius: 10px;
+
+            border: none;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            transition: all 0.25s ease;
+        }
+
+        .predict-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .diabetes-btn {
+            background:
+                linear-gradient(
+                    90deg,
+                    #0f766e,
+                    #16a34a
+                );
+        }
+
+        .heart-btn {
+            background:
+                linear-gradient(
+                    90deg,
+                    #ef4444,
+                    #dc2626
+                );
+        }
+
+        .cancer-btn {
+            background:
+                linear-gradient(
+                    90deg,
+                    #7c3aed,
+                    #9333ea
+                );
+        }
+
+        /* =====================================================
+           QUICK ACTIONS
+        ===================================================== */
+
+        .quick-actions {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 25px;
+
+            margin-top: 40px;
+        }
+
+        .quick-action-card {
+            background:
+                linear-gradient(
+                    135deg,
+                    #172554,
+                    #0f172a
+                );
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+            color: white;
+
+            transition: all 0.3s ease;
+        }
+
+        .quick-action-card:hover {
+            color: white;
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 15px 35px rgba(15,23,42,0.25);
+        }
+
+        .quick-action-icon {
+            width: 60px;
+            height: 60px;
+
+            min-width: 60px;
+
+            border-radius: 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0891b2,
+                    #2563eb
+                );
+
+            font-size: 22px;
+        }
+
+        .quick-action-content h3 {
+            font-size: 18px;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+        .quick-action-content p {
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-bottom: 10px;
+        }
+
+        .quick-action-link {
+            color: #67e8f9;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+        /* =====================================================
+           ABOUT
+        ===================================================== */
+
+        .about-card {
+            margin-top: 35px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #f1f5f9
+                );
+
+            border-radius: 20px;
+
+            border: 1px solid #e2e8f0;
+
+            box-shadow:
+                0 10px 30px rgba(15,23,42,0.08);
+        }
+
+        .about-icon {
+            width: 60px;
+            height: 60px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dbeafe,
+                    #ede9fe
+                );
+
+            color: #4f46e5;
+
+            font-size: 24px;
+        }
+
+        .about-card h3 {
+            font-size: 20px;
+
+            font-weight: 800;
+
+            margin-bottom: 12px;
+
+            color: #0f172a;
+        }
+
+        .about-card p {
+            max-width: 800px;
+
+            margin: 0 auto;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+        .warning-text {
+            display: inline-block;
+
+            margin-top: 17px;
+
+            padding: 10px 16px;
+
+            background: #fff7ed;
+
+            color: #9a3412;
+
+            border: 1px solid #fed7aa;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #172554
+                );
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px 15px;
+
+            margin-top: 50px;
+        }
+
+        .footer p {
+            margin-bottom: 6px;
+
+            font-size: 13px;
+        }
+
+        .footer small {
+            color: #94a3b8;
+
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .navbar-container {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .brand {
+                width: 100%;
+
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .welcome-card {
+                padding: 28px 20px;
+            }
+
+            .welcome-card h1 {
+                font-size: 25px;
+            }
+
+            .main-content {
+                padding-top: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .nav-link-custom {
+                font-size: 11px;
+
+                padding: 7px 6px;
+            }
+
+            .language-select {
+                font-size: 11px;
+
+                padding: 7px;
+            }
+
+            .logout-btn {
+                font-size: 11px;
+
+                padding: 8px 10px;
+            }
+
+            .welcome-card h1 {
+                font-size: 22px;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+
+            .quick-action-card {
+                padding: 20px;
+
+                gap: 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<nav class="custom-navbar">
+
+    <div class="container">
+
+        <div class="navbar-container">
+
+            <!-- BRAND -->
+
+            <a
+                class="brand"
+                href="{{ url_for('dashboard') }}"
+            >
+
+                <span class="brand-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </span>
+
+                {{ t.get(
+                    'app_name',
+                    'Multi Disease Prediction System'
+                ) }}
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="nav-links">
+
+                <!-- HISTORY -->
+
+                <a
+                    href="{{ url_for('history') }}"
+                    class="nav-link-custom"
+                >
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    &nbsp;
+
+                    {{ t.get(
+                        'history',
+                        'Prediction History'
+                    ) }}
+
+                </a>
+
+
+                <!-- STATISTICS -->
+
+                <a
+                    href="{{ url_for('statistics') }}"
+                    class="nav-link-custom"
+                >
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    &nbsp;
+
+                    {{ t.get(
+                        'statistics',
+                        'Statistics'
+                    ) }}
+
+                </a>
+
+
+                <!-- PROFILE -->
+
+                <a
+                    href="{{ url_for('profile') }}"
+                    class="nav-link-custom"
+                >
+
+                    <i class="fa-solid fa-user"></i>
+
+                    &nbsp;
+
+                    {{ t.get(
+                        'profile',
+                        'Profile'
+                    ) }}
+
+                </a>
+
+
+                <!-- LANGUAGE -->
+
+                <form
+                    action="{{ url_for('set_language') }}"
+                    method="POST"
+                    class="language-form"
+                >
+
+                    <select
+                        name="language"
+                        class="language-select"
+                        onchange="this.form.submit()"
+                    >
+
+                        <option
+                            value="English"
+                            {% if current_language == 'English' %}
+                                selected
+                            {% endif %}
+                        >
+                            English
+                        </option>
+
+                        <option
+                            value="Tamil"
+                            {% if current_language == 'Tamil' %}
+                                selected
+                            {% endif %}
+                        >
+                            தமிழ்
+                        </option>
+
+                    </select>
+
+                </form>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="logout-btn"
+            >
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                &nbsp;
+
+                {{ t.get(
+                    'logout',
+                    'Logout'
+                ) }}
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
+<main class="main-content">
+
+    <div class="container">
+
+
+        <!-- WELCOME -->
+
+        <div class="welcome-card">
+
+            <div class="welcome-icon">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+
+            <h1>
+
+                {{ t.get(
+                    'welcome',
+                    'Welcome'
+                ) }},
+
+                <span>
+                    {{ name|default('User') }}
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                {{ t.get(
+                    'dashboard_description',
+                    'Your intelligent health prediction dashboard.'
+                ) }}
+
+            </p>
+
+        </div>
+
+
+        <!-- SECTION HEADING -->
+
+        <div class="section-heading">
+
+            <h2>
+
+                {{ t.get(
+                    'disease_prediction_modules',
+                    'Disease Prediction Modules'
+                ) }}
+
+            </h2>
+
+
+            <p>
+
+                {{ t.get(
+                    'select_module',
+                    'Select a prediction module below to continue.'
+                ) }}
+
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             DISEASE CARDS
+        ================================================== -->
+
+        <div class="row g-4">
+
+
+            <!-- DIABETES -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="disease-card">
+
+                    <div class="card-top diabetes-top"></div>
+
+                    <div class="disease-card-body">
+
+                        <div class="disease-icon diabetes-icon">
+
+                            <i class="fa-solid fa-droplet"></i>
+
+                        </div>
+
+
+                        <h3>
+
+                            {{ t.get(
+                                'diabetes',
+                                'Diabetes'
+                            ) }}
+
+                        </h3>
+
+
+                        <p>
+
+                            {{ t.get(
+                                'diabetes_description',
+                                'Assess diabetes risk using important clinical measurements.'
+                            ) }}
+
+                        </p>
+
+
+                        <a
+                            href="{{ url_for('diabetes') }}"
+                            class="btn predict-btn diabetes-btn"
+                        >
+
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                            &nbsp;
+
+                            {{ t.get(
+                                'start_prediction',
+                                'Start Prediction'
+                            ) }}
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HEART -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="disease-card">
+
+                    <div class="card-top heart-top"></div>
+
+                    <div class="disease-card-body">
+
+                        <div class="disease-icon heart-icon">
+
+                            <i class="fa-solid fa-heart-pulse"></i>
+
+                        </div>
+
+
+                        <h3>
+
+                            {{ t.get(
+                                'heart_disease',
+                                'Heart Disease'
+                            ) }}
+
+                        </h3>
+
+
+                        <p>
+
+                            {{ t.get(
+                                'heart_description',
+                                'Assess cardiovascular risk using clinical heart-health parameters.'
+                            ) }}
+
+                        </p>
+
+
+                        <a
+                            href="{{ url_for('heart') }}"
+                            class="btn predict-btn heart-btn"
+                        >
+
+                            <i class="fa-solid fa-heart-circle-check"></i>
+
+                            &nbsp;
+
+                            {{ t.get(
+                                'start_prediction',
+                                'Start Prediction'
+                            ) }}
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BREAST CANCER -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="disease-card">
+
+                    <div class="card-top cancer-top"></div>
+
+                    <div class="disease-card-body">
+
+                        <div class="disease-icon cancer-icon">
+
+                            <i class="fa-solid fa-ribbon"></i>
+
+                        </div>
+
+
+                        <h3>
+
+                            {{ t.get(
+                                'breast_cancer',
+                                'Breast Cancer'
+                            ) }}
+
+                        </h3>
+
+
+                        <p>
+
+                            {{ t.get(
+                                'cancer_description',
+                                'Analyse breast tumour measurements using a machine learning model.'
+                            ) }}
+
+                        </p>
+
+
+                        <a
+                            href="{{ url_for('cancer') }}"
+                            class="btn predict-btn cancer-btn"
+                        >
+
+                            <i class="fa-solid fa-microscope"></i>
+
+                            &nbsp;
+
+                            {{ t.get(
+                                'start_prediction',
+                                'Start Prediction'
+                            ) }}
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             QUICK ACTIONS
+        ================================================== -->
+
+        <div class="quick-actions">
+
+
+            <!-- HISTORY -->
+
+            <a
+                href="{{ url_for('history') }}"
+                class="quick-action-card"
+            >
+
+                <div class="quick-action-icon">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                </div>
+
+
+                <div class="quick-action-content">
+
+                    <h3>
+
+                        {{ t.get(
+                            'history',
+                            'Prediction History'
+                        ) }}
+
+                    </h3>
+
+
+                    <p>
+
+                        {% if current_language == 'Tamil' %}
+
+                            உங்கள் முந்தைய நீரிழிவு, இதய நோய் மற்றும்
+                            மார்பகப் புற்றுநோய் கணிப்பு முடிவுகளைப் பார்க்கவும்.
+
+                        {% else %}
+
+                            View your previous Diabetes, Heart Disease
+                            and Breast Cancer prediction results.
+
+                        {% endif %}
+
+                    </p>
+
+
+                    <span class="quick-action-link">
+
+                        {% if current_language == 'Tamil' %}
+                            வரலாற்றைப் பார்க்கவும்
+                        {% else %}
+                            View History
+                        {% endif %}
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- STATISTICS -->
+
+            <a
+                href="{{ url_for('statistics') }}"
+                class="quick-action-card"
+            >
+
+                <div class="quick-action-icon">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                </div>
+
+
+                <div class="quick-action-content">
+
+                    <h3>
+
+                        {{ t.get(
+                            'statistics',
+                            'Statistics'
+                        ) }}
+
+                    </h3>
+
+
+                    <p>
+
+                        {% if current_language == 'Tamil' %}
+
+                            நோய் வாரியான கணிப்பு புள்ளிவிவரங்களையும்
+                            அமைப்பின் செயல்பாடுகளையும் பார்க்கவும்.
+
+                        {% else %}
+
+                            View disease-wise prediction statistics
+                            and overall system activity.
+
+                        {% endif %}
+
+                    </p>
+
+
+                    <span class="quick-action-link">
+
+                        {% if current_language == 'Tamil' %}
+                            புள்ளிவிவரங்களைப் பார்க்கவும்
+                        {% else %}
+                            View Statistics
+                        {% endif %}
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- =================================================
+             ABOUT SYSTEM
+        ================================================== -->
+
+        <div class="about-card">
+
+            <div class="about-icon">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+
+            <h3>
+
+                {% if current_language == 'Tamil' %}
+
+                    அமைப்பைப் பற்றி
+
+                {% else %}
+
+                    About the System
+
+                {% endif %}
+
+            </h3>
+
+
+            <p>
+
+                {% if current_language == 'Tamil' %}
+
+                    இந்த பல நோய் கணிப்பு அமைப்பு இயந்திரக் கற்றல்
+                    தொழில்நுட்பத்தைப் பயன்படுத்தி நீரிழிவு நோய்,
+                    இதய நோய் மற்றும் மார்பகப் புற்றுநோய் ஆகியவற்றிற்கான
+                    கணிப்புகளை வழங்குகிறது.
+
+                {% else %}
+
+                    The Multi Disease Prediction System is a
+                    Machine Learning-based application designed
+                    to provide predictions for Diabetes, Heart Disease
+                    and Breast Cancer based on user-provided
+                    medical parameters.
+
+                {% endif %}
+
+            </p>
+
+
+            <div class="warning-text">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                &nbsp;
+
+                {% if current_language == 'Tamil' %}
+
+                    இந்த கணிப்பு தகவல் நோக்கங்களுக்காக மட்டுமே.
+                    இது மருத்துவ நோயறிதலாக கருதப்படக்கூடாது.
+
+                {% else %}
+
+                    This prediction is for informational purposes only
+                    and should not be considered a medical diagnosis.
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer class="footer">
+
+    <p>
+
+        <i class="fa-solid fa-heart-pulse"></i>
+
+        &nbsp;
+
+        © 2026
+
+        {{ t.get(
+            'app_name',
+            'Multi Disease Prediction System'
+        ) }}
+
+    </p>
+
+
+    <small>
+
+        {% if current_language == 'Tamil' %}
+
+            Flask, SQLite மற்றும் இயந்திரக் கற்றலைப் பயன்படுத்தி உருவாக்கப்பட்டது
+
+        {% else %}
+
+            Developed using Flask, SQLite and Machine Learning
+
+        {% endif %}
+
+    </small>
+
+</footer>
+
+
+<script>
+
+    /*
+       Language selector
+       -----------------
+       The form submits automatically when
+       English/Tamil is selected.
+    */
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const languageSelect =
+            document.querySelector(".language-select");
+
+        if (!languageSelect) {
+            return;
+        }
+
+        languageSelect.addEventListener("change", function () {
+
+            this.form.submit();
+
+        });
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

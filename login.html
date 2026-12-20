@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Secure login page for Multi Disease Prediction System"
+    >
+
+    <title>Login | Multi Disease Prediction System</title>
+
+    <!-- =====================================================
+         BOOTSTRAP
+    ====================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- =====================================================
+         GOOGLE FONT
+    ====================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <style>
+
+        /* =================================================
+           GLOBAL
+        ================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Poppins", sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef5ff 0%,
+                    #f8fbff 50%,
+                    #eef7f5 100%
+                );
+
+            color: #212529;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =================================================
+           NAVBAR
+        ================================================= */
+
+        .main-navbar {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0d6efd,
+                    #084298
+                );
+
+            padding: 15px 0;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.10);
+        }
+
+
+        .brand {
+
+            color: #ffffff !important;
+
+            font-size: 1.12rem;
+
+            font-weight: 700;
+
+            display: inline-flex;
+
+            align-items: center;
+        }
+
+
+        .brand-icon {
+
+            font-size: 1.45rem;
+
+            margin-right: 9px;
+
+            animation: heartbeat 2s infinite;
+        }
+
+
+        .home-button {
+
+            color: #ffffff;
+
+            font-size: 0.88rem;
+
+            font-weight: 500;
+
+            transition: 0.3s ease;
+        }
+
+
+        .home-button:hover {
+
+            color: #dbeafe;
+
+            transform: translateX(-2px);
+        }
+
+
+        /* =================================================
+           LANGUAGE SELECTOR
+        ================================================= */
+
+        .language-form {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            margin-right: 18px;
+        }
+
+
+        .language-select {
+
+            border: 1px solid rgba(255,255,255,0.35);
+
+            background: rgba(255,255,255,0.12);
+
+            color: #ffffff;
+
+            border-radius: 8px;
+
+            padding: 6px 10px;
+
+            font-size: 0.78rem;
+
+            outline: none;
+
+            cursor: pointer;
+        }
+
+
+        .language-select option {
+
+            color: #212529;
+
+            background: #ffffff;
+        }
+
+
+        /* =================================================
+           LOGIN SECTION
+        ================================================= */
+
+        .login-section {
+
+            min-height: calc(100vh - 140px);
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 50px 15px;
+        }
+
+
+        .login-wrapper {
+
+            max-width: 1050px;
+
+            margin: auto;
+
+            background: #ffffff;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 70px
+                rgba(30, 64, 175, 0.13);
+
+            animation: fadeIn 0.7s ease;
+        }
+
+
+        /* =================================================
+           LEFT INFORMATION PANEL
+        ================================================= */
+
+        .info-panel {
+
+            min-height: 600px;
+
+            padding: 50px 40px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #0d6efd,
+                    #084298
+                );
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .info-panel::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+
+            height: 280px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            top: -100px;
+
+            right: -100px;
+        }
+
+
+        .info-panel::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+
+            height: 220px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.06);
+
+            bottom: -100px;
+
+            left: -80px;
+        }
+
+
+        .info-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 380px;
+        }
+
+
+        .medical-icon {
+
+            width: 100px;
+
+            height: 100px;
+
+            margin:
+                0 auto 25px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(255,255,255,0.15);
+
+            border:
+                2px solid
+                rgba(255,255,255,0.30);
+
+            font-size: 3rem;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,0.10);
+
+            animation: heartbeat 2s infinite;
+        }
+
+
+        .info-content h1 {
+
+            font-size: 2rem;
+
+            font-weight: 800;
+
+            line-height: 1.25;
+
+            margin-bottom: 15px;
+        }
+
+
+        .info-content p {
+
+            font-size: 0.9rem;
+
+            line-height: 1.8;
+
+            opacity: 0.9;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =================================================
+           FEATURE LIST
+        ================================================= */
+
+        .feature-list {
+
+            text-align: left;
+
+            margin-top: 20px;
+        }
+
+
+        .feature-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 14px;
+
+            font-size: 0.85rem;
+        }
+
+
+        .feature-item i {
+
+            width: 30px;
+
+            height: 30px;
+
+            min-width: 30px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(255,255,255,0.15);
+
+            font-size: 0.75rem;
+        }
+
+
+        /* =================================================
+           RIGHT LOGIN PANEL
+        ================================================= */
+
+        .login-panel {
+
+            padding: 50px 45px;
+
+            background: #ffffff;
+        }
+
+
+        .login-heading {
+
+            margin-bottom: 30px;
+        }
+
+
+        .small-title {
+
+            color: #0d6efd;
+
+            font-size: 0.78rem;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .login-heading h2 {
+
+            font-size: 1.85rem;
+
+            font-weight: 800;
+
+            color: #212529;
+
+            margin-bottom: 8px;
+        }
+
+
+        .login-heading p {
+
+            color: #6c757d;
+
+            font-size: 0.88rem;
+
+            margin: 0;
+        }
+
+
+        /* =================================================
+           FLASH MESSAGE
+        ================================================= */
+
+        .alert {
+
+            border: none;
+
+            border-radius: 12px;
+
+            font-size: 0.85rem;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0,0,0,0.04);
+        }
+
+
+        /* =================================================
+           FORM
+        ================================================= */
+
+        .form-group {
+
+            margin-bottom: 22px;
+        }
+
+
+        .form-label {
+
+            font-size: 0.88rem;
+
+            font-weight: 600;
+
+            color: #343a40;
+
+            margin-bottom: 8px;
+        }
+
+
+        .form-label i {
+
+            color: #0d6efd;
+
+            margin-right: 5px;
+        }
+
+
+        .input-group {
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+
+        .input-group-text {
+
+            width: 50px;
+
+            justify-content: center;
+
+            background: #f8fafc;
+
+            border: 1px solid #dee2e6;
+
+            color: #6c757d;
+        }
+
+
+        .form-control {
+
+            height: 50px;
+
+            border: 1px solid #dee2e6;
+
+            font-size: 0.88rem;
+
+            color: #212529;
+        }
+
+
+        .form-control::placeholder {
+
+            color: #adb5bd;
+        }
+
+
+        .form-control:focus {
+
+            border-color: #0d6efd;
+
+            box-shadow:
+                0 0 0 0.20rem
+                rgba(13,110,253,0.12);
+        }
+
+
+        .input-group:focus-within
+        .input-group-text {
+
+            border-color: #0d6efd;
+
+            color: #0d6efd;
+
+            background: #eef5ff;
+        }
+
+
+        /* =================================================
+           PASSWORD TOGGLE
+        ================================================= */
+
+        .password-toggle {
+
+            min-width: 52px;
+
+            border: 1px solid #dee2e6;
+
+            background: #ffffff;
+
+            color: #6c757d;
+        }
+
+
+        .password-toggle:hover {
+
+            background: #f1f5f9;
+
+            color: #0d6efd;
+        }
+
+
+        /* =================================================
+           LOGIN BUTTON
+        ================================================= */
+
+        .login-btn {
+
+            width: 100%;
+
+            height: 52px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0d6efd,
+                    #084298
+                );
+
+            color: #ffffff;
+
+            font-size: 0.95rem;
+
+            font-weight: 700;
+
+            transition: all 0.3s ease;
+
+            box-shadow:
+                0 8px 20px
+                rgba(13,110,253,0.18);
+        }
+
+
+        .login-btn:hover {
+
+            color: #ffffff;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 28px
+                rgba(13,110,253,0.28);
+        }
+
+
+        .login-btn:active {
+
+            transform: translateY(0);
+        }
+
+
+        /* =================================================
+           DIVIDER
+        ================================================= */
+
+        .divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin: 27px 0;
+
+            color: #adb5bd;
+
+            font-size: 0.75rem;
+        }
+
+
+        .divider::before,
+        .divider::after {
+
+            content: "";
+
+            flex: 1;
+
+            height: 1px;
+
+            background: #e9ecef;
+        }
+
+
+        /* =================================================
+           REGISTER
+        ================================================= */
+
+        .register-text {
+
+            text-align: center;
+
+            color: #6c757d;
+
+            font-size: 0.85rem;
+
+            margin-bottom: 18px;
+        }
+
+
+        .register-link {
+
+            color: #0d6efd;
+
+            font-weight: 700;
+        }
+
+
+        .register-link:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =================================================
+           HOME LINK
+        ================================================= */
+
+        .home-link {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #6c757d;
+
+            font-size: 0.82rem;
+        }
+
+
+        .home-link:hover {
+
+            color: #0d6efd;
+        }
+
+
+        /* =================================================
+           SECURITY MESSAGE
+        ================================================= */
+
+        .security-note {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            color: #6c757d;
+
+            font-size: 0.72rem;
+
+            margin-top: 25px;
+
+            text-align: center;
+        }
+
+
+        .security-note i {
+
+            color: #198754;
+        }
+
+
+        /* =================================================
+           FOOTER
+        ================================================= */
+
+        .login-footer {
+
+            background: #111827;
+
+            color: #ffffff;
+
+            text-align: center;
+
+            padding: 20px 15px;
+
+            font-size: 0.78rem;
+        }
+
+
+        .login-footer p {
+
+            margin-bottom: 3px;
+        }
+
+
+        .login-footer small {
+
+            color: #9ca3af;
+        }
+
+
+        /* =================================================
+           ANIMATIONS
+        ================================================= */
+
+        @keyframes fadeIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(25px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        @keyframes heartbeat {
+
+            0% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.08);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+
+            45% {
+                transform: scale(1.08);
+            }
+
+            60% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+
+        /* =================================================
+           TABLET
+        ================================================= */
+
+        @media (max-width: 991px) {
+
+            .info-panel {
+
+                min-height: 400px;
+
+                padding:
+                    40px 30px;
+            }
+
+
+            .login-panel {
+
+                padding:
+                    40px 35px;
+            }
+
+
+            .info-content h1 {
+
+                font-size: 1.7rem;
+            }
+        }
+
+
+        /* =================================================
+           MOBILE
+        ================================================= */
+
+        @media (max-width: 767px) {
+
+            .main-navbar {
+
+                padding: 12px 0;
+            }
+
+
+            .brand {
+
+                font-size: 0.95rem;
+            }
+
+
+            .brand-icon {
+
+                font-size: 1.2rem;
+            }
+
+
+            .home-button {
+
+                display: none;
+            }
+
+
+            .language-form {
+
+                margin-right: 0;
+            }
+
+
+            .login-section {
+
+                padding:
+                    25px 12px;
+            }
+
+
+            .login-wrapper {
+
+                border-radius: 18px;
+            }
+
+
+            .info-panel {
+
+                min-height: auto;
+
+                padding:
+                    35px 25px;
+            }
+
+
+            .medical-icon {
+
+                width: 75px;
+
+                height: 75px;
+
+                font-size: 2.2rem;
+
+                margin-bottom: 18px;
+            }
+
+
+            .info-content h1 {
+
+                font-size: 1.5rem;
+            }
+
+
+            .info-content p {
+
+                font-size: 0.82rem;
+            }
+
+
+            .feature-list {
+
+                display: none;
+            }
+
+
+            .login-panel {
+
+                padding:
+                    35px 25px;
+            }
+
+
+            .login-heading h2 {
+
+                font-size: 1.55rem;
+            }
+        }
+
+
+        /* =================================================
+           SMALL MOBILE
+        ================================================= */
+
+        @media (max-width: 400px) {
+
+            .login-panel {
+
+                padding:
+                    30px 18px;
+            }
+
+
+            .info-panel {
+
+                padding:
+                    30px 18px;
+            }
+
+
+            .login-heading h2 {
+
+                font-size: 1.4rem;
+            }
+
+
+            .brand {
+
+                font-size: 0.85rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="main-navbar">
+
+        <div
+            class="container d-flex justify-content-between align-items-center"
+        >
+
+            <!-- BRAND -->
+
+            <a
+                href="{{ url_for('index') }}"
+                class="brand"
+            >
+
+                <i
+                    class="fa-solid fa-heart-pulse brand-icon"
+                ></i>
+
+                Multi Disease Prediction System
+
+            </a>
+
+
+            <!-- RIGHT NAV -->
+
+            <div class="d-flex align-items-center">
+
+
+                <!-- LANGUAGE -->
+
+                <form
+                    method="POST"
+                    action="{{ url_for('set_language') }}"
+                    class="language-form"
+                >
+
+                    <select
+                        name="language"
+                        class="language-select"
+                        onchange="this.form.submit()"
+                        aria-label="Select language"
+                    >
+
+                        <option
+                            value="English"
+                            {% if current_language == "English" %}
+                                selected
+                            {% endif %}
+                        >
+                            English
+                        </option>
+
+                        <option
+                            value="Tamil"
+                            {% if current_language == "Tamil" %}
+                                selected
+                            {% endif %}
+                        >
+                            தமிழ்
+                        </option>
+
+                    </select>
+
+                </form>
+
+
+                <!-- HOME -->
+
+                <a
+                    href="{{ url_for('index') }}"
+                    class="home-button"
+                >
+
+                    <i class="fa-solid fa-house me-1"></i>
+
+                    {% if current_language == "Tamil" %}
+                        முகப்பு
+                    {% else %}
+                        Home
+                    {% endif %}
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         LOGIN SECTION
+    ====================================================== -->
+
+    <main class="login-section">
+
+        <div class="container">
+
+            <div class="login-wrapper">
+
+                <div class="row g-0">
+
+
+                    <!-- =================================================
+                         LEFT PANEL
+                    ================================================== -->
+
+                    <div class="col-lg-6">
+
+                        <div class="info-panel">
+
+                            <div class="info-content">
+
+
+                                <!-- ICON -->
+
+                                <div class="medical-icon">
+
+                                    <i
+                                        class="fa-solid fa-heart-pulse"
+                                    ></i>
+
+                                </div>
+
+
+                                <!-- TITLE -->
+
+                                {% if current_language == "Tamil" %}
+
+                                    <h1>
+                                        உங்கள்
+                                        <br>
+                                        சுகாதார டாஷ்போர்டிற்கு
+                                        <br>
+                                        வரவேற்கிறோம்
+                                    </h1>
+
+                                    <p>
+                                        Multi Disease Prediction System-ல்
+                                        உள்நுழைந்து Machine Learning அடிப்படையிலான
+                                        சுகாதார கணிப்பு அம்சங்களைப் பயன்படுத்துங்கள்.
+                                    </p>
+
+                                {% else %}
+
+                                    <h1>
+                                        Welcome to Your
+                                        <br>
+                                        Healthcare Dashboard
+                                    </h1>
+
+                                    <p>
+                                        Login to access the Multi Disease
+                                        Prediction System and use Machine
+                                        Learning based health prediction
+                                        features.
+                                    </p>
+
+                                {% endif %}
+
+
+
+                                <!-- FEATURES -->
+
+                                <div class="feature-list">
+
+
+                                    <div class="feature-item">
+
+                                        <i
+                                            class="fa-solid fa-droplet"
+                                        ></i>
+
+                                        <span>
+
+                                            {% if current_language == "Tamil" %}
+                                                நீரிழிவு நோய் கணிப்பு
+                                            {% else %}
+                                                Diabetes Prediction
+                                            {% endif %}
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="feature-item">
+
+                                        <i
+                                            class="fa-solid fa-heart-pulse"
+                                        ></i>
+
+                                        <span>
+
+                                            {% if current_language == "Tamil" %}
+                                                இதய நோய் கணிப்பு
+                                            {% else %}
+                                                Heart Disease Prediction
+                                            {% endif %}
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="feature-item">
+
+                                        <i
+                                            class="fa-solid fa-ribbon"
+                                        ></i>
+
+                                        <span>
+
+                                            {% if current_language == "Tamil" %}
+                                                மார்பக புற்றுநோய் கணிப்பு
+                                            {% else %}
+                                                Breast Cancer Prediction
+                                            {% endif %}
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="feature-item">
+
+                                        <i
+                                            class="fa-solid fa-chart-line"
+                                        ></i>
+
+                                        <span>
+
+                                            {% if current_language == "Tamil" %}
+                                                உடனடி கணிப்பு முடிவுகள்
+                                            {% else %}
+                                                Instant Prediction Results
+                                            {% endif %}
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         RIGHT LOGIN PANEL
+                    ================================================== -->
+
+                    <div class="col-lg-6">
+
+                        <div class="login-panel">
+
+
+                            <!-- LOGIN HEADING -->
+
+                            <div class="login-heading">
+
+                                <div class="small-title">
+
+                                    <i
+                                        class="fa-solid fa-shield-halved me-1"
+                                    ></i>
+
+                                    {% if current_language == "Tamil" %}
+                                        பாதுகாப்பான உள்நுழைவு
+                                    {% else %}
+                                        Secure Login
+                                    {% endif %}
+
+                                </div>
+
+
+                                <h2>
+
+                                    {% if current_language == "Tamil" %}
+                                        மீண்டும் வரவேற்கிறோம்!
+                                    {% else %}
+                                        Welcome Back!
+                                    {% endif %}
+
+                                </h2>
+
+
+                                <p>
+
+                                    {% if current_language == "Tamil" %}
+                                        தொடர உங்கள் உள்நுழைவு விவரங்களை உள்ளிடவும்.
+                                    {% else %}
+                                        Enter your credentials to continue.
+                                    {% endif %}
+
+                                </p>
+
+                            </div>
+
+
+
+                            <!-- =================================================
+                                 FLASH MESSAGES
+                            ================================================== -->
+
+                            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                                {% if messages %}
+
+                                    {% for category, message in messages %}
+
+                                        <div
+                                            class="alert
+                                            {% if category == 'success' %}
+                                                alert-success
+                                            {% elif category == 'danger' %}
+                                                alert-danger
+                                            {% elif category == 'warning' %}
+                                                alert-warning
+                                            {% else %}
+                                                alert-info
+                                            {% endif %}
+                                            alert-dismissible fade show"
+                                            role="alert"
+                                        >
+
+
+                                            {% if category == "success" %}
+
+                                                <i
+                                                    class="fa-solid fa-circle-check me-2"
+                                                ></i>
+
+                                            {% elif category == "danger" %}
+
+                                                <i
+                                                    class="fa-solid fa-circle-exclamation me-2"
+                                                ></i>
+
+                                            {% elif category == "warning" %}
+
+                                                <i
+                                                    class="fa-solid fa-triangle-exclamation me-2"
+                                                ></i>
+
+                                            {% else %}
+
+                                                <i
+                                                    class="fa-solid fa-circle-info me-2"
+                                                ></i>
+
+                                            {% endif %}
+
+
+                                            {{ message }}
+
+
+                                            <button
+                                                type="button"
+                                                class="btn-close"
+                                                data-bs-dismiss="alert"
+                                                aria-label="Close"
+                                            ></button>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                {% endif %}
+
+                            {% endwith %}
+
+
+
+                            <!-- =================================================
+                                 LOGIN FORM
+                            ================================================== -->
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('login') }}"
+                                autocomplete="on"
+                                id="loginForm"
+                            >
+
+
+                                <!-- =================================================
+                                     EMAIL
+                                ================================================== -->
+
+                                <div class="form-group">
+
+                                    <label
+                                        for="email"
+                                        class="form-label"
+                                    >
+
+                                        <i
+                                            class="fa-solid fa-envelope"
+                                        ></i>
+
+                                        {% if current_language == "Tamil" %}
+                                            மின்னஞ்சல்
+                                        {% else %}
+                                            Email Address
+                                        {% endif %}
+
+                                    </label>
+
+
+                                    <div class="input-group">
+
+                                        <span
+                                            class="input-group-text"
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-envelope"
+                                            ></i>
+
+                                        </span>
+
+
+                                        <input
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            class="form-control"
+                                            placeholder="{% if current_language == 'Tamil' %}மின்னஞ்சலை உள்ளிடவும்{% else %}Enter your email address{% endif %}"
+                                            autocomplete="email"
+                                            required
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- =================================================
+                                     PASSWORD
+                                ================================================== -->
+
+                                <div class="form-group">
+
+                                    <label
+                                        for="password"
+                                        class="form-label"
+                                    >
+
+                                        <i
+                                            class="fa-solid fa-lock"
+                                        ></i>
+
+                                        {% if current_language == "Tamil" %}
+                                            கடவுச்சொல்
+                                        {% else %}
+                                            Password
+                                        {% endif %}
+
+                                    </label>
+
+
+                                    <div class="input-group">
+
+                                        <span
+                                            class="input-group-text"
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-lock"
+                                            ></i>
+
+                                        </span>
+
+
+                                        <input
+                                            type="password"
+                                            id="password"
+                                            name="password"
+                                            class="form-control"
+                                            placeholder="{% if current_language == 'Tamil' %}கடவுச்சொல்லை உள்ளிடவும்{% else %}Enter your password{% endif %}"
+                                            autocomplete="current-password"
+                                            required
+                                        >
+
+
+                                        <!-- SHOW PASSWORD -->
+
+                                        <button
+                                            type="button"
+                                            class="btn password-toggle"
+                                            id="togglePassword"
+                                            aria-label="Show password"
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-eye"
+                                                id="passwordIcon"
+                                            ></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- =================================================
+                                     LOGIN BUTTON
+                                ================================================== -->
+
+                                <button
+                                    type="submit"
+                                    class="login-btn"
+                                >
+
+                                    <i
+                                        class="fa-solid fa-right-to-bracket me-2"
+                                    ></i>
+
+                                    {% if current_language == "Tamil" %}
+                                        உள்நுழைக
+                                    {% else %}
+                                        Login
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+
+
+                            <!-- =================================================
+                                 DIVIDER
+                            ================================================== -->
+
+                            <div class="divider">
+
+                                {% if current_language == "Tamil" %}
+                                    அல்லது
+                                {% else %}
+                                    OR
+                                {% endif %}
+
+                            </div>
+
+
+
+                            <!-- =================================================
+                                 REGISTER
+                            ================================================== -->
+
+                            <div class="register-text">
+
+                                {% if current_language == "Tamil" %}
+
+                                    கணக்கு இல்லையா?
+
+                                    <a
+                                        href="{{ url_for('register') }}"
+                                        class="register-link"
+                                    >
+                                        கணக்கை உருவாக்கவும்
+                                    </a>
+
+                                {% else %}
+
+                                    Don't have an account?
+
+                                    <a
+                                        href="{{ url_for('register') }}"
+                                        class="register-link"
+                                    >
+                                        Create an account
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+
+
+                            <!-- =================================================
+                                 HOME
+                            ================================================== -->
+
+                            <a
+                                href="{{ url_for('index') }}"
+                                class="home-link"
+                            >
+
+                                <i
+                                    class="fa-solid fa-arrow-left"
+                                ></i>
+
+                                {% if current_language == "Tamil" %}
+                                    முகப்புக்குத் திரும்பு
+                                {% else %}
+                                    Back to Home
+                                {% endif %}
+
+                            </a>
+
+
+
+                            <!-- =================================================
+                                 SECURITY
+                            ================================================== -->
+
+                            <div class="security-note">
+
+                                <i
+                                    class="fa-solid fa-shield-halved"
+                                ></i>
+
+                                {% if current_language == "Tamil" %}
+
+                                    உங்கள் உள்நுழைவு தகவல்கள் பாதுகாப்பாக
+                                    செயலாக்கப்படுகின்றன.
+
+                                {% else %}
+
+                                    Your login information is securely processed.
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="login-footer">
+
+        <p>
+
+            <i
+                class="fa-solid fa-heart-pulse text-danger me-1"
+            ></i>
+
+            © 2026 Multi Disease Prediction System
+
+        </p>
+
+
+        <small>
+
+            {% if current_language == "Tamil" %}
+
+                Flask, SQLite மற்றும் Machine Learning பயன்படுத்தி உருவாக்கப்பட்டது
+
+            {% else %}
+
+                Developed using Flask, SQLite and Machine Learning
+
+            {% endif %}
+
+        </small>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         BOOTSTRAP JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+
+
+    <!-- =====================================================
+         PASSWORD VISIBILITY
+    ====================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const togglePassword =
+                    document.getElementById(
+                        "togglePassword"
+                    );
+
+                const password =
+                    document.getElementById(
+                        "password"
+                    );
+
+                const passwordIcon =
+                    document.getElementById(
+                        "passwordIcon"
+                    );
+
+
+                if (
+                    togglePassword &&
+                    password &&
+                    passwordIcon
+                ) {
+
+                    togglePassword.addEventListener(
+                        "click",
+                        function () {
+
+                            if (
+                                password.type ===
+                                "password"
+                            ) {
+
+                                password.type =
+                                    "text";
+
+                                passwordIcon.classList.remove(
+                                    "fa-eye"
+                                );
+
+                                passwordIcon.classList.add(
+                                    "fa-eye-slash"
+                                );
+
+                                togglePassword.setAttribute(
+                                    "aria-label",
+                                    "Hide password"
+                                );
+
+                            } else {
+
+                                password.type =
+                                    "password";
+
+                                passwordIcon.classList.remove(
+                                    "fa-eye-slash"
+                                );
+
+                                passwordIcon.classList.add(
+                                    "fa-eye"
+                                );
+
+                                togglePassword.setAttribute(
+                                    "aria-label",
+                                    "Show password"
+                                );
+
+                            }
+
+                        }
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,3924 @@
+<!DOCTYPE html>
+<html lang="{{ 'ta' if current_language == 'Tamil' else 'en' }}">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ t.get('prediction_result', 'Prediction Result') }}
+        - Multi Disease Prediction System
+    </title>
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+   
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">      
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ====================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                "Poppins",
+                "Noto Sans Tamil",
+                sans-serif;
+
+            min-height: 250vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #7983a3,
+                    #1e1b4b,
+                    #083344
+                );
+
+            color: #e2e8f0;
+        }
+
+        html[lang="ta"] body {
+            font-family:
+                "Noto Sans Tamil",
+                "Poppins",
+                sans-serif;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ====================================================== */
+
+        .navbar {
+            width: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #020617,
+                    #172554,
+                    #1e1b4b,
+                    #083344
+                );
+
+            padding: 14px 5%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            border-bottom:
+                1px solid rgba(148,163,184,0.18);
+
+            box-shadow:
+                0 8px 30px rgba(0,0,0,0.35);
+        }
+
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            text-decoration: none;
+
+            color: #ffffff;
+
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #06b6d4,
+                    #6366f1
+                );
+
+            box-shadow:
+                0 8px 20px rgba(6,182,212,0.25);
+
+            font-size: 21px;
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+
+            gap: 6px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .nav-links a {
+            text-decoration: none;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            padding: 9px 12px;
+
+            border-radius: 9px;
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .nav-links a:hover {
+            color: #ffffff;
+
+            background:
+                rgba(255,255,255,0.10);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        .logout-link {
+            color: #fda4af !important;
+        }
+
+
+        .language-form select {
+
+            border:
+                1px solid #475569;
+
+            border-radius: 9px;
+
+            padding: 8px 10px;
+
+            background:
+                #0f172a;
+
+            color: #ffffff;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            outline: none;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ====================================================== */
+
+        .page-wrapper {
+
+            width:
+                min(1200px, 92%);
+
+            margin:
+                35px auto 60px;
+        }
+
+
+        /* =====================================================
+           FLASH
+        ====================================================== */
+
+        .flash {
+
+            padding: 13px 16px;
+
+            border-radius: 12px;
+
+            margin-bottom: 15px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .flash-success {
+            background: #064e3b;
+            color: #a7f3d0;
+        }
+
+
+        .flash-danger {
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+
+        .flash-warning {
+            background: #78350f;
+            color: #fde68a;
+        }
+
+
+        /* =====================================================
+           MAIN RESULT CARD
+        ====================================================== */
+
+        .result-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(30,41,59,0.97),
+                    rgba(23,37,84,0.97)
+                );
+
+            border-radius: 25px;
+
+            padding: 35px;
+
+            border:
+                1px solid rgba(148,163,184,0.20);
+
+            box-shadow:
+                0 25px 70px rgba(0,0,0,0.35);
+
+            margin-bottom: 25px;
+
+            backdrop-filter:
+                blur(15px);
+        }
+
+
+        .result-heading {
+
+            text-align: center;
+
+            margin-bottom: 28px;
+        }
+
+
+        .result-icon {
+
+            width: 80px;
+            height: 80px;
+
+            border-radius: 24px;
+
+            margin:
+                0 auto 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 36px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0ea5e9,
+                    #6366f1
+                );
+
+            box-shadow:
+                0 12px 35px rgba(59,130,246,0.30);
+
+            transition:
+                0.4s ease;
+        }
+
+
+        .result-icon:hover {
+
+            transform:
+                rotate(-5deg)
+                scale(1.08);
+
+            box-shadow:
+                0 15px 40px rgba(99,102,241,0.45);
+        }
+
+
+        .result-heading h1 {
+
+            font-size: 30px;
+
+            color: #ffffff;
+
+            margin-bottom: 8px;
+
+            font-weight: 800;
+        }
+
+
+        .disease-name {
+
+            color: #93c5fd;
+
+            font-size: 15px;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           PREDICTION STATUS
+        ====================================================== */
+
+        .prediction-status {
+
+            text-align: center;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            margin-bottom: 25px;
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .prediction-status:hover {
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        .status-positive {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(220, 7, 7, 0.75),
+                    rgba(190,24,93,0.45)
+                );
+
+            border:
+                1px solid rgba(251,113,133,0.35);
+        }
+
+
+        .status-negative {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(60, 86, 79, 0.75),
+                    rgba(5,150,105,0.30)
+                );
+
+            border:
+                1px solid rgba(52,211,153,0.35);
+        }
+
+
+        .prediction-label {
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            font-weight: 700;
+
+            color: #94a3b8;
+
+            margin-bottom: 8px;
+        }
+
+
+        .prediction-value {
+
+            font-size: 28px;
+
+            font-weight: 800;
+        }
+
+
+        .positive-text {
+            color: #fb7185;
+        }
+
+
+        .negative-text {
+            color: #07452e;
+        }
+
+
+        /* =====================================================
+           RISK
+        ====================================================== */
+
+        .risk-section {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(108, 130, 203, 0.45),
+                    rgba(49,46,129,0.45)
+                );
+
+            border:
+                1px solid rgba(96,165,250,0.25);
+
+            padding: 23px;
+
+            border-radius: 18px;
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .risk-section:hover {
+
+            border-color:
+                rgba(128, 143, 161, 0.55);
+
+            box-shadow:
+                0 10px 30px rgba(37,99,235,0.18);
+        }
+
+
+        .risk-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 12px;
+        }
+
+
+        .risk-title {
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            color: #dbeafe;
+        }
+
+
+        .risk-value {
+
+            font-size: 24px;
+
+            font-weight: 800;
+
+            color: #38bdf8;
+        }
+
+
+        .risk-bar {
+
+            width: 100%;
+
+            height: 17px;
+
+            background:
+                rgba(15,23,42,0.75);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+
+        .risk-fill {
+
+            height: 100%;
+
+            width: 0%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #22c55e,
+                    #f59e0b,
+                    #ef4444
+                );
+
+            transition:
+                width 1.2s ease;
+        }
+
+
+        .risk-note {
+
+            margin-top: 10px;
+
+            font-size: 12px;
+
+            color: #94a3b8;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           INFORMATION GRID
+        ====================================================== */
+
+        .content-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 22px;
+
+            margin-top: 25px;
+        }
+
+
+        /* =====================================================
+           PROFESSIONAL INFO CARDS
+        ====================================================== */
+
+        .info-card {
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 22px;
+
+            padding: 27px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172554,
+                    #1e3a8a,
+                    #312e81
+                );
+
+            border:
+                1px solid rgba(147,197,253,0.22);
+
+            box-shadow:
+                0 15px 35px rgba(15,23,42,0.25);
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+        }
+
+
+        /* Decorative circle */
+
+        .info-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 170px;
+            height: 170px;
+
+            top: -85px;
+            right: -85px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(96,165,250,0.25),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+        }
+
+
+        /* Hover card */
+
+        .info-card:hover {
+
+            transform:
+                translateY(-8px);
+
+            border-color:
+                rgba(125,211,252,0.70);
+
+            box-shadow:
+                0 25px 55px rgba(0,0,0,0.35),
+                0 0 25px rgba(59,130,246,0.15);
+        }
+
+
+        .full-width {
+
+            grid-column:
+                1 / -1;
+        }
+
+
+        /* =====================================================
+           CARD TITLES
+        ====================================================== */
+
+        .card-title {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            font-size: 20px;
+
+            color: #ffffff;
+
+            font-weight: 800;
+
+            margin-bottom: 20px;
+        }
+
+
+        .title-icon {
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #38bdf8,
+                    #6366f1
+                );
+
+            font-size: 21px;
+
+            box-shadow:
+                0 8px 20px rgba(56,189,248,0.20);
+
+            transition:
+                0.35s ease;
+        }
+
+
+        .info-card:hover .title-icon {
+
+            transform:
+                scale(1.08)
+                rotate(-5deg);
+
+            box-shadow:
+                0 10px 25px rgba(56,189,248,0.40);
+        }
+
+
+        /* =====================================================
+           DIFFERENT CARD COLORS
+        ====================================================== */
+
+        /* Reasons */
+
+        .content-grid > .info-card:nth-child(1) {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172554,
+                    #1e3a8a,
+                    #3730a3
+                );
+        }
+
+
+        /* Recommended Foods */
+
+        .content-grid > .info-card:nth-child(2) {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #064e3b,
+                    #047857,
+                    #065f46
+                );
+        }
+
+
+        /* Foods to Avoid */
+
+        .content-grid > .info-card:nth-child(3) {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7f1d1d,
+                    #991b1b,
+                    #be123c
+                );
+        }
+
+
+        /* Exercise */
+
+        .content-grid > .info-card:nth-child(4) {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #164e63,
+                    #0369a1,
+                    #1d4ed8
+                );
+        }
+
+
+        /* =====================================================
+           CARD ICON COLORS
+        ====================================================== */
+
+        .content-grid > .info-card:nth-child(1)
+        .title-icon {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #38bdf8,
+                    #6366f1
+                );
+        }
+
+
+        .content-grid > .info-card:nth-child(2)
+        .title-icon {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #34d399,
+                    #10b981
+                );
+        }
+
+
+        .content-grid > .info-card:nth-child(3)
+        .title-icon {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fb7185,
+                    #e11d48
+                );
+        }
+
+
+        .content-grid > .info-card:nth-child(4)
+        .title-icon {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #22d3ee,
+                    #2563eb
+                );
+        }
+
+
+        /* =====================================================
+           INFORMATION LIST
+        ====================================================== */
+
+        .info-list {
+
+            position: relative;
+
+            z-index: 2;
+
+            list-style: none;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+        }
+
+
+        .info-list li {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 14px 16px;
+
+            min-height: 55px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,0.12),
+                    rgba(255,255,255,0.06)
+                );
+
+            border:
+                1px solid rgba(255,255,255,0.12);
+
+            color: #e0f2fe;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            line-height: 1.65;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.12);
+
+            transition:
+                transform 0.30s ease,
+                background 0.30s ease,
+                border-color 0.30s ease,
+                box-shadow 0.30s ease;
+        }
+
+
+        /* List hover */
+
+        .info-list li:hover {
+
+            transform:
+                translateX(8px);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(56,189,248,0.22),
+                    rgba(99,102,241,0.20)
+                );
+
+            border-color:
+                rgba(125,211,252,0.60);
+
+            box-shadow:
+                0 8px 22px rgba(0,0,0,0.22),
+                0 0 15px rgba(56,189,248,0.12);
+
+            color: #ffffff;
+        }
+
+
+        /* =====================================================
+           EMOJI
+        ====================================================== */
+
+        .list-emoji {
+
+            flex-shrink: 0;
+
+            width: 39px;
+            height: 39px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            background:
+                rgba(255,255,255,0.13);
+
+            border:
+                1px solid rgba(255,255,255,0.15);
+
+            font-size: 21px;
+
+            transition:
+                transform 0.30s ease,
+                background 0.30s ease;
+        }
+
+
+        .info-list li:hover .list-emoji {
+
+            transform:
+                scale(1.15)
+                rotate(5deg);
+
+            background:
+                rgba(255,255,255,0.23);
+        }
+
+
+        /* =====================================================
+           TAMIL LIST FONT
+        ====================================================== */
+
+        html[lang="ta"] .info-list li {
+
+            font-family:
+                "Noto Sans Tamil",
+                "Inter",
+                sans-serif;
+
+            line-height: 1.9;
+        }
+
+
+        html[lang="ta"] .card-title {
+
+            font-family:
+                "Noto Sans Tamil",
+                "Inter",
+                sans-serif;
+        }
+
+
+        /* =====================================================
+           EMPTY TEXT
+        ====================================================== */
+
+        .advice-text {
+
+            position: relative;
+
+            z-index: 2;
+
+            color: #dbeafe;
+
+            line-height: 1.8;
+
+            font-size: 14px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            border-left:
+                4px solid #38bdf8;
+        }
+
+
+        /* =====================================================
+           XAI CARDS
+        ====================================================== */
+
+        .explain-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172554,
+                    #312e81,
+                    #1e3a8a
+                ) !important;
+        }
+
+
+        .explain-intro {
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            margin-bottom: 20px;
+        }
+
+
+        .chart-container {
+
+            margin-top: 20px;
+
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8fafc,
+                    #eef2ff
+                );
+
+            border-radius: 16px;
+
+            border:
+                1px solid #cbd5e1;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.15);
+        }
+
+
+        .chart-container h3 {
+
+            color: #312e81;
+
+            margin-bottom: 8px;
+
+            font-size: 17px;
+
+            font-weight: 800;
+        }
+
+
+        .chart-container p {
+
+            color: #475569;
+
+            font-size: 13px;
+
+            margin-bottom: 15px;
+
+            line-height: 1.6;
+        }
+
+
+        .explanation-image {
+
+            display: block;
+
+            width: 100%;
+
+            max-width: 1000px;
+
+            height: auto;
+
+            margin: 10px auto;
+
+            border-radius: 12px;
+
+            border:
+                1px solid #cbd5e1;
+
+            background: white;
+        }
+
+
+        /* =====================================================
+           SHAP TABLE
+        ====================================================== */
+
+        .feature-table-container {
+
+            margin-top: 20px;
+
+            overflow-x: auto;
+        }
+
+
+        .feature-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            background: #ffffff;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+        }
+
+
+        .feature-table th {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #312e81,
+                    #4f46e5
+                );
+
+            color: #ffffff;
+
+            padding: 13px;
+
+            text-align: left;
+
+            font-size: 13px;
+        }
+
+
+        .feature-table td {
+
+            padding: 12px;
+
+            border-bottom:
+                1px solid #e2e8f0;
+
+            font-size: 13px;
+
+            color: #475569;
+        }
+
+
+        .feature-table tr:hover {
+
+            background:
+                #eef2ff;
+        }
+
+
+        .positive-effect {
+
+            color: #dc2626;
+
+            font-weight: 800;
+        }
+
+
+        .negative-effect {
+
+            color: #059669;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           LIME
+        ====================================================== */
+
+        .lime-feature {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            gap: 15px;
+
+            padding: 13px 15px;
+
+            background:
+                rgba(255,255,255,0.95);
+
+            border-radius: 11px;
+
+            margin-bottom: 10px;
+
+            border:
+                1px solid #dbeafe;
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .lime-feature:hover {
+
+            transform:
+                translateX(5px);
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,0.15);
+        }
+
+
+        .lime-feature-name {
+
+            color: #334155;
+
+            font-weight: 600;
+
+            font-size: 14px;
+        }
+
+
+        .lime-weight {
+
+            font-weight: 800;
+
+            font-size: 14px;
+        }
+
+
+        .lime-positive {
+            color: #dc2626;
+        }
+
+
+        .lime-negative {
+            color: #059669;
+        }
+
+
+        .lime-html-link {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 10px 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #2563eb
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 9px;
+
+            font-weight: 700;
+
+            font-size: 13px;
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .lime-html-link:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(37,99,235,0.30);
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           COUNTERFACTUAL
+        ====================================================== */
+
+        .counterfactual-card {
+
+            margin-top: 30px;
+
+            padding: 27px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172554,
+                    #312e81,
+                    #164e63
+                ) !important;
+
+            border:
+                1px solid rgba(96,165,250,0.25);
+        }
+
+
+        .counterfactual-card h2 {
+
+            margin-bottom: 10px;
+
+            color: #67e8f9;
+
+            font-size: 21px;
+        }
+
+
+        .section-description {
+
+            color: #cbd5e1;
+
+            margin-bottom: 20px;
+
+            line-height: 1.7;
+        }
+
+
+        .counterfactual-message {
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(14,165,233,0.13);
+
+            border-left:
+                4px solid #22d3ee;
+
+            margin-bottom: 20px;
+
+            color: #dbeafe;
+        }
+
+
+        .counterfactual-table-container {
+
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+
+        .counterfactual-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+
+        .counterfactual-table th {
+
+            background:
+                rgba(0,0,0,0.35);
+
+            color: #ffffff;
+
+            padding: 14px;
+
+            text-align: left;
+        }
+
+
+        .counterfactual-table td {
+
+            padding: 14px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.10);
+
+            color: #e2e8f0;
+        }
+
+
+        .counterfactual-table tr {
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .counterfactual-table tr:hover {
+
+            background:
+                rgba(255,255,255,0.08);
+
+            transform:
+                scale(1.005);
+        }
+
+
+        .counterfactual-note {
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(245,158,11,0.13);
+
+            color: #fde68a;
+
+            border-left:
+                4px solid #f59e0b;
+        }
+
+
+        .counterfactual-empty {
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            color: #bfdbfe;
+        }
+
+
+        /* =====================================================
+           RISK HISTORY
+        ====================================================== */
+
+        .history-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172554,
+                    #1e3a8a,
+                    #312e81
+                ) !important;
+        }
+
+
+        .history-chart {
+
+            position: relative;
+
+            min-height: 300px;
+
+            padding: 25px 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #172554
+                );
+
+            border-radius: 17px;
+
+            overflow-x: auto;
+
+            border:
+                1px solid rgba(96,165,250,0.20);
+        }
+
+
+        .chart-area {
+
+            min-width: 650px;
+
+            height: 230px;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content:
+                space-around;
+
+            gap: 12px;
+
+            border-bottom:
+                2px solid #475569;
+
+            padding: 10px;
+        }
+
+
+        .chart-column {
+
+            height: 100%;
+
+            flex: 1;
+
+            min-width: 45px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content:
+                flex-end;
+        }
+
+
+        .chart-bar {
+
+            width:
+                min(45px, 80%);
+
+            height: 0%;
+
+            background:
+                linear-gradient(
+                    to top,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            border-radius:
+                8px 8px 0 0;
+
+            min-height: 3px;
+
+            transition:
+                height 0.8s ease;
+
+            box-shadow:
+                0 0 15px rgba(59,130,246,0.25);
+        }
+
+
+        .chart-column:hover .chart-bar {
+
+            filter:
+                brightness(1.25);
+
+            box-shadow:
+                0 0 25px rgba(99,102,241,0.50);
+        }
+
+
+        .chart-date {
+
+            margin-top: 8px;
+
+            font-size: 10px;
+
+            color: #94a3b8;
+
+            text-align: center;
+
+            white-space: nowrap;
+        }
+
+
+        .chart-risk {
+
+            margin-bottom: 5px;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            color: #e0f2fe;
+        }
+
+
+        .history-loading {
+
+            text-align: center;
+
+            padding: 50px 20px;
+
+            color: #94a3b8;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           MEDICAL ADVICE
+        ====================================================== */
+
+        .advice-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #164e63,
+                    #1e3a8a,
+                    #312e81
+                ) !important;
+        }
+
+
+        .advice-card .advice-text {
+
+            color: #dbeafe;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border-left:
+                4px solid #22d3ee;
+
+            padding: 17px;
+
+            border-radius: 12px;
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ====================================================== */
+
+        .action-section {
+
+            margin-top: 28px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 13px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .btn {
+
+            text-decoration: none;
+
+            border: none;
+
+            cursor: pointer;
+
+            padding: 12px 20px;
+
+            border-radius: 11px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .btn:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.25);
+        }
+
+
+        .btn-primary {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: white;
+        }
+
+
+        .btn-secondary {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0891b2,
+                    #2563eb
+                );
+
+            color: white;
+        }
+
+
+        .btn-outline {
+
+            background:
+                rgba(255,255,255,0.08);
+
+            color: #bfdbfe;
+
+            border:
+                1px solid #60a5fa;
+        }
+
+
+        .btn-outline:hover {
+
+            color: white;
+
+            background:
+                rgba(59,130,246,0.20);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+
+            text-align: center;
+
+            padding: 25px 20px;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           ANIMATION
+        ====================================================== */
+
+        @keyframes cardAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(15px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        .content-grid > .info-card {
+
+            animation:
+                cardAppear 0.7s ease both;
+        }
+
+
+        .content-grid > .info-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+
+        .content-grid > .info-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+
+        .content-grid > .info-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 850px) {
+
+            .navbar {
+
+                flex-direction: column;
+            }
+
+
+            .nav-links {
+
+                justify-content:
+                    center;
+            }
+
+
+            .content-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .full-width {
+
+                grid-column:
+                    auto;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .page-wrapper {
+
+                width: 94%;
+
+                margin-top: 22px;
+            }
+
+
+            .result-card {
+
+                padding:
+                    22px 16px;
+            }
+
+
+            .result-heading h1 {
+
+                font-size: 24px;
+            }
+
+
+            .prediction-value {
+
+                font-size: 23px;
+            }
+
+
+            .info-card {
+
+                padding: 20px;
+            }
+
+
+            .card-title {
+
+                font-size: 18px;
+            }
+
+
+            .info-list li {
+
+                padding:
+                    12px;
+            }
+
+
+            .action-section {
+
+                flex-direction:
+                    column;
+            }
+
+
+            .action-section .btn {
+
+                width: 100%;
+            }
+
+
+            .chart-area {
+
+                min-width:
+                    500px;
+            }
+
+
+            .counterfactual-card {
+
+                padding: 20px;
+            }
+        }
+    /* =====================================================
+   SPECIAL FONT ONLY FOR 4 INFORMATION CARDS
+   ===================================================== */
+
+/* Card headings */
+.content-grid > .info-card:nth-child(1) .card-title,
+.content-grid > .info-card:nth-child(2) .card-title,
+.content-grid > .info-card:nth-child(3) .card-title,
+.content-grid > .info-card:nth-child(4) .card-title {
+    font-family: "Outfit", "Noto Sans Tamil", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+}
+
+/* Card content */
+.content-grid > .info-card:nth-child(1) .info-list li,
+.content-grid > .info-card:nth-child(2) .info-list li,
+.content-grid > .info-card:nth-child(3) .info-list li,
+.content-grid > .info-card:nth-child(4) .info-list li {
+    font-family: "Outfit", "Noto Sans Tamil", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    line-height: 1.7;
+}
+
+/* Text inside list */
+.content-grid > .info-card:nth-child(1) .info-list li span:last-child,
+.content-grid > .info-card:nth-child(2) .info-list li span:last-child,
+.content-grid > .info-card:nth-child(3) .info-list li span:last-child,
+.content-grid > .info-card:nth-child(4) .info-list li span:last-child {
+    font-family: "Outfit", "Noto Sans Tamil", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+/* Tamil */
+html[lang="ta"] .content-grid > .info-card:nth-child(1) .card-title,
+html[lang="ta"] .content-grid > .info-card:nth-child(2) .card-title,
+html[lang="ta"] .content-grid > .info-card:nth-child(3) .card-title,
+html[lang="ta"] .content-grid > .info-card:nth-child(4) .card-title,
+html[lang="ta"] .content-grid > .info-card:nth-child(1) .info-list li,
+html[lang="ta"] .content-grid > .info-card:nth-child(2) .info-list li,
+html[lang="ta"] .content-grid > .info-card:nth-child(3) .info-list li,
+html[lang="ta"] .content-grid > .info-card:nth-child(4) .info-list li,
+html[lang="ta"] .content-grid > .info-card:nth-child(1) .info-list li span:last-child,
+html[lang="ta"] .content-grid > .info-card:nth-child(2) .info-list li span:last-child,
+html[lang="ta"] .content-grid > .info-card:nth-child(3) .info-list li span:last-child,
+html[lang="ta"] .content-grid > .info-card:nth-child(4) .info-list li span:last-child {
+    font-family: "Noto Sans Tamil", "Outfit", sans-serif;
+}
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<nav class="navbar">
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        class="brand"
+    >
+
+        <span class="brand-icon">
+            🩺
+        </span>
+
+        <span>
+            {{ t.get(
+                'app_name',
+                'Multi Disease Prediction System'
+            ) }}
+        </span>
+
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            {{ t.get('dashboard', 'Dashboard') }}
+        </a>
+
+        <a href="{{ url_for('history') }}">
+            {{ t.get('history', 'History') }}
+        </a>
+
+        <a href="{{ url_for('statistics') }}">
+            {{ t.get('statistics', 'Statistics') }}
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            {{ t.get('profile', 'Profile') }}
+        </a>
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout-link"
+        >
+            {{ t.get('logout', 'Logout') }}
+        </a>
+
+    </div>
+
+
+    <!-- LANGUAGE -->
+
+    <form
+        action="{{ url_for('set_language') }}"
+        method="POST"
+        class="language-form"
+    >
+
+        <select
+            name="language"
+            onchange="this.form.submit()"
+        >
+
+            <option
+                value="English"
+                {% if current_language == "English" %}
+                    selected
+                {% endif %}
+            >
+                English
+            </option>
+
+            <option
+                value="Tamil"
+                {% if current_language == "Tamil" %}
+                    selected
+                {% endif %}
+            >
+                தமிழ்
+            </option>
+
+        </select>
+
+    </form>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
+<main class="page-wrapper">
+
+
+    <!-- FLASH -->
+
+    {% with messages =
+        get_flashed_messages(
+            with_categories=true
+        )
+    %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div
+                    class="
+                        flash
+                        {% if category == 'success' %}
+                            flash-success
+                        {% elif category == 'warning' %}
+                            flash-warning
+                        {% else %}
+                            flash-danger
+                        {% endif %}
+                    "
+                >
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- =================================================
+         RESULT
+    ================================================== -->
+
+    <section class="result-card">
+
+        <div class="result-heading">
+
+            <div class="result-icon">
+
+                {% if disease == "Diabetes" %}
+
+                    🩸
+
+                {% elif disease == "Heart Disease" %}
+
+                    ❤️
+
+                {% elif disease == "Breast Cancer" %}
+
+                    🔬
+
+                {% else %}
+
+                    🩺
+
+                {% endif %}
+
+            </div>
+
+
+            <h1>
+
+                {{ t.get(
+                    'prediction_result',
+                    'Prediction Result'
+                ) }}
+
+            </h1>
+
+
+            <div class="disease-name">
+
+                {% if disease == "Diabetes" %}
+
+                    {% if current_language == "Tamil" %}
+                        நீரிழிவு
+                    {% else %}
+                        Diabetes
+                    {% endif %}
+
+                {% elif disease == "Heart Disease" %}
+
+                    {% if current_language == "Tamil" %}
+                        இதய நோய்
+                    {% else %}
+                        Heart Disease
+                    {% endif %}
+
+                {% elif disease == "Breast Cancer" %}
+
+                    {% if current_language == "Tamil" %}
+                        மார்பக புற்றுநோய்
+                    {% else %}
+                        Breast Cancer
+                    {% endif %}
+
+                {% else %}
+
+                    {{ disease }}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PREDICTION STATUS
+        ================================================== -->
+
+        {% set positive_result =
+            (disease == "Diabetes"
+             and prediction == "Diabetic")
+            or
+            (disease == "Heart Disease"
+             and prediction == "Heart Disease Detected")
+            or
+            (disease == "Breast Cancer"
+             and prediction == "Malignant")
+        %}
+
+
+        <div
+            class="
+                prediction-status
+                {% if positive_result %}
+                    status-positive
+                {% else %}
+                    status-negative
+                {% endif %}
+            "
+        >
+
+            <div class="prediction-label">
+
+                {{ t.get(
+                    'prediction',
+                    'Prediction'
+                ) }}
+
+            </div>
+
+
+            <div
+                class="
+                    prediction-value
+                    {% if positive_result %}
+                        positive-text
+                    {% else %}
+                        negative-text
+                    {% endif %}
+                "
+            >
+
+                {% if positive_result %}
+
+                    ⚠️
+
+                {% else %}
+
+                    ✅
+
+                {% endif %}
+
+
+                {% if disease == "Diabetes" %}
+
+                    {% if prediction == "Diabetic" %}
+
+                        {{ t.get(
+                            'diabetic',
+                            'Diabetic'
+                        ) }}
+
+                    {% else %}
+
+                        {{ t.get(
+                            'not_diabetic',
+                            'Not Diabetic'
+                        ) }}
+
+                    {% endif %}
+
+
+                {% elif disease == "Heart Disease" %}
+
+                    {% if prediction ==
+                          "Heart Disease Detected" %}
+
+                        {{ t.get(
+                            'heart_disease_detected',
+                            'Heart Disease Detected'
+                        ) }}
+
+                    {% else %}
+
+                        {{ t.get(
+                            'healthy',
+                            'Healthy'
+                        ) }}
+
+                    {% endif %}
+
+
+                {% elif disease == "Breast Cancer" %}
+
+                    {% if prediction == "Malignant" %}
+
+                        {{ t.get(
+                            'malignant',
+                            'Malignant'
+                        ) }}
+
+                    {% else %}
+
+                        {{ t.get(
+                            'benign',
+                            'Benign'
+                        ) }}
+
+                    {% endif %}
+
+
+                {% else %}
+
+                    {{ prediction }}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             RISK
+        ================================================== -->
+
+        <div class="risk-section">
+
+            <div class="risk-header">
+
+                <span class="risk-title">
+
+                    {{ t.get(
+                        'risk_percentage',
+                        'Risk Percentage'
+                    ) }}
+
+                </span>
+
+
+                <span class="risk-value">
+
+                    {{ risk|default(0)|float|round(2) }}%
+
+                </span>
+
+            </div>
+
+
+            <div class="risk-bar">
+
+                <div
+                    id="riskFill"
+                    class="risk-fill"
+                    data-risk="{{ risk|default(0)|float }}"
+                ></div>
+
+            </div>
+
+
+            <p class="risk-note">
+
+                {{ t.get(
+                    'risk_note',
+                    'This percentage represents the model-estimated probability and should not be considered a medical diagnosis.'
+                ) }}
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         INFORMATION GRID
+    ====================================================== -->
+
+    <div class="content-grid">
+
+
+        <!-- =================================================
+             REASONS
+        ================================================== -->
+
+        <section class="info-card">
+
+            <h2 class="card-title">
+
+                <span class="title-icon">
+                    🔎
+                </span>
+
+                {{ t.get(
+                    'reasons_for_prediction',
+                    'Reasons for Prediction'
+                ) }}
+
+            </h2>
+
+
+            {% if reasons %}
+
+                <ul class="info-list">
+
+                    {% for reason in reasons %}
+
+                        <li>
+
+                            <span class="list-emoji">
+
+                                {{ reason.emoji|default('🔎') }}
+
+                            </span>
+
+                            <span>
+
+                                {{ reason.text|default(reason) }}
+
+                            </span>
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p class="advice-text">
+
+                    {% if current_language == "Tamil" %}
+
+                        கூடுதல் காரணங்கள் எதுவும் கிடைக்கவில்லை.
+
+                    {% else %}
+
+                        No additional reasons are available.
+
+                    {% endif %}
+
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             RECOMMENDED FOODS
+        ================================================== -->
+
+        <section class="info-card">
+
+            <h2 class="card-title">
+
+                <span class="title-icon">
+                    🥗
+                </span>
+
+                {{ t.get(
+                    'recommended_foods',
+                    'Recommended Foods'
+                ) }}
+
+            </h2>
+
+
+            {% if diet %}
+
+                <ul class="info-list">
+
+                    {% for item in diet %}
+
+                        <li>
+
+                            <span class="list-emoji">
+
+                                {{ item.emoji|default('🥗') }}
+
+                            </span>
+
+                            <span>
+
+                                {{ item.text|default(item) }}
+
+                            </span>
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p class="advice-text">
+
+                    {% if current_language == "Tamil" %}
+
+                        குறிப்பிட்ட உணவு பரிந்துரைகள்
+                        எதுவும் கிடைக்கவில்லை.
+
+                    {% else %}
+
+                        No specific food recommendations
+                        are available.
+
+                    {% endif %}
+
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             FOODS TO AVOID
+        ================================================== -->
+
+        <section class="info-card">
+
+            <h2 class="card-title">
+
+                <span class="title-icon">
+                    🚫
+                </span>
+
+                {{ t.get(
+                    'foods_to_avoid',
+                    'Foods to Avoid'
+                ) }}
+
+            </h2>
+
+
+            {% if avoid %}
+
+                <ul class="info-list">
+
+                    {% for item in avoid %}
+
+                        <li>
+
+                            <span class="list-emoji">
+
+                                {{ item.emoji|default('🚫') }}
+
+                            </span>
+
+                            <span>
+
+                                {{ item.text|default(item) }}
+
+                            </span>
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p class="advice-text">
+
+                    {% if current_language == "Tamil" %}
+
+                        தவிர்க்க வேண்டிய குறிப்பிட்ட
+                        உணவுகள் எதுவும் இல்லை.
+
+                    {% else %}
+
+                        No specific foods to avoid
+                        are available.
+
+                    {% endif %}
+
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             EXERCISE
+        ================================================== -->
+
+        <section class="info-card">
+
+            <h2 class="card-title">
+
+                <span class="title-icon">
+                    🏃
+                </span>
+
+                {{ t.get(
+                    'exercise',
+                    'Exercise Suggestions'
+                ) }}
+
+            </h2>
+
+
+            {% if exercise %}
+
+                <ul class="info-list">
+
+                    {% for item in exercise %}
+
+                        <li>
+
+                            <span class="list-emoji">
+
+                                {{ item.emoji|default('🏃') }}
+
+                            </span>
+
+                            <span>
+
+                                {{ item.text|default(item) }}
+
+                            </span>
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p class="advice-text">
+
+                    {% if current_language == "Tamil" %}
+
+                        குறிப்பிட்ட உடற்பயிற்சி
+                        பரிந்துரைகள் எதுவும் கிடைக்கவில்லை.
+
+                    {% else %}
+
+                        No specific exercise recommendations
+                        are available.
+
+                    {% endif %}
+
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             SHAP
+        ================================================== -->
+
+        <section
+            class="info-card explain-card full-width"
+        >
+
+            <h2 class="card-title">
+
+                <span class="title-icon">
+                    📊
+                </span>
+
+                {% if current_language == "Tamil" %}
+                    SHAP விளக்கம்
+                {% else %}
+                    SHAP Explanation
+                {% endif %}
+
+            </h2>
+
+
+            <p class="explain-intro">
+
+                {% if current_language == "Tamil" %}
+
+                    இந்த கணிப்பிற்கு எந்த உள்ளீட்டு
+                    அம்சங்கள் அதிகமாக பங்களித்தன என்பதை
+                    SHAP விளக்குகிறது.
+
+                {% else %}
+
+                    SHAP shows which input features
+                    contributed most to this prediction.
+
+                {% endif %}
+
+            </p>
+
+
+            {% if shap_data and
+                  (
+                    shap_data.waterfall
+                    or
+                    shap_data.importance
+                    or
+                    shap_data.feature_values
+                  )
+            %}
+
+
+                <!-- SHAP WATERFALL -->
+
+                {% if shap_data.waterfall %}
+
+                    <div class="chart-container">
+
+                        <h3>
+                            🔎
+
+                            {% if current_language == "Tamil" %}
+                                SHAP Waterfall விளக்கம்
+                            {% else %}
+                                SHAP Waterfall Explanation
+                            {% endif %}
+
+                        </h3>
+
+
+                        <p>
+
+                            {% if current_language == "Tamil" %}
+
+                                ஒவ்வொரு உள்ளீட்டு அம்சமும்
+                                இந்த குறிப்பிட்ட கணிப்பில்
+                                எவ்வாறு பங்களித்தது என்பதை
+                                இந்த chart காட்டுகிறது.
+
+                            {% else %}
+
+                                This chart shows how individual
+                                input features contributed to
+                                this specific prediction.
+
+                            {% endif %}
+
+                        </p>
+
+
+                        <img
+                            src="{{ shap_data.waterfall }}"
+                            alt="SHAP Waterfall Explanation"
+                            class="explanation-image"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- SHAP IMPORTANCE -->
+
+                {% if shap_data.importance %}
+
+                    <div class="chart-container">
+
+                        <h3>
+                            📈
+
+                            {% if current_language == "Tamil" %}
+                                SHAP Feature Importance
+                            {% else %}
+                                SHAP Feature Importance
+                            {% endif %}
+
+                        </h3>
+
+
+                        <p>
+
+                            {% if current_language == "Tamil" %}
+
+                                அதிகமான SHAP value கொண்ட
+                                features கணிப்பில் அதிக
+                                தாக்கத்தை ஏற்படுத்துகின்றன.
+
+                            {% else %}
+
+                                Features with larger absolute
+                                SHAP values have a stronger
+                                influence on the prediction.
+
+                            {% endif %}
+
+                        </p>
+
+
+                        <img
+                            src="{{ shap_data.importance }}"
+                            alt="SHAP Feature Importance"
+                            class="explanation-image"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- SHAP FEATURE TABLE -->
+
+                {% if shap_data.feature_values %}
+
+                    <div class="chart-container">
+
+                        <h3>
+                            📋
+
+                            {% if current_language == "Tamil" %}
+                                Feature Contributions
+                            {% else %}
+                                Feature Contributions
+                            {% endif %}
+
+                        </h3>
+
+
+                        <div class="feature-table-container">
+
+                            <table class="feature-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Feature
+                                        </th>
+
+                                        <th>
+                                            Input Value
+                                        </th>
+
+                                        <th>
+                                            SHAP Value
+                                        </th>
+
+                                        <th>
+                                            Effect
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+                                    {% for item in
+                                        shap_data.feature_values %}
+
+                                        <tr>
+
+                                            <td>
+                                                {{ item.feature }}
+                                            </td>
+
+
+                                            <td>
+
+                                                {{
+                                                    "%.2f"|format(
+                                                        item.value|float
+                                                    )
+                                                }}
+
+                                            </td>
+
+
+                                            <td>
+
+                                                {{
+                                                    "%.6f"|format(
+                                                        item.shap|float
+                                                    )
+                                                }}
+
+                                            </td>
+
+
+                                            <td>
+
+                                                {% if item.shap|float > 0 %}
+
+                                                    <span
+                                                        class="positive-effect"
+                                                    >
+
+                                                        ↑ Positive
+
+                                                    </span>
+
+                                                {% elif item.shap|float < 0 %}
+
+                                                    <span
+                                                        class="negative-effect"
+                                                    >
+
+                                                        ↓ Negative
+
+                                                    </span>
+
+                                                {% else %}
+
+                                                    Neutral
+
+                                                {% endif %}
+
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+            {% else %}
+
+                <p class="advice-text">
+
+                    {% if current_language == "Tamil" %}
+
+                        இந்த கணிப்பிற்கான SHAP விளக்கம்
+                        உருவாக்கப்படவில்லை.
+
+                    {% else %}
+
+                        SHAP explanation could not be generated
+                        for this prediction.
+
+                    {% endif %}
+
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             LIME
+        ================================================== -->
+
+        <section
+            class="info-card explain-card full-width"
+        >
+
+            <h2 class="card-title">
+
+                <span class="title-icon">
+                    🔬
+                </span>
+
+                {% if current_language == "Tamil" %}
+                    LIME விளக்கம்
+                {% else %}
+                    LIME Explanation
+                {% endif %}
+
+            </h2>
+
+
+            <p class="explain-intro">
+
+                {% if current_language == "Tamil" %}
+
+                    இந்த கணிப்பில் முக்கியமான local
+                    features எவை என்பதை LIME விளக்குகிறது.
+
+                {% else %}
+
+                    LIME explains the prediction by showing
+                    the most influential local features.
+
+                {% endif %}
+
+            </p>
+
+
+            {% if lime_data and lime_data.features %}
+
+
+                {% for item in lime_data.features %}
+
+                    <div class="lime-feature">
+
+                        <span class="lime-feature-name">
+
+                            {{ item.feature }}
+
+                        </span>
+
+
+                        {% set weight =
+                            item.weight|float
+                        %}
+
+
+                        <span
+                            class="
+                                lime-weight
+                                {% if weight > 0 %}
+                                    lime-positive
+                                {% elif weight < 0 %}
+                                    lime-negative
+                                {% endif %}
+                            "
+                        >
+
+                            {% if weight > 0 %}
+                                +
+                            {% endif %}
+
+                            {{ "%.6f"|format(weight) }}
+
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+
+                {% if lime_data.html %}
+
+                    <a
+                        href="{{ lime_data.html }}"
+                        target="_blank"
+                        class="lime-html-link"
+                    >
+
+                        🔗
+
+                        {% if current_language == "Tamil" %}
+                            விரிவான LIME விளக்கத்தை திறக்கவும்
+                        {% else %}
+                            Open Detailed LIME Explanation
+                        {% endif %}
+
+                    </a>
+
+                {% endif %}
+
+
+            {% else %}
+
+                <p class="advice-text">
+
+                    {% if current_language == "Tamil" %}
+
+                        இந்த கணிப்பிற்கான LIME விளக்கம்
+                        உருவாக்கப்படவில்லை.
+
+                    {% else %}
+
+                        LIME explanation could not be generated
+                        for this prediction.
+
+                    {% endif %}
+
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             COUNTERFACTUAL
+        ================================================== -->
+
+        <section class="info-card explain-card full-width">
+
+            <h2 class="card-title">
+
+                <span class="title-icon">
+                    🔄
+                </span>
+
+                {% if current_language == "Tamil" %}
+                    Counterfactual விளக்கம்
+                {% else %}
+                    Counterfactual Explanation
+                {% endif %}
+
+            </h2>
+
+
+            <p class="explain-intro">
+
+                {% if current_language == "Tamil" %}
+
+                    சில input values மாற்றப்பட்டால்
+                    prediction எவ்வாறு மாறக்கூடும் என்பதை
+                    இந்த விளக்கம் காட்டுகிறது.
+
+                {% else %}
+
+                    This section shows hypothetical input
+                    changes that may change the machine
+                    learning prediction.
+
+                {% endif %}
+
+            </p>
+
+
+            {% if counterfactual_data %}
+
+                {% if counterfactual_data.available %}
+
+                    {% if counterfactual_data.found %}
+
+                        <div class="counterfactual-message">
+
+                            💡
+
+                            {{ counterfactual_data.message }}
+
+                        </div>
+
+
+                        <div class="counterfactual-table-container">
+
+                            <table class="counterfactual-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Feature
+                                        </th>
+
+                                        <th>
+                                            Current Value
+                                        </th>
+
+                                        <th>
+                                            Hypothetical Value
+                                        </th>
+
+                                        <th>
+                                            Change
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+                                    {% for change in
+                                        counterfactual_data.changes %}
+
+                                        <tr>
+
+                                            <td>
+                                                {{ change.feature }}
+                                            </td>
+
+                                            <td>
+                                                {{ change.old_value }}
+                                            </td>
+
+                                            <td>
+                                                {{ change.new_value }}
+                                            </td>
+
+                                            <td>
+                                                {{ change.difference }}
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <div class="counterfactual-note">
+
+                            ⚠️
+
+                            {% if current_language == "Tamil" %}
+
+                                இவை hypothetical model-generated
+                                changes மட்டுமே. இவை மருத்துவ ஆலோசனை
+                                அல்லது உறுதியான சிகிச்சை பரிந்துரைகள்
+                                அல்ல.
+
+                            {% else %}
+
+                                These are hypothetical
+                                model-generated changes, not
+                                medical advice or guaranteed
+                                treatment recommendations.
+
+                            {% endif %}
+
+                        </div>
+
+
+                    {% else %}
+
+                        <div class="counterfactual-empty">
+
+                            ℹ️
+
+                            {{ counterfactual_data.message }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                {% else %}
+
+                    <div class="counterfactual-empty">
+
+                        ⚠️
+
+                        {% if current_language == "Tamil" %}
+
+                            Counterfactual விளக்கம் தற்போது
+                            கிடைக்கவில்லை.
+
+                        {% else %}
+
+                            Counterfactual explanation is
+                            currently unavailable.
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+
+            {% else %}
+
+                <div class="counterfactual-empty">
+
+                    ℹ️
+
+                    {% if current_language == "Tamil" %}
+
+                        Counterfactual விளக்கம் உருவாக்கப்படவில்லை.
+
+                    {% else %}
+
+                        No counterfactual explanation
+                        was generated.
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             RISK PREDICTION HISTORY
+        ================================================== -->
+
+        <section
+            class="info-card history-card full-width"
+        >
+
+            <h2 class="card-title">
+
+                <span class="title-icon">
+                    📈
+                </span>
+
+                {% if current_language == "Tamil" %}
+                    ஆபத்து கணிப்பு வரலாறு
+                {% else %}
+                    Risk Prediction History
+                {% endif %}
+
+            </h2>
+
+
+            <p class="explain-intro">
+
+                {% if current_language == "Tamil" %}
+
+                    முந்தைய {{ disease }} risk percentage
+                    விவரங்கள்.
+
+                {% else %}
+
+                    Previous {{ disease }} risk percentages.
+
+                {% endif %}
+
+            </p>
+
+
+            <div
+                id="historyContainer"
+                class="history-chart"
+            >
+
+                <div
+                    id="historyLoading"
+                    class="history-loading"
+                >
+
+                    {% if current_language == "Tamil" %}
+
+                        கணிப்பு வரலாறு ஏற்றப்படுகிறது...
+
+                    {% else %}
+
+                        Loading prediction history...
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             MEDICAL ADVICE
+        ================================================== -->
+
+        <section
+            class="info-card full-width advice-card"
+        >
+
+            <h2 class="card-title">
+
+                <span class="title-icon">
+                    👨‍⚕️
+                </span>
+
+                {{ t.get(
+                    'medical_advice',
+                    'Medical Advice'
+                ) }}
+
+            </h2>
+
+
+            <p class="advice-text">
+
+                {% if advice %}
+
+                    {{ advice }}
+
+                {% else %}
+
+                    {{ t.get(
+                        'default_advice',
+                        'Please consult a qualified healthcare professional for proper medical evaluation.'
+                    ) }}
+
+                {% endif %}
+
+            </p>
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================================
+         BUTTONS
+    ====================================================== -->
+
+    <div class="action-section">
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="btn btn-primary"
+        >
+
+            🏠
+
+            {{ t.get(
+                'back_to_dashboard',
+                'Back to Dashboard'
+            ) }}
+
+        </a>
+
+
+        <a
+            href="{{ url_for('history') }}"
+            class="btn btn-secondary"
+        >
+
+            📋
+
+            {{ t.get(
+                'view_history',
+                'View History'
+            ) }}
+
+        </a>
+
+
+        {% if disease == "Diabetes" %}
+
+            <a
+                href="{{ url_for('diabetes') }}"
+                class="btn btn-outline"
+            >
+
+                🩸
+
+                {{ t.get(
+                    'new_prediction',
+                    'New Prediction'
+                ) }}
+
+            </a>
+
+
+        {% elif disease == "Heart Disease" %}
+
+            <a
+                href="{{ url_for('heart') }}"
+                class="btn btn-outline"
+            >
+
+                ❤️
+
+                {{ t.get(
+                    'new_prediction',
+                    'New Prediction'
+                ) }}
+
+            </a>
+
+
+        {% elif disease == "Breast Cancer" %}
+
+            <a
+                href="{{ url_for('cancer') }}"
+                class="btn btn-outline"
+            >
+
+                🔬
+
+                {{ t.get(
+                    'new_prediction',
+                    'New Prediction'
+                ) }}
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    © {{ current_year|default(2026) }}
+
+    {{ t.get(
+        'app_name',
+        'Multi Disease Prediction System'
+    ) }}
+
+    <br>
+
+    <span>
+
+        {{ t.get(
+            'medical_disclaimer_short',
+            'For educational purposes only. This system does not replace professional medical advice.'
+        ) }}
+
+    </span>
+
+</footer>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+/* =========================================================
+   PAGE LOAD
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        /* ================================================
+           RISK BAR
+        ================================================= */
+
+        const riskFill =
+            document.getElementById(
+                "riskFill"
+            );
+
+
+        if (riskFill) {
+
+            let risk =
+                parseFloat(
+                    riskFill.getAttribute(
+                        "data-risk"
+                    )
+                );
+
+
+            if (isNaN(risk)) {
+                risk = 0;
+            }
+
+
+            risk =
+                Math.max(
+                    0,
+                    Math.min(
+                        100,
+                        risk
+                    )
+                );
+
+
+            setTimeout(
+                function () {
+
+                    riskFill.style.width =
+                        risk + "%";
+
+                },
+                100
+            );
+        }
+
+
+        /* ================================================
+           LOAD RISK HISTORY
+        ================================================= */
+
+        loadRiskHistory();
+
+    }
+);
+
+
+/* =========================================================
+   LOAD RISK HISTORY
+========================================================= */
+
+function loadRiskHistory() {
+
+    const container =
+        document.getElementById(
+            "historyContainer"
+        );
+
+
+    if (!container) {
+        return;
+    }
+
+
+    const disease =
+        "{{ disease|e }}";
+
+
+    const tamil =
+        "{{ 'true' if current_language == 'Tamil' else 'false' }}"
+        === "true";
+
+
+    const url =
+        "/risk-history/"
+        +
+        encodeURIComponent(
+            disease
+        );
+
+
+    fetch(url)
+
+        .then(
+            response => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to load history"
+                    );
+                }
+
+                return response.json();
+
+            }
+        )
+
+        .then(
+            data => {
+
+                container.innerHTML = "";
+
+
+                if (
+                    !Array.isArray(data)
+                    ||
+                    data.length === 0
+                ) {
+
+                    container.innerHTML =
+
+                        '<div class="history-loading">' +
+
+                        (
+                            tamil
+                            ?
+                            "முந்தைய கணிப்பு வரலாறு இல்லை."
+                            :
+                            "No previous prediction history is available."
+                        )
+
+                        +
+
+                        '</div>';
+
+                    return;
+                }
+
+
+                /* =========================================
+                   CHART AREA
+                ========================================== */
+
+                const chartArea =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                chartArea.className =
+                    "chart-area";
+
+
+                /* =========================================
+                   CREATE BARS
+                ========================================== */
+
+                data.forEach(
+                    function (item) {
+
+                        let risk =
+                            parseFloat(
+                                item.risk
+                            );
+
+
+                        if (isNaN(risk)) {
+                            risk = 0;
+                        }
+
+
+                        risk =
+                            Math.max(
+                                0,
+                                Math.min(
+                                    100,
+                                    risk
+                                )
+                            );
+
+
+                        /* COLUMN */
+
+                        const column =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        column.className =
+                            "chart-column";
+
+
+                        /* RISK TEXT */
+
+                        const riskText =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        riskText.className =
+                            "chart-risk";
+
+
+                        riskText.textContent =
+                            risk.toFixed(1)
+                            +
+                            "%";
+
+
+                        /* BAR */
+
+                        const bar =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        bar.className =
+                            "chart-bar";
+
+
+                        bar.style.height =
+                            "0%";
+
+
+                        /* DATE */
+
+                        const date =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        date.className =
+                            "chart-date";
+
+
+                        date.textContent =
+                            formatDate(
+                                item.date
+                            );
+
+
+                        /* APPEND */
+
+                        column.appendChild(
+                            riskText
+                        );
+
+
+                        column.appendChild(
+                            bar
+                        );
+
+
+                        column.appendChild(
+                            date
+                        );
+
+
+                        chartArea.appendChild(
+                            column
+                        );
+
+
+                        /* ANIMATE */
+
+                        setTimeout(
+                            function () {
+
+                                bar.style.height =
+                                    risk + "%";
+
+                            },
+                            100
+                        );
+
+                    }
+                );
+
+
+                container.appendChild(
+                    chartArea
+                );
+
+            }
+        )
+
+        .catch(
+            function (error) {
+
+                console.error(
+                    "Risk history error:",
+                    error
+                );
+
+
+                container.innerHTML =
+
+                    '<div class="history-loading">' +
+
+                    (
+                        tamil
+                        ?
+                        "கணிப்பு வரலாற்றை ஏற்ற முடியவில்லை."
+                        :
+                        "Unable to load prediction history."
+                    )
+
+                    +
+
+                    '</div>';
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   FORMAT DATE
+========================================================= */
+
+function formatDate(
+    dateString
+) {
+
+    if (!dateString) {
+        return "";
+    }
+
+
+    try {
+
+        const date =
+            new Date(
+                dateString.replace(
+                    " ",
+                    "T"
+                )
+            );
+
+
+        if (
+            isNaN(
+                date.getTime()
+            )
+        ) {
+
+            return dateString;
+
+        }
+
+
+        return date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        return dateString;
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

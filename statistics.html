@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="{{ 'ta' if current_language == 'Tamil' else 'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ t.statistics }} |
+        {{ t.app_name }}
+    </title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #12304a 0%,
+                    #081827 35%,
+                    #050d16 100%
+                );
+
+            color: #f1f5f9;
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 18px 6%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(5,15,26,.95);
+
+            border-bottom:
+                1px solid rgba(255,255,255,.08);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00b4d8,
+                    #0077b6
+                );
+
+            font-size: 22px;
+        }
+
+        .brand-text h2 {
+            font-size: 18px;
+        }
+
+        .brand-text span {
+            display: block;
+            margin-top: 3px;
+
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #cbd5e1;
+
+            padding: 9px 14px;
+            border-radius: 9px;
+
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            color: white;
+            background: rgba(255,255,255,.08);
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            color: white;
+
+            padding: 9px 15px;
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef4444,
+                    #b91c1c
+                );
+
+            font-size: 14px;
+        }
+
+        .language-box select {
+            background: #111827;
+            color: white;
+
+            border: 1px solid #334155;
+            border-radius: 8px;
+
+            padding: 8px 10px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 50px 0 70px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+
+            padding: 7px 15px;
+            border-radius: 30px;
+
+            background: rgba(0,180,216,.10);
+            border: 1px solid rgba(0,180,216,.25);
+
+            color: #67e8f9;
+            font-size: 12px;
+
+            margin-bottom: 15px;
+        }
+
+        .page-heading h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .page-heading p {
+            max-width: 700px;
+            margin: auto;
+
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 22px;
+        }
+
+        .stat-card,
+        .disease-card,
+        .info-panel {
+            background: rgba(15,23,42,.80);
+
+            border:
+                1px solid rgba(255,255,255,.08);
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,.25);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            margin: 18px 0 8px;
+        }
+
+        .stat-description {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            margin: 45px 0 20px;
+            font-size: 24px;
+        }
+
+        .disease-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 22px;
+        }
+
+        .disease-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .disease-icon {
+            font-size: 28px;
+        }
+
+        .disease-name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .disease-count {
+            font-size: 40px;
+            font-weight: 800;
+            margin-top: 20px;
+        }
+
+        progress {
+            width: 100%;
+            height: 10px;
+            margin-top: 15px;
+        }
+
+        .percentage {
+            margin-top: 10px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .info-panel {
+            margin-top: 30px;
+        }
+
+        .info-panel h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .info-panel > p {
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .info-list {
+            margin-top: 18px;
+
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 12px;
+        }
+
+        .info-item {
+            padding: 14px;
+
+            background: rgba(0,0,0,.15);
+
+            border-radius: 10px;
+
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+
+            padding: 25px;
+
+            border-top:
+                1px solid rgba(255,255,255,.07);
+
+            color: #64748b;
+
+            line-height: 1.8;
+        }
+
+        @media(max-width:900px) {
+
+            .disease-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:700px) {
+
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .stats-grid,
+            .disease-grid,
+            .info-list {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-right {
+                width: 100%;
+            }
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="brand">
+
+        <div class="brand-icon">
+            ❤️
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                {{ t.app_name }}
+            </h2>
+
+            <span>
+                {{ t.app_short }}
+            </span>
+
+        </div>
+
+    </a>
+
+    <div class="nav-right">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="nav-link">
+            {{ t.dashboard }}
+        </a>
+
+        <a href="{{ url_for('history') }}"
+           class="nav-link">
+            {{ t.history }}
+        </a>
+
+        <a href="{{ url_for('statistics') }}"
+           class="nav-link">
+            {{ t.statistics }}
+        </a>
+
+        <div class="language-box">
+
+            <form action="{{ url_for('set_language') }}"
+                  method="POST">
+
+                <select name="language"
+                        onchange="this.form.submit()">
+
+                    <option value="English"
+                        {% if current_language == 'English' %}
+                        selected
+                        {% endif %}>
+                        {{ t.english }}
+                    </option>
+
+                    <option value="Tamil"
+                        {% if current_language == 'Tamil' %}
+                        selected
+                        {% endif %}>
+                        {{ t.tamil }}
+                    </option>
+
+                </select>
+
+            </form>
+
+        </div>
+
+        <a href="{{ url_for('logout') }}"
+           class="logout-btn">
+            {{ t.logout }}
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <section class="page-heading">
+
+        <div class="badge">
+            {{ t.system_analytics }}
+        </div>
+
+        <h1>
+            {{ t.prediction_statistics }}
+        </h1>
+
+        <p>
+            {{ t.statistics_description }}
+        </p>
+
+    </section>
+
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-label">
+                    {{ t.total_registered_users }}
+                </div>
+
+                <div class="stat-icon">
+                    👥
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ total_users }}
+            </div>
+
+            <div class="stat-description">
+                {{ t.registered_users_description }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-label">
+                    {{ t.total_predictions }}
+                </div>
+
+                <div class="stat-icon">
+                    📊
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ total_predictions }}
+            </div>
+
+            <div class="stat-description">
+                {{ t.total_predictions_description }}
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <h2 class="section-title">
+        {{ t.disease_prediction_activity }}
+    </h2>
+
+
+    <section class="disease-grid">
+
+        <div class="disease-card">
+
+            <div class="disease-header">
+
+                <div class="disease-icon">
+                    🩸
+                </div>
+
+                <div class="disease-name">
+                    {{ t.diabetes }}
+                </div>
+
+            </div>
+
+            <div class="disease-count">
+                {{ diabetes_count }}
+            </div>
+
+            <progress
+                value="{{ diabetes_percentage }}"
+                max="100">
+            </progress>
+
+            <div class="percentage">
+                {{ diabetes_percentage }}
+                {{ t.percent_of_predictions }}
+            </div>
+
+        </div>
+
+
+        <div class="disease-card">
+
+            <div class="disease-header">
+
+                <div class="disease-icon">
+                    ❤️
+                </div>
+
+                <div class="disease-name">
+                    {{ t.heart_disease }}
+                </div>
+
+            </div>
+
+            <div class="disease-count">
+                {{ heart_count }}
+            </div>
+
+            <progress
+                value="{{ heart_percentage }}"
+                max="100">
+            </progress>
+
+            <div class="percentage">
+                {{ heart_percentage }}
+                {{ t.percent_of_predictions }}
+            </div>
+
+        </div>
+
+
+        <div class="disease-card">
+
+            <div class="disease-header">
+
+                <div class="disease-icon">
+                    🔬
+                </div>
+
+                <div class="disease-name">
+                    {{ t.breast_cancer }}
+                </div>
+
+            </div>
+
+            <div class="disease-count">
+                {{ cancer_count }}
+            </div>
+
+            <progress
+                value="{{ cancer_percentage }}"
+                max="100">
+            </progress>
+
+            <div class="percentage">
+                {{ cancer_percentage }}
+                {{ t.percent_of_predictions }}
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="info-panel">
+
+        <h3>
+            {{ t.about_statistics }}
+        </h3>
+
+        <p>
+            {{ t.statistics_information }}
+        </p>
+
+        <div class="info-list">
+
+            <div class="info-item">
+                👥 {{ t.registered_users_info }}
+            </div>
+
+            <div class="info-item">
+                📊 {{ t.prediction_records_info }}
+            </div>
+
+            <div class="info-item">
+                🩸 {{ t.diabetes_records_info }}
+            </div>
+
+            <div class="info-item">
+                ❤️ {{ t.heart_records_info }}
+            </div>
+
+            <div class="info-item">
+                🔬 {{ t.cancer_records_info }}
+            </div>
+
+            <div class="info-item">
+                🔐 {{ t.authentication_info }}
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    {{ t.app_name }}
+
+    <br>
+
+    {{ t.footer_ml }}
+
+</footer>
+
+</body>
+</html>

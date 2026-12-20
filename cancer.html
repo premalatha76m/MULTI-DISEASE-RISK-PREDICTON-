@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="{{ 'ta' if current_language == 'Tamil' else 'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if current_language == 'Tamil' %}
+            மார்பக புற்றுநோய் கணிப்பு
+        {% else %}
+            Breast Cancer Prediction
+        {% endif %}
+        |
+        {% if current_language == 'Tamil' %}
+            பல நோய் கணிப்பு அமைப்பு
+        {% else %}
+            Multi Disease Prediction System
+        {% endif %}
+    </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, "Noto Sans Tamil", sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #170d1d,
+                #24122e,
+                #07141f
+            );
+            color: white;
+        }
+
+        .navbar {
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background: #100b16;
+            border-bottom: 1px solid #402550;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-right a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav-right a:hover {
+            background: #321c40;
+            color: white;
+        }
+
+        .language-form {
+            margin: 0;
+        }
+
+        .language-select {
+            background: #1c1024;
+            color: white;
+            border: 1px solid #56386a;
+            border-radius: 8px;
+            padding: 8px 10px;
+            cursor: pointer;
+        }
+
+        .logout {
+            background: #dc2626;
+            color: white !important;
+        }
+
+        .logout:hover {
+            background: #b91c1c !important;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cancer-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(
+                135deg,
+                #a855f7,
+                #7e22ce
+            );
+            font-size: 34px;
+            box-shadow: 0 12px 30px rgba(168, 85, 247, 0.3);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .card {
+            background: #150f1d;
+            border: 1px solid #49305a;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #49305a;
+            font-size: 20px;
+            color: #e9d5ff;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .section-subtitle {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #f8fafc;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #ef4444;
+            margin-left: 3px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid #5a4668;
+            background: #0d0912;
+            color: white;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #c084fc;
+            box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.12);
+        }
+
+        small {
+            color: #94a3b8;
+            margin-top: 6px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .range-info {
+            margin-top: 5px;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .notice {
+            margin-top: 30px;
+            padding: 16px;
+            border-radius: 10px;
+            background: rgba(126, 34, 206, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            color: #e9d5ff;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .predict-btn,
+        .back-btn {
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .predict-btn {
+            background: linear-gradient(
+                135deg,
+                #a855f7,
+                #7e22ce
+            );
+            color: white;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .predict-btn:hover {
+            background: linear-gradient(
+                135deg,
+                #9333ea,
+                #6b21a8
+            );
+        }
+
+        .back-btn {
+            color: #cbd5e1;
+            border: 1px solid #475569;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .back-btn:hover {
+            background: #321c40;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            border-top: 1px solid #2b1935;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-right {
+                width: 100%;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .predict-btn,
+            .back-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('dashboard') }}" class="brand">
+            🔬
+            {% if current_language == 'Tamil' %}
+                பல நோய் கணிப்பு அமைப்பு
+            {% else %}
+                Multi Disease Prediction System
+            {% endif %}
+        </a>
+
+        <div class="nav-right">
+
+            <a href="{{ url_for('dashboard') }}">
+                {% if current_language == 'Tamil' %}
+                    முகப்பு பலகை
+                {% else %}
+                    Dashboard
+                {% endif %}
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                {% if current_language == 'Tamil' %}
+                    கணிப்பு வரலாறு
+                {% else %}
+                    Prediction History
+                {% endif %}
+            </a>
+
+            <a href="{{ url_for('statistics') }}">
+                {% if current_language == 'Tamil' %}
+                    புள்ளிவிவரங்கள்
+                {% else %}
+                    Statistics
+                {% endif %}
+            </a>
+
+            <form
+                action="{{ url_for('set_language') }}"
+                method="POST"
+                class="language-form"
+            >
+                <select
+                    name="language"
+                    class="language-select"
+                    onchange="this.form.submit()"
+                >
+
+                    <option
+                        value="English"
+                        {% if current_language == 'English' %}selected{% endif %}
+                    >
+                        English
+                    </option>
+
+                    <option
+                        value="Tamil"
+                        {% if current_language == 'Tamil' %}selected{% endif %}
+                    >
+                        தமிழ்
+                    </option>
+
+                </select>
+            </form>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                {% if current_language == 'Tamil' %}
+                    வெளியேறு
+                {% else %}
+                    Logout
+                {% endif %}
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- MAIN -->
+    <main class="container">
+
+        <section class="header">
+
+            <div class="cancer-icon">
+                🎗️
+            </div>
+
+            <h1>
+                {% if current_language == 'Tamil' %}
+                    மார்பக புற்றுநோய் கணிப்பு
+                {% else %}
+                    Breast Cancer Prediction
+                {% endif %}
+            </h1>
+
+            <p>
+                {% if current_language == 'Tamil' %}
+                    மருத்துவப் படத்திலிருந்து பெறப்பட்ட செல்களின் அளவீடுகளை உள்ளிட்டு கணிப்பைப் பெறவும்.
+                {% else %}
+                    Enter the cell measurements used by the machine-learning model to obtain a prediction.
+                {% endif %}
+            </p>
+
+        </section>
+
+
+        <div class="card">
+
+            <form
+                method="POST"
+                action="{{ url_for('cancer') }}"
+            >
+
+                <!-- MEAN FEATURES -->
+                <h2 class="section-title">
+                    {% if current_language == 'Tamil' %}
+                        சராசரி அம்சங்கள்
+                    {% else %}
+                        Mean Features
+                    {% endif %}
+                </h2>
+
+                <p class="section-subtitle">
+                    {% if current_language == 'Tamil' %}
+                        செல்களின் சராசரி அளவீடுகளை உள்ளிடவும்.
+                    {% else %}
+                        Enter the mean measurements of the cell nuclei.
+                    {% endif %}
+                </p>
+
+                <div class="grid">
+
+                    <div class="form-group">
+                        <label for="radius_mean">
+                            {% if current_language == 'Tamil' %}
+                                ஆரம் - சராசரி
+                            {% else %}
+                                Radius Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="radius_mean"
+                            name="radius_mean"
+                            min="6.9"
+                            max="28.2"
+                            step="0.0001"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>6.9 – 28.2</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="texture_mean">
+                            {% if current_language == 'Tamil' %}
+                                மேற்பரப்பு - சராசரி
+                            {% else %}
+                                Texture Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="texture_mean"
+                            name="texture_mean"
+                            min="9.7"
+                            max="39.3"
+                            step="0.0001"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>9.7 – 39.3</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="perimeter_mean">
+                            {% if current_language == 'Tamil' %}
+                                சுற்றளவு - சராசரி
+                            {% else %}
+                                Perimeter Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="perimeter_mean"
+                            name="perimeter_mean"
+                            min="43.7"
+                            max="188.6"
+                            step="0.0001"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>43.7 – 188.6</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="area_mean">
+                            {% if current_language == 'Tamil' %}
+                                பரப்பளவு - சராசரி
+                            {% else %}
+                                Area Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="area_mean"
+                            name="area_mean"
+                            min="143"
+                            max="2502"
+                            step="0.01"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>143 – 2502</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="smoothness_mean">
+                            {% if current_language == 'Tamil' %}
+                                மென்மை - சராசரி
+                            {% else %}
+                                Smoothness Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="smoothness_mean"
+                            name="smoothness_mean"
+                            min="0.05"
+                            max="0.17"
+                            step="0.000001"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>0.05 – 0.17</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="compactness_mean">
+                            {% if current_language == 'Tamil' %}
+                                அடர்த்தி - சராசரி
+                            {% else %}
+                                Compactness Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="compactness_mean"
+                            name="compactness_mean"
+                            min="0.01"
+                            max="0.35"
+                            step="0.000001"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>0.01 – 0.35</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="concavity_mean">
+                            {% if current_language == 'Tamil' %}
+                                குழிவு - சராசரி
+                            {% else %}
+                                Concavity Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="concavity_mean"
+                            name="concavity_mean"
+                            min="0"
+                            max="0.43"
+                            step="0.000001"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>0 – 0.43</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="concave_points_mean">
+                            {% if current_language == 'Tamil' %}
+                                குழிவுப் புள்ளிகள் - சராசரி
+                            {% else %}
+                                Concave Points Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="concave_points_mean"
+                            name="concave_points_mean"
+                            min="0"
+                            max="0.21"
+                            step="0.000001"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>0 – 0.21</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="symmetry_mean">
+                            {% if current_language == 'Tamil' %}
+                                சமச்சீர் - சராசரி
+                            {% else %}
+                                Symmetry Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="symmetry_mean"
+                            name="symmetry_mean"
+                            min="0.10"
+                            max="0.31"
+                            step="0.000001"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>0.10 – 0.31</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="fractal_dimension_mean">
+                            {% if current_language == 'Tamil' %}
+                                பிராக்டல் பரிமாணம் - சராசரி
+                            {% else %}
+                                Fractal Dimension Mean
+                            {% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="fractal_dimension_mean"
+                            name="fractal_dimension_mean"
+                            min="0.049"
+                            max="0.098"
+                            step="0.000001"
+                            placeholder="{% if current_language == 'Tamil' %}மதிப்பை உள்ளிடவும்{% else %}Enter value{% endif %}"
+                            required
+                        >
+                        <small>0.049 – 0.098</small>
+                    </div>
+
+                </div>
+
+
+                <!-- STANDARD ERROR -->
+                <h2 class="section-title">
+                    {% if current_language == 'Tamil' %}
+                        நிலையான பிழை அம்சங்கள்
+                    {% else %}
+                        Standard Error Features
+                    {% endif %}
+                </h2>
+
+                <p class="section-subtitle">
+                    {% if current_language == 'Tamil' %}
+                        செல்களின் அளவீடுகளின் நிலையான பிழை மதிப்புகளை உள்ளிடவும்.
+                    {% else %}
+                        Enter the standard-error measurements used by the model.
+                    {% endif %}
+                </p>
+
+                <div class="grid">
+
+                    <div class="form-group">
+                        <label for="radius_se">
+                            {% if current_language == 'Tamil' %}ஆரம் - நிலையான பிழை{% else %}Radius SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="radius_se" name="radius_se"
+                               min="0.001" max="3.0" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0.001 – 3.0</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="texture_se">
+                            {% if current_language == 'Tamil' %}மேற்பரப்பு - நிலையான பிழை{% else %}Texture SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="texture_se" name="texture_se"
+                               min="0.3" max="4.9" step="0.0001"
+                               placeholder="Enter value" required>
+                        <small>0.3 – 4.9</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="perimeter_se">
+                            {% if current_language == 'Tamil' %}சுற்றளவு - நிலையான பிழை{% else %}Perimeter SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="perimeter_se" name="perimeter_se"
+                               min="0.7" max="22.0" step="0.0001"
+                               placeholder="Enter value" required>
+                        <small>0.7 – 22.0</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="area_se">
+                            {% if current_language == 'Tamil' %}பரப்பளவு - நிலையான பிழை{% else %}Area SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="area_se" name="area_se"
+                               min="6" max="550" step="0.01"
+                               placeholder="Enter value" required>
+                        <small>6 – 550</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="smoothness_se">
+                            {% if current_language == 'Tamil' %}மென்மை - நிலையான பிழை{% else %}Smoothness SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="smoothness_se" name="smoothness_se"
+                               min="0.001" max="0.03" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0.001 – 0.03</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="compactness_se">
+                            {% if current_language == 'Tamil' %}அடர்த்தி - நிலையான பிழை{% else %}Compactness SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="compactness_se" name="compactness_se"
+                               min="0.002" max="0.14" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0.002 – 0.14</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="concavity_se">
+                            {% if current_language == 'Tamil' %}குழிவு - நிலையான பிழை{% else %}Concavity SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="concavity_se" name="concavity_se"
+                               min="0" max="0.4" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0 – 0.4</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="concave_points_se">
+                            {% if current_language == 'Tamil' %}குழிவுப் புள்ளிகள் - நிலையான பிழை{% else %}Concave Points SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="concave_points_se" name="concave_points_se"
+                               min="0" max="0.05" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0 – 0.05</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="symmetry_se">
+                            {% if current_language == 'Tamil' %}சமச்சீர் - நிலையான பிழை{% else %}Symmetry SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="symmetry_se" name="symmetry_se"
+                               min="0.007" max="0.08" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0.007 – 0.08</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="fractal_dimension_se">
+                            {% if current_language == 'Tamil' %}பிராக்டல் பரிமாணம் - நிலையான பிழை{% else %}Fractal Dimension SE{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="fractal_dimension_se" name="fractal_dimension_se"
+                               min="0.0008" max="0.03" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0.0008 – 0.03</small>
+                    </div>
+
+                </div>
+
+
+                <!-- WORST FEATURES -->
+                <h2 class="section-title">
+                    {% if current_language == 'Tamil' %}
+                        அதிகபட்ச அளவீட்டு அம்சங்கள்
+                    {% else %}
+                        Worst Features
+                    {% endif %}
+                </h2>
+
+                <p class="section-subtitle">
+                    {% if current_language == 'Tamil' %}
+                        செல்களில் காணப்படும் அதிகபட்ச அளவீட்டு மதிப்புகளை உள்ளிடவும்.
+                    {% else %}
+                        Enter the worst-case measurements used by the model.
+                    {% endif %}
+                </p>
+
+                <div class="grid">
+
+                    <div class="form-group">
+                        <label for="radius_worst">
+                            {% if current_language == 'Tamil' %}ஆரம் - அதிகபட்சம்{% else %}Radius Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="radius_worst" name="radius_worst"
+                               min="7.9" max="36.0" step="0.0001"
+                               placeholder="Enter value" required>
+                        <small>7.9 – 36.0</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="texture_worst">
+                            {% if current_language == 'Tamil' %}மேற்பரப்பு - அதிகபட்சம்{% else %}Texture Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="texture_worst" name="texture_worst"
+                               min="12" max="50" step="0.0001"
+                               placeholder="Enter value" required>
+                        <small>12 – 50</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="perimeter_worst">
+                            {% if current_language == 'Tamil' %}சுற்றளவு - அதிகபட்சம்{% else %}Perimeter Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="perimeter_worst" name="perimeter_worst"
+                               min="50" max="252" step="0.0001"
+                               placeholder="Enter value" required>
+                        <small>50 – 252</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="area_worst">
+                            {% if current_language == 'Tamil' %}பரப்பளவு - அதிகபட்சம்{% else %}Area Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="area_worst" name="area_worst"
+                               min="180" max="4300" step="0.01"
+                               placeholder="Enter value" required>
+                        <small>180 – 4300</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="smoothness_worst">
+                            {% if current_language == 'Tamil' %}மென்மை - அதிகபட்சம்{% else %}Smoothness Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="smoothness_worst" name="smoothness_worst"
+                               min="0.07" max="0.23" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0.07 – 0.23</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="compactness_worst">
+                            {% if current_language == 'Tamil' %}அடர்த்தி - அதிகபட்சம்{% else %}Compactness Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="compactness_worst" name="compactness_worst"
+                               min="0.03" max="1.1" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0.03 – 1.1</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="concavity_worst">
+                            {% if current_language == 'Tamil' %}குழிவு - அதிகபட்சம்{% else %}Concavity Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="concavity_worst" name="concavity_worst"
+                               min="0" max="1.3" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0 – 1.3</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="concave_points_worst">
+                            {% if current_language == 'Tamil' %}குழிவுப் புள்ளிகள் - அதிகபட்சம்{% else %}Concave Points Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="concave_points_worst" name="concave_points_worst"
+                               min="0" max="0.3" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0 – 0.3</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="symmetry_worst">
+                            {% if current_language == 'Tamil' %}சமச்சீர் - அதிகபட்சம்{% else %}Symmetry Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="symmetry_worst" name="symmetry_worst"
+                               min="0.15" max="0.7" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0.15 – 0.7</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="fractal_dimension_worst">
+                            {% if current_language == 'Tamil' %}பிராக்டல் பரிமாணம் - அதிகபட்சம்{% else %}Fractal Dimension Worst{% endif %}
+                            <span class="required">*</span>
+                        </label>
+                        <input type="number" id="fractal_dimension_worst" name="fractal_dimension_worst"
+                               min="0.05" max="0.21" step="0.000001"
+                               placeholder="Enter value" required>
+                        <small>0.05 – 0.21</small>
+                    </div>
+
+                </div>
+
+
+                <!-- DISCLAIMER -->
+                <div class="notice">
+
+                    {% if current_language == 'Tamil' %}
+
+                        ⚠️ <strong>முக்கிய குறிப்பு:</strong>
+                        இந்த அமைப்பு இயந்திரக் கற்றல் மாதிரியைப் பயன்படுத்தி
+                        கல்வி மற்றும் தகவல் நோக்கங்களுக்காக கணிப்பை வழங்குகிறது.
+                        இது மருத்துவ நோயறிதல் அல்ல.
+                        மருத்துவ முடிவுகளுக்கு தகுதியான மருத்துவரை அணுகவும்.
+
+                    {% else %}
+
+                        ⚠️ <strong>Important:</strong>
+                        This system provides a machine-learning prediction
+                        for educational and informational purposes.
+                        It is not a medical diagnosis.
+                        Please consult a qualified healthcare professional
+                        for medical decisions.
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="actions">
+
+                    <button type="submit" class="predict-btn">
+
+                        {% if current_language == 'Tamil' %}
+                            🔬 மார்பக புற்றுநோயை கணிக்கவும்
+                        {% else %}
+                            🔬 Predict Breast Cancer
+                        {% endif %}
+
+                    </button>
+
+
+                    <a
+                        href="{{ url_for('dashboard') }}"
+                        class="back-btn"
+                    >
+
+                        {% if current_language == 'Tamil' %}
+                            ← முகப்பு பலகைக்குத் திரும்பு
+                        {% else %}
+                            ← Back to Dashboard
+                        {% endif %}
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        {% if current_language == 'Tamil' %}
+
+            பல நோய் கணிப்பு அமைப்பு
+            <br>
+            Flask, SQLite மற்றும் இயந்திரக் கற்றல் மூலம் உருவாக்கப்பட்டது
+
+        {% else %}
+
+            Multi Disease Prediction System
+            <br>
+            Developed using Flask, SQLite and Machine Learning
+
+        {% endif %}
+
+    </footer>
+
+</body>
+</html>

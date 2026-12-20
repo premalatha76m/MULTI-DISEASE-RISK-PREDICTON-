@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>404 - Page Not Found | Multi Disease Prediction System</title>
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #07111f,
+                    #0b1f35,
+                    #123b5d
+                );
+
+            color: #ffffff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 25px;
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .error-container {
+            width: 100%;
+            max-width: 850px;
+
+            text-align: center;
+
+            padding: 55px 40px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            border-radius: 28px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.35);
+
+            animation: fadeIn 0.7s ease;
+        }
+
+
+        /* =====================================================
+           MEDICAL ICON
+        ===================================================== */
+
+        .medical-icon {
+            width: 95px;
+            height: 95px;
+
+            margin: 0 auto 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.10);
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+
+            font-size: 45px;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* =====================================================
+           ERROR NUMBER
+        ===================================================== */
+
+        .error-code {
+            font-size: clamp(80px, 15vw, 150px);
+
+            line-height: 1;
+
+            font-weight: 800;
+
+            letter-spacing: 8px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #60a5fa,
+                    #22d3ee
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =====================================================
+           TITLE
+        ===================================================== */
+
+        .error-title {
+            font-size: 34px;
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+        ===================================================== */
+
+        .error-description {
+            max-width: 620px;
+
+            margin: 0 auto 30px;
+
+            color: #cbd5e1;
+
+            font-size: 17px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           BUTTON GROUP
+        ===================================================== */
+
+        .button-group {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+
+        /* =====================================================
+           BUTTON
+        ===================================================== */
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            min-width: 170px;
+
+            padding: 14px 25px;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+           PRIMARY BUTTON
+        ===================================================== */
+
+        .btn-primary {
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #0891b2
+                );
+
+            box-shadow:
+                0 10px 25px rgba(37, 99, 235, 0.30);
+        }
+
+
+        .btn-primary:hover {
+            box-shadow:
+                0 15px 35px rgba(37, 99, 235, 0.45);
+        }
+
+
+        /* =====================================================
+           SECONDARY BUTTON
+        ===================================================== */
+
+        .btn-secondary {
+            color: #e2e8f0;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+
+        /* =====================================================
+           SYSTEM INFORMATION
+        ===================================================== */
+
+        .system-info {
+            margin-top: 40px;
+
+            padding-top: 25px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.12);
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        .system-name {
+            color: #cbd5e1;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           ANIMATION
+        ===================================================== */
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE DESIGN
+        ===================================================== */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+
+            .error-container {
+                padding: 40px 20px;
+
+                border-radius: 22px;
+            }
+
+
+            .medical-icon {
+                width: 75px;
+                height: 75px;
+
+                font-size: 35px;
+            }
+
+
+            .error-title {
+                font-size: 26px;
+            }
+
+
+            .error-description {
+                font-size: 15px;
+            }
+
+
+            .button-group {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <main class="error-container">
+
+        <!-- Medical Icon -->
+        <div class="medical-icon">
+            🩺
+        </div>
+
+
+        <!-- Error Code -->
+        <div class="error-code">
+            404
+        </div>
+
+
+        <!-- Heading -->
+        <h1 class="error-title">
+            Page Not Found
+        </h1>
+
+
+        <!-- Description -->
+        <p class="error-description">
+            Sorry, the page you are looking for does not exist,
+            has been moved, or the address may be incorrect.
+            Please return to the home page and continue using
+            the Multi Disease Prediction System.
+        </p>
+
+
+        <!-- Buttons -->
+        <div class="button-group">
+
+            <a href="{{ url_for('index') }}"
+               class="btn btn-primary">
+                🏠 Go to Home
+            </a>
+
+
+            {% if session.get('user_id') %}
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn btn-secondary">
+                📊 Dashboard
+            </a>
+
+            {% else %}
+
+            <a href="{{ url_for('login') }}"
+               class="btn btn-secondary">
+                🔐 Login
+            </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- System Information -->
+        <div class="system-info">
+
+            <div class="system-name">
+                Multi Disease Prediction System
+            </div>
+
+            <div>
+                Diabetes • Heart Disease • Breast Cancer
+            </div>
+
+            <div>
+                AI-assisted health risk prediction
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

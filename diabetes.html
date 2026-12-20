@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="{{ current_language|default('English') }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="{{ t.get('diabetes_subtitle', 'Diabetes risk prediction using machine learning') }}">
+
+    <title>
+        {{ t.get('diabetes_prediction', 'Diabetes Prediction') }}
+        |
+        {{ t.get('app_name', 'Multi Disease Prediction System') }}
+    </title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(
+                135deg,
+                #e8fff8,
+                #f3fffb 45%,
+                #eef7ff
+            );
+            color: #212529;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .main-navbar {
+            background: linear-gradient(
+                135deg,
+                #11998e,
+                #087f73
+            );
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            color: white !important;
+            font-size: 1rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .brand i {
+            font-size: 1.35rem;
+            margin-right: 9px;
+        }
+
+        .dashboard-link {
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .dashboard-link:hover {
+            color: #d9fff8;
+            transform: translateX(-2px);
+        }
+
+        /* MAIN */
+
+        .main-section {
+            padding: 50px 15px 70px;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 35px;
+        }
+
+        .diabetes-icon {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(
+                135deg,
+                #d9fff6,
+                #edfffb
+            );
+            color: #11998e;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(17, 153, 142, 0.18);
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 span {
+            color: #11998e;
+        }
+
+        .page-header p {
+            color: #6c757d;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* CARD */
+
+        .prediction-card {
+            max-width: 1050px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
+        }
+
+        /* CARD HEADER */
+
+        .card-header-custom {
+            padding: 25px 35px;
+            color: white;
+            background: linear-gradient(
+                135deg,
+                #11998e,
+                #087f73
+            );
+        }
+
+        .card-header-custom h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card-header-custom p {
+            font-size: 0.78rem;
+            opacity: 0.9;
+            margin: 5px 0 0;
+        }
+
+        /* FORM */
+
+        .form-body {
+            padding: 35px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .section-title-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8fff8;
+            color: #11998e;
+            font-size: 0.85rem;
+        }
+
+        .section-title h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-label {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #343a40;
+            margin-bottom: 8px;
+        }
+
+        .form-label i {
+            color: #11998e;
+            margin-right: 5px;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .form-control {
+            min-height: 48px;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-size: 0.84rem;
+            transition: 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #11998e;
+            box-shadow: 0 0 0 0.2rem rgba(17, 153, 142, 0.12);
+        }
+
+        .help-text {
+            display: block;
+            color: #8a8f98;
+            font-size: 0.68rem;
+            margin-top: 5px;
+        }
+
+        .example-text {
+            display: block;
+            color: #11998e;
+            font-size: 0.67rem;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* INFO BOX */
+
+        .info-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #f0f8ff;
+            border: 1px solid #d9ecff;
+        }
+
+        .info-box i {
+            color: #0d6efd;
+            font-size: 1rem;
+            margin-top: 2px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #59636e;
+            font-size: 0.72rem;
+            line-height: 1.6;
+        }
+
+        /* BUTTON */
+
+        .predict-btn {
+            width: 100%;
+            min-height: 55px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(
+                135deg,
+                #11998e,
+                #087f73
+            );
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 700;
+            box-shadow: 0 8px 22px rgba(17, 153, 142, 0.20);
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(17, 153, 142, 0.30);
+        }
+
+        .back-btn {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 15px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 22px 15px;
+            background: #111827;
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .footer p {
+            margin-bottom: 4px;
+        }
+
+        .footer small {
+            color: #9ca3af;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .page-header h1 {
+                font-size: 1.65rem;
+            }
+
+            .form-body {
+                padding: 25px;
+            }
+
+            .card-header-custom {
+                padding: 22px 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .main-section {
+                padding: 30px 12px 45px;
+            }
+
+            .brand {
+                font-size: 0.82rem;
+            }
+
+            .dashboard-link {
+                font-size: 0.72rem;
+            }
+
+            .diabetes-icon {
+                width: 65px;
+                height: 65px;
+                font-size: 1.7rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.45rem;
+            }
+
+            .page-header p {
+                font-size: 0.78rem;
+            }
+
+            .prediction-card {
+                border-radius: 16px;
+            }
+
+            .form-body {
+                padding: 22px 18px;
+            }
+
+            .card-header-custom {
+                padding: 20px 18px;
+            }
+
+            .card-header-custom h2 {
+                font-size: 1rem;
+            }
+
+            .section-title h3 {
+                font-size: 0.92rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="main-navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a
+                href="{{ url_for('index') }}"
+                class="brand">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                {{ t.get(
+                    'app_name',
+                    'Multi Disease Prediction System'
+                ) }}
+
+            </a>
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="dashboard-link">
+
+                <i class="fa-solid fa-arrow-left me-1"></i>
+
+                {{ t.get(
+                    'dashboard',
+                    'Dashboard'
+                ) }}
+
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- MAIN -->
+
+    <main class="main-section">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div class="diabetes-icon">
+                <i class="fa-solid fa-droplet"></i>
+            </div>
+
+            <h1>
+                {{ t.get(
+                    'diabetes_prediction',
+                    'Diabetes Prediction'
+                ) }}
+            </h1>
+
+            <p>
+                {{ t.get(
+                    'diabetes_subtitle',
+                    'Enter the required health information below.'
+                ) }}
+            </p>
+
+        </div>
+
+
+        <!-- PREDICTION CARD -->
+
+        <div class="prediction-card">
+
+            <!-- CARD HEADER -->
+
+            <div class="card-header-custom">
+
+                <h2>
+
+                    <i class="fa-solid fa-notes-medical me-2"></i>
+
+                    {{ t.get(
+                        'patient_health_information',
+                        'Patient Health Information'
+                    ) }}
+
+                </h2>
+
+                <p>
+
+                    {{ t.get(
+                        'accurate_information',
+                        'Please enter accurate information for better prediction results.'
+                    ) }}
+
+                </p>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <div class="form-body">
+
+                <form
+                    action="{{ url_for('diabetes') }}"
+                    method="POST"
+                    id="diabetesForm">
+
+
+                    <!-- PATIENT INFORMATION -->
+
+                    <div class="section-title">
+
+                        <div class="section-title-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <h3>
+                            {{ t.get(
+                                'patient_information',
+                                'Patient Information'
+                            ) }}
+                        </h3>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <!-- PREGNANCIES -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="pregnancies"
+                                    class="form-label">
+
+                                    <i class="fa-solid fa-person-pregnant"></i>
+
+                                    {{ t.get(
+                                        'pregnancies',
+                                        'Pregnancies'
+                                    ) }}
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="pregnancies"
+                                    name="pregnancies"
+                                    class="form-control"
+                                    min="0"
+                                    max="17"
+                                    step="1"
+                                    placeholder="Example: 2"
+                                    required>
+
+                                <small class="help-text">
+
+                                    {{ t.get(
+                                        'number_of_pregnancies',
+                                        'Number of pregnancies'
+                                    ) }}
+
+                                    (0 - 17)
+
+                                </small>
+
+                                <small class="example-text">
+                                    Normal example: 2
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- AGE -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="age"
+                                    class="form-label">
+
+                                    <i class="fa-solid fa-calendar-days"></i>
+
+                                    {{ t.get(
+                                        'age',
+                                        'Age'
+                                    ) }}
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="age"
+                                    name="age"
+                                    class="form-control"
+                                    min="21"
+                                    max="81"
+                                    step="1"
+                                    placeholder="Example: 30"
+                                    required>
+
+                                <small class="help-text">
+
+                                    {{ t.get(
+                                        'age_years',
+                                        'Age in years'
+                                    ) }}
+
+                                    (21 - 81)
+
+                                </small>
+
+                                <small class="example-text">
+                                    Normal example: 30 years
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BLOOD & METABOLIC INFORMATION -->
+
+                    <div class="section-title mt-2">
+
+                        <div class="section-title-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+
+                        <h3>
+                            {{ t.get(
+                                'blood_metabolic_information',
+                                'Blood & Metabolic Information'
+                            ) }}
+                        </h3>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <!-- GLUCOSE -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="glucose"
+                                    class="form-label">
+
+                                    <i class="fa-solid fa-droplet"></i>
+
+                                    {{ t.get(
+                                        'glucose_level',
+                                        'Glucose Level'
+                                    ) }}
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="glucose"
+                                    name="glucose"
+                                    class="form-control"
+                                    min="0"
+                                    max="199"
+                                    step="1"
+                                    placeholder="Example: 100"
+                                    required>
+
+                                <small class="help-text">
+
+                                    {{ t.get(
+                                        'plasma_glucose',
+                                        'Plasma glucose concentration'
+                                    ) }}
+
+                                    (0 - 199 mg/dL)
+
+                                </small>
+
+                                <small class="example-text">
+                                    Normal example: 100 mg/dL
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BLOOD PRESSURE -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="bloodpressure"
+                                    class="form-label">
+
+                                    <i class="fa-solid fa-gauge-high"></i>
+
+                                    {{ t.get(
+                                        'blood_pressure',
+                                        'Blood Pressure'
+                                    ) }}
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="bloodpressure"
+                                    name="bloodpressure"
+                                    class="form-control"
+                                    min="0"
+                                    max="122"
+                                    step="1"
+                                    placeholder="Example: 70"
+                                    required>
+
+                                <small class="help-text">
+
+                                    {{ t.get(
+                                        'diastolic_bp',
+                                        'Diastolic blood pressure in mm Hg'
+                                    ) }}
+
+                                    (0 - 122 mm Hg)
+
+                                </small>
+
+                                <small class="example-text">
+                                    Normal example: 70 mm Hg
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SKIN THICKNESS -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="skinthickness"
+                                    class="form-label">
+
+                                    <i class="fa-solid fa-ruler-vertical"></i>
+
+                                    {{ t.get(
+                                        'skin_thickness',
+                                        'Skin Thickness'
+                                    ) }}
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="skinthickness"
+                                    name="skinthickness"
+                                    class="form-control"
+                                    min="0"
+                                    max="99"
+                                    step="1"
+                                    placeholder="Example: 20"
+                                    required>
+
+                                <small class="help-text">
+
+                                    {{ t.get(
+                                        'skin_fold',
+                                        'Triceps skin fold thickness in mm'
+                                    ) }}
+
+                                    (0 - 99 mm)
+
+                                </small>
+
+                                <small class="example-text">
+                                    Example: 20 mm
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INSULIN -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="insulin"
+                                    class="form-label">
+
+                                    <i class="fa-solid fa-syringe"></i>
+
+                                    {{ t.get(
+                                        'insulin',
+                                        'Insulin'
+                                    ) }}
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="insulin"
+                                    name="insulin"
+                                    class="form-control"
+                                    min="0"
+                                    max="846"
+                                    step="1"
+                                    placeholder="Example: 80"
+                                    required>
+
+                                <small class="help-text">
+
+                                    {{ t.get(
+                                        'serum_insulin',
+                                        'Serum insulin level'
+                                    ) }}
+
+                                    (0 - 846 µU/mL)
+
+                                </small>
+
+                                <small class="example-text">
+                                    Example: 80 µU/mL
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BMI INFORMATION -->
+
+                    <div class="section-title mt-2">
+
+                        <div class="section-title-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <h3>
+                            {{ t.get(
+                                'bmi_diabetes_risk_information',
+                                'BMI & Diabetes Risk Information'
+                            ) }}
+                        </h3>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <!-- BMI -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="bmi"
+                                    class="form-label">
+
+                                    <i class="fa-solid fa-weight-scale"></i>
+
+                                    {{ t.get(
+                                        'body_mass_index',
+                                        'Body Mass Index (BMI)'
+                                    ) }}
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="bmi"
+                                    name="bmi"
+                                    class="form-control"
+                                    min="0"
+                                    max="67.1"
+                                    step="0.1"
+                                    placeholder="Example: 24.5"
+                                    required>
+
+                                <small class="help-text">
+
+                                    {{ t.get(
+                                        'bmi_value',
+                                        'Body Mass Index value'
+                                    ) }}
+
+                                    (0 - 67.1)
+
+                                </small>
+
+                                <small class="example-text">
+                                    Normal example: 24.5
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DPF -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="dpf"
+                                    class="form-label">
+
+                                    <i class="fa-solid fa-dna"></i>
+
+                                    {{ t.get(
+                                        'diabetes_pedigree_function',
+                                        'Diabetes Pedigree Function'
+                                    ) }}
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="dpf"
+                                    name="dpf"
+                                    class="form-control"
+                                    min="0.078"
+                                    max="2.42"
+                                    step="0.001"
+                                    placeholder="Example: 0.35"
+                                    required>
+
+                                <small class="help-text">
+
+                                    {{ t.get(
+                                        'hereditary_risk',
+                                        'Diabetes hereditary risk indicator'
+                                    ) }}
+
+                                    (0.078 - 2.42)
+
+                                </small>
+
+                                <small class="example-text">
+                                    Normal example: 0.35
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFORMATION -->
+
+                    <div class="info-box">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <p>
+
+                            <strong>
+                                {{ t.get(
+                                    'important',
+                                    'Important'
+                                ) }}:
+                            </strong>
+
+                            {{ t.get(
+                                'educational_prediction',
+                                'This system provides a machine-learning prediction for educational and informational purposes. It is not a medical diagnosis. Please consult a qualified healthcare professional for medical decisions.'
+                            ) }}
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- PREDICT BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="predict-btn">
+
+                        <i class="fa-solid fa-magnifying-glass-chart me-2"></i>
+
+                        {{ t.get(
+                            'predict_diabetes',
+                            'Predict Diabetes'
+                        ) }}
+
+                    </button>
+
+
+                    <!-- BACK BUTTON -->
+
+                    <a
+                        href="{{ url_for('dashboard') }}"
+                        class="btn btn-outline-secondary back-btn">
+
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+
+                        {{ t.get(
+                            'back_to_dashboard',
+                            'Back to Dashboard'
+                        ) }}
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+
+            <i class="fa-solid fa-heart-pulse text-danger me-1"></i>
+
+            © 2026
+
+            {{ t.get(
+                'app_name',
+                'Multi Disease Prediction System'
+            ) }}
+
+        </p>
+
+        <small>
+
+            {{ t.get(
+                'developed_using',
+                'Developed using Flask, SQLite and Machine Learning'
+            ) }}
+
+        </small>
+
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+
+</html>

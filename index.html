@@ -1,0 +1,1575 @@
+
+<!DOCTYPE html>
+<html lang="{{ 'ta' if current_language == 'Tamil' else 'en' }}">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="{{ t.get(
+              'Multi Disease Prediction System using Machine Learning',
+              'Multi Disease Prediction System using Machine Learning'
+          ) }}">
+
+    <title>
+        {{ t.get(
+            'Multi Disease Prediction System',
+            'Multi Disease Prediction System'
+        ) }}
+    </title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #ffffff;
+            color: #212529;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .main-navbar {
+            background: linear-gradient(
+                135deg,
+                #0d6efd,
+                #084298
+            );
+
+            padding: 15px 0;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.08);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .navbar-brand i {
+            font-size: 1.4rem;
+        }
+
+        .nav-button {
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 9px 18px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* LANGUAGE SELECTOR */
+
+        .language-select {
+            border: none;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0d6efd;
+            background: #ffffff;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .language-select:focus {
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero-section {
+            background: linear-gradient(
+                135deg,
+                #f5f9ff 0%,
+                #eef6ff 50%,
+                #ffffff 100%
+            );
+
+            padding: 90px 0;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            background: #e7f1ff;
+            color: #0d6efd;
+
+            padding: 9px 16px;
+            border-radius: 30px;
+
+            font-size: 0.85rem;
+            font-weight: 600;
+
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 3.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+
+            color: #0d6efd;
+
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: #212529;
+        }
+
+        .hero-description {
+            color: #6c757d;
+            font-size: 1.05rem;
+
+            max-width: 620px;
+            margin-bottom: 30px;
+        }
+
+        /* ================= DISEASE LIST ================= */
+
+        .disease-list {
+            margin-top: 25px;
+        }
+
+        .disease-item {
+            display: flex;
+            align-items: center;
+
+            padding: 12px 0;
+
+            transition: transform 0.3s ease;
+        }
+
+        .disease-item:hover {
+            transform: translateX(5px);
+        }
+
+        .disease-icon {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-right: 15px;
+
+            font-size: 1.2rem;
+        }
+
+        .diabetes-icon {
+            background: #fff0f0;
+            color: #dc3545;
+        }
+
+        .heart-icon {
+            background: #eaf2ff;
+            color: #0d6efd;
+        }
+
+        .cancer-icon {
+            background: #fff8df;
+            color: #d99a00;
+        }
+
+        .disease-item h6 {
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .disease-item small {
+            color: #6c757d;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .hero-btn {
+            padding: 12px 25px;
+            border-radius: 9px;
+
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 20px rgba(13, 110, 253, 0.2);
+        }
+
+        /* ================= MEDICAL CARD ================= */
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .medical-card {
+            position: relative;
+
+            width: 430px;
+            max-width: 100%;
+            min-height: 390px;
+
+            border-radius: 30px;
+
+            background: linear-gradient(
+                145deg,
+                #0d6efd,
+                #084298
+            );
+
+            padding: 35px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            box-shadow:
+                0 25px 60px rgba(13, 110, 253, 0.25);
+
+            overflow: hidden;
+        }
+
+        .medical-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 250px;
+            height: 250px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            top: -100px;
+            right: -70px;
+        }
+
+        .medical-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 200px;
+            height: 200px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            bottom: -90px;
+            left: -70px;
+        }
+
+        .medical-content {
+            position: relative;
+            z-index: 2;
+
+            text-align: center;
+
+            color: #ffffff;
+        }
+
+        .medical-heart {
+            font-size: 7rem;
+
+            margin-bottom: 15px;
+
+            filter:
+                drop-shadow(
+                    0 10px 15px rgba(0, 0, 0, 0.15)
+                );
+
+            animation: heartbeat 1.8s infinite;
+        }
+
+        .medical-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .medical-content p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* ================= COMMON SECTIONS ================= */
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+
+            background: #e7f1ff;
+            color: #0d6efd;
+
+            padding: 7px 15px;
+
+            border-radius: 30px;
+
+            font-size: 0.78rem;
+            font-weight: 700;
+
+            letter-spacing: 0.7px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+
+            margin-top: 15px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #6c757d;
+
+            max-width: 650px;
+
+            margin: 0 auto;
+        }
+
+        /* ================= TRUST ================= */
+
+        .trust-section {
+            padding: 30px 0;
+
+            background: #894ec17c;
+
+            border-top: 1px solid white;
+            border-bottom: 1px solid #eef1f500;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .trust-item i {
+            display: block;
+
+            font-size: 1.5rem;
+
+            color: #0d6efd;
+
+            margin-bottom: 7px;
+        }
+
+        .trust-item strong {
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .trust-item span {
+            color: #6c757d;
+            font-size: 0.75rem;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features-section {
+            background: #ffffff;
+        }
+
+        .feature-card {
+            height: 100%;
+
+            border: 1px solid #edf0f4;
+
+            border-radius: 18px;
+
+            background: rgb(71, 69, 123);
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            transition: all 0.5s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 18px 45px rgba(0, 0, 0, 0.09);
+        }
+
+        .feature-icon {
+            width: 75px;
+            height: 75px;
+
+            border-radius: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 22px;
+
+            font-size: 2rem;
+        }
+
+        .feature-blue {
+            background: #e7f1ff;
+            color: #0d6efd;
+        }
+
+        .feature-green {
+            background: #e9f8f0;
+            color: #198754;
+        }
+
+        .feature-red {
+            background: #fff0f0;
+            color: #dc3545;
+        }
+
+        .feature-card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #6c757d;
+            font-size: 0.9rem;
+
+            margin: 0;
+        }
+
+        /* ================= STEPS ================= */
+
+        .steps-section {
+            background: #f7faff;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            width: 65px;
+            height: 65px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                135deg,
+                #0d6efd,
+                #084298
+            );
+
+            color: #ffffff;
+
+            font-size: 1.3rem;
+            font-weight: 700;
+
+            box-shadow:
+                0 8px 20px rgba(13, 110, 253, 0.2);
+        }
+
+        .step-card h5 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .main-footer {
+            background: #111827;
+            color: #ffffff;
+
+            padding: 45px 0 25px;
+        }
+
+        .footer-brand {
+            font-size: 1.15rem;
+            font-weight: 700;
+
+            margin-bottom: 10px;
+        }
+
+        .footer-brand i {
+            color: #dc3545;
+            margin-right: 8px;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+
+            font-size: 0.85rem;
+
+            max-width: 500px;
+
+            margin: 0 auto 20px;
+        }
+
+        .footer-line {
+            height: 1px;
+
+            background: #374151;
+
+            margin: 20px 0;
+        }
+
+        .copyright {
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes fadeInUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes heartbeat {
+
+            0% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.08);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+
+            45% {
+                transform: scale(1.08);
+            }
+
+            60% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 991px) {
+
+            .hero-section {
+                padding: 65px 0;
+            }
+
+            .hero-title {
+                font-size: 2.7rem;
+            }
+
+            .hero-visual {
+                margin-top: 35px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .main-navbar {
+                padding: 12px 0;
+            }
+
+            .hero-section {
+                padding: 50px 0;
+            }
+
+            .hero-title {
+                font-size: 2.25rem;
+            }
+
+            .hero-description {
+                font-size: 0.95rem;
+            }
+
+            .medical-card {
+                min-height: 320px;
+            }
+
+            .medical-heart {
+                font-size: 5.5rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+        }
+
+        @media (max-width: 575px) {
+
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .nav-button {
+                padding: 7px 12px;
+                font-size: 0.8rem;
+            }
+
+            .hero-title {
+                font-size: 1.95rem;
+            }
+
+            .hero-btn {
+                width: 100%;
+                margin: 5px 0 !important;
+            }
+
+            .medical-card {
+                min-height: 280px;
+                border-radius: 22px;
+            }
+
+            .medical-heart {
+                font-size: 4.5rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar main-navbar">
+
+    <div class="container">
+
+        <div class="d-flex align-items-center justify-content-between w-100">
+
+            <!-- BRAND -->
+
+            <a
+                class="navbar-brand d-flex align-items-center"
+                href="{{ url_for('index') }}">
+
+                <i class="fa-solid fa-heart-pulse me-2"></i>
+
+                {{ t.get(
+                    'Multi Disease Prediction',
+                    'Multi Disease Prediction'
+                ) }}
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="d-flex align-items-center flex-wrap gap-2">
+
+                <!-- LANGUAGE -->
+
+                <form
+                    method="POST"
+                    action="{{ url_for('set_language') }}"
+                    class="m-0">
+
+                    <select
+                        name="language"
+                        class="language-select"
+                        onchange="this.form.submit()">
+
+                        <option
+                            value="English"
+                            {% if current_language == 'English' %}
+                                selected
+                            {% endif %}>
+
+                            English
+
+                        </option>
+
+                        <option
+                            value="Tamil"
+                            {% if current_language == 'Tamil' %}
+                                selected
+                            {% endif %}>
+
+                            தமிழ்
+
+                        </option>
+
+                    </select>
+
+                </form>
+
+
+                <!-- LOGIN -->
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="btn btn-light nav-button">
+
+                    <i class="fa-solid fa-right-to-bracket me-1"></i>
+
+                    {{ t.get(
+                        'Login',
+                        'Login'
+                    ) }}
+
+                </a>
+
+
+                <!-- REGISTER -->
+
+                <a
+                    href="{{ url_for('register') }}"
+                    class="btn btn-warning nav-button">
+
+                    <i class="fa-solid fa-user-plus me-1"></i>
+
+                    {{ t.get(
+                        'Register',
+                        'Register'
+                    ) }}
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+
+            <!-- HERO CONTENT -->
+
+            <div class="col-lg-6 hero-content">
+
+                <div class="hero-badge">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                    {{ t.get(
+                        'Healthcare & Machine Learning',
+                        'Healthcare & Machine Learning'
+                    ) }}
+
+                </div>
+
+
+                <h1 class="hero-title">
+
+                    {{ t.get(
+                        'Multi Disease',
+                        'Multi Disease'
+                    ) }}
+
+                    <span>
+
+                        {{ t.get(
+                            'Prediction System',
+                            'Prediction System'
+                        ) }}
+
+                    </span>
+
+                </h1>
+
+
+                
+
+
+                <!-- DISEASE LIST -->
+
+                <div class="disease-list">
+
+
+                    <!-- DIABETES -->
+
+                    <div class="disease-item">
+
+                        <div class="disease-icon diabetes-icon">
+
+                            <i class="fa-solid fa-droplet"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h6>
+
+                                {{ t.get(
+                                    'Diabetes Prediction',
+                                    'Diabetes Prediction'
+                                ) }}
+
+                            </h6>
+
+                            <small>
+
+                                {{ t.get(
+                                    'Analyze diabetes-related health parameters',
+                                    'Analyze diabetes-related health parameters'
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HEART -->
+
+                    <div class="disease-item">
+
+                        <div class="disease-icon heart-icon">
+
+                            <i class="fa-solid fa-heart-pulse"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h6>
+
+                                {{ t.get(
+                                    'Heart Disease Prediction',
+                                    'Heart Disease Prediction'
+                                ) }}
+
+                            </h6>
+
+                            <small>
+
+                                {{ t.get(
+                                    'Evaluate cardiovascular health risk',
+                                    'Evaluate cardiovascular health risk'
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CANCER -->
+
+                    <div class="disease-item">
+
+                        <div class="disease-icon cancer-icon">
+
+                            <i class="fa-solid fa-ribbon"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h6>
+
+                                {{ t.get(
+                                    'Breast Cancer Prediction',
+                                    'Breast Cancer Prediction'
+                                ) }}
+
+                            </h6>
+
+                            <small>
+
+                                {{ t.get(
+                                    'Analyze clinical health parameters',
+                                    'Analyze clinical health parameters'
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="mt-4">
+
+                    <a
+                        href="{{ url_for('login') }}"
+                        class="btn btn-primary hero-btn me-2">
+
+                        <i class="fa-solid fa-arrow-right me-2"></i>
+
+                        {{ t.get(
+                            'Get Started',
+                            'Get Started'
+                        ) }}
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('register') }}"
+                        class="btn btn-outline-primary hero-btn">
+
+                        <i class="fa-solid fa-user-plus me-2"></i>
+
+                        {{ t.get(
+                            'Create Account',
+                            'Create Account'
+                        ) }}
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MEDICAL VISUAL -->
+
+            <div class="col-lg-6">
+
+                <div class="hero-visual">
+
+                    <div class="medical-card">
+
+                        <div class="medical-content">
+
+                            <i class="fa-solid fa-heart-pulse medical-heart"></i>
+
+                            <h3>
+
+                                {{ t.get(
+                                    'Smart Healthcare',
+                                    'Smart Healthcare'
+                                ) }}
+
+                            </h3>
+
+                            <p>
+
+                                {{ t.get(
+                                    'Machine Learning Based Prediction',
+                                    'Machine Learning Based Prediction'
+                                ) }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TRUST ================= -->
+
+<section class="trust-section">
+
+    <div class="container">
+
+        <div class="row g-3">
+
+
+            <div class="col-6 col-md-3">
+
+                <div class="trust-item">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    <strong>
+
+                        {{ t.get(
+                            'Machine Learning',
+                            'Machine Learning'
+                        ) }}
+
+                    </strong>
+
+                    <span>
+
+                        {{ t.get(
+                            'Intelligent Analysis',
+                            'Intelligent Analysis'
+                        ) }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <div class="trust-item">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                    <strong>
+
+                        {{ t.get(
+                            'Quick Results',
+                            'Quick Results'
+                        ) }}
+
+                    </strong>
+
+                    <span>
+
+                        {{ t.get(
+                            'Fast Prediction',
+                            'Fast Prediction'
+                        ) }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <div class="trust-item">
+
+                    <i class="fa-solid fa-database"></i>
+
+                    <strong>
+
+                        {{ t.get(
+                            'SQLite Database',
+                            'SQLite Database'
+                        ) }}
+
+                    </strong>
+
+                    <span>
+
+                        {{ t.get(
+                            'User Data Storage',
+                            'User Data Storage'
+                        ) }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <div class="trust-item">
+
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+
+                    <strong>
+
+                        {{ t.get(
+                            'Responsive',
+                            'Responsive'
+                        ) }}
+
+                    </strong>
+
+                    <span>
+
+                        {{ t.get(
+                            'Mobile Friendly',
+                            'Mobile Friendly'
+                        ) }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="section features-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+
+                {{ t.get(
+                    'SYSTEM FEATURES',
+                    'SYSTEM FEATURES'
+                ) }}
+
+            </span>
+
+
+            <h2 class="section-title">
+
+                {{ t.get(
+                    'Powerful Healthcare Features',
+                    'Powerful Healthcare Features'
+                ) }}
+
+            </h2>
+
+
+            <p class="section-description">
+
+                {{ t.get(
+                    'Designed to provide a simple, efficient and user-friendly disease prediction experience.',
+                    'Designed to provide a simple, efficient and user-friendly disease prediction experience.'
+                ) }}
+
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- FEATURE 1 -->
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon feature-blue">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+                    <h4>
+
+                        {{ t.get(
+                            'Machine Learning',
+                            'Machine Learning'
+                        ) }}
+
+                    </h4>
+
+                    <p>
+
+                        {{ t.get(
+                            'Uses trained Machine Learning models to analyze patient health parameters and generate disease predictions.',
+                            'Uses trained Machine Learning models to analyze patient health parameters and generate disease predictions.'
+                        ) }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 2 -->
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon feature-green">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                    </div>
+
+                    <h4>
+
+                        {{ t.get(
+                            'Secure User Login',
+                            'Secure User Login'
+                        ) }}
+
+                    </h4>
+
+                    <p>
+
+                        {{ t.get(
+                            'Provides user registration and login functionality with user information stored using an SQLite database.',
+                            'Provides user registration and login functionality with user information stored using an SQLite database.'
+                        ) }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 3 -->
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon feature-red">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                    </div>
+
+                    <h4>
+
+                        {{ t.get(
+                            'Instant Prediction',
+                            'Instant Prediction'
+                        ) }}
+
+                    </h4>
+
+                    <p>
+
+                        {{ t.get(
+                            'Provides prediction results quickly after submitting the required health information.',
+                            'Provides prediction results quickly after submitting the required health information.'
+                        ) }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="section steps-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+
+                {{ t.get(
+                    'SIMPLE PROCESS',
+                    'SIMPLE PROCESS'
+                ) }}
+
+            </span>
+
+
+            <h2 class="section-title">
+
+                {{ t.get(
+                    'How It Works',
+                    'How It Works'
+                ) }}
+
+            </h2>
+
+
+            <p class="section-description">
+
+                {{ t.get(
+                    'Follow three simple steps to use the disease prediction system.',
+                    'Follow three simple steps to use the disease prediction system.'
+                ) }}
+
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- STEP 1 -->
+
+            <div class="col-md-4">
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        1
+                    </div>
+
+                    <h5>
+
+                        {{ t.get(
+                            'Create an Account',
+                            'Create an Account'
+                        ) }}
+
+                    </h5>
+
+                    <p>
+
+                        {{ t.get(
+                            'Register your account and securely log in to access the prediction system.',
+                            'Register your account and securely log in to access the prediction system.'
+                        ) }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="col-md-4">
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        2
+                    </div>
+
+                    <h5>
+
+                        {{ t.get(
+                            'Enter Health Details',
+                            'Enter Health Details'
+                        ) }}
+
+                    </h5>
+
+                    <p>
+
+                        {{ t.get(
+                            'Select a disease and provide the required patient health information.',
+                            'Select a disease and provide the required patient health information.'
+                        ) }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="col-md-4">
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        3
+                    </div>
+
+                    <h5>
+
+                        {{ t.get(
+                            'View Prediction',
+                            'View Prediction'
+                        ) }}
+
+                    </h5>
+
+                    <p>
+
+                        {{ t.get(
+                            'The trained Machine Learning model analyzes the information and displays the prediction result.',
+                            'The trained Machine Learning model analyzes the information and displays the prediction result.'
+                        ) }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="main-footer">
+
+    <div class="container text-center">
+
+        <div class="footer-brand">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            {{ t.get(
+                'Multi Disease Prediction System',
+                'Multi Disease Prediction System'
+            ) }}
+
+        </div>
+
+
+        <p class="footer-text">
+
+            {{ t.get(
+                'A Machine Learning based healthcare application designed to assist with disease risk prediction using patient health information.',
+                'A Machine Learning based healthcare application designed to assist with disease risk prediction using patient health information.'
+            ) }}
+
+        </p>
+
+
+        <div class="footer-line"></div>
+
+
+        <p class="copyright mb-0">
+
+            {{ t.get(
+                '© 2026 Multi Disease Prediction System. All Rights Reserved.',
+                '© 2026 Multi Disease Prediction System. All Rights Reserved.'
+            ) }}
+
+        </p>
+
+
+        <p class="copyright mb-0">
+
+            {{ t.get(
+                'Developed using Flask, SQLite and Machine Learning.',
+                'Developed using Flask, SQLite and Machine Learning.'
+            ) }}
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- Bootstrap JavaScript -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,2847 @@
+# ============================================================
+# MULTI DISEASE PREDICTION SYSTEM
+# Flask + SQLite + Machine Learning
+# English + Tamil
+# ============================================================
+
+import os
+import sqlite3
+import joblib
+
+from flask import (
+    Flask,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    session,
+    flash
+)
+
+from werkzeug.security import (
+    generate_password_hash,
+    check_password_hash
+)
+
+from translations import TRANSLATIONS
+
+
+# ============================================================
+# APPLICATION CONFIGURATION
+# ============================================================
+
+app = Flask(__name__)
+
+# IMPORTANT:
+# Change this to your own secret key before final deployment.
+app.secret_key = "multi_disease_prediction_secret_key_2026"
+
+
+# ============================================================
+# PROJECT PATHS
+# ============================================================
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+DATABASE = os.path.join(
+    BASE_DIR,
+    "database.db"
+)
+
+MODEL_DIR = os.path.join(
+    BASE_DIR,
+    "models"
+)
+
+
+# ============================================================
+# DATABASE CONNECTION
+# ============================================================
+
+def get_db():
+    """
+    Create and return a SQLite database connection.
+    """
+
+    connection = sqlite3.connect(
+        DATABASE
+    )
+
+    connection.row_factory = sqlite3.Row
+
+    return connection
+
+
+# ============================================================
+# CREATE DATABASE TABLES
+# ============================================================
+
+def create_tables():
+
+    connection = get_db()
+
+    try:
+
+        cursor = connection.cursor()
+
+        # ----------------------------------------------------
+        # USERS TABLE
+        # ----------------------------------------------------
+
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS users (
+
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                name TEXT NOT NULL,
+
+                email TEXT UNIQUE NOT NULL,
+
+                password TEXT NOT NULL,
+
+                created_at TIMESTAMP
+                    DEFAULT CURRENT_TIMESTAMP
+
+            )
+            """
+        )
+
+
+        # ----------------------------------------------------
+        # PREDICTIONS TABLE
+        # ----------------------------------------------------
+
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS predictions (
+
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                user_id INTEGER NOT NULL,
+
+                disease TEXT NOT NULL,
+
+                prediction TEXT NOT NULL,
+
+                risk REAL,
+
+                created_at TIMESTAMP
+                    DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (user_id)
+                    REFERENCES users(id)
+
+            )
+            """
+        )
+
+
+        connection.commit()
+
+        print("Database tables created successfully.")
+
+    except Exception as error:
+
+        print(
+            "Database creation error:",
+            error
+        )
+
+    finally:
+
+        connection.close()
+
+
+# Create tables when application starts
+create_tables()
+
+
+# ============================================================
+# LOAD MACHINE LEARNING MODELS
+# ============================================================
+
+def load_optional(path):
+
+    try:
+
+        if not os.path.exists(path):
+
+            print(
+                f"WARNING: Model not found: {path}"
+            )
+
+            return None
+
+
+        model = joblib.load(path)
+
+        print(
+            f"Loaded successfully: {path}"
+        )
+
+        return model
+
+
+    except Exception as error:
+
+        print(
+            f"ERROR loading model {path}: {error}"
+        )
+
+        return None
+
+
+# ============================================================
+# DIABETES MODEL
+# ============================================================
+
+diabetes_model = load_optional(
+    os.path.join(
+        MODEL_DIR,
+        "diabetes.pkl"
+    )
+)
+
+diabetes_scaler = load_optional(
+    os.path.join(
+        MODEL_DIR,
+        "diabetes_scaler.pkl"
+    )
+)
+
+
+# ============================================================
+# HEART DISEASE MODEL
+# ============================================================
+
+heart_model = load_optional(
+    os.path.join(
+        MODEL_DIR,
+        "heart.pkl"
+    )
+)
+
+heart_scaler = load_optional(
+    os.path.join(
+        MODEL_DIR,
+        "heart_scaler.pkl"
+    )
+)
+
+
+# ============================================================
+# BREAST CANCER MODEL
+# ============================================================
+
+cancer_model = load_optional(
+    os.path.join(
+        MODEL_DIR,
+        "cancer.pkl"
+    )
+)
+
+cancer_scaler = load_optional(
+    os.path.join(
+        MODEL_DIR,
+        "cancer_scaler.pkl"
+    )
+)
+
+
+# ============================================================
+# DISPLAY MODEL STATUS
+# ============================================================
+
+print("=" * 70)
+
+print("MULTI DISEASE PREDICTION SYSTEM")
+
+print("=" * 70)
+
+print(
+    "Diabetes Model :",
+    "Loaded" if diabetes_model is not None else "NOT FOUND"
+)
+
+print(
+    "Heart Model    :",
+    "Loaded" if heart_model is not None else "NOT FOUND"
+)
+
+print(
+    "Cancer Model   :",
+    "Loaded" if cancer_model is not None else "NOT FOUND"
+)
+
+print("=" * 70)
+
+
+# ============================================================
+# BILINGUAL TRANSLATION CONTEXT
+# ============================================================
+
+@app.context_processor
+def inject_translations():
+
+    language = session.get(
+        "language",
+        "English"
+    )
+
+    translations = TRANSLATIONS.get(
+        language,
+        TRANSLATIONS.get(
+            "English",
+            {}
+        )
+    )
+
+    return {
+        "t": translations,
+        "current_language": language
+    }
+
+
+# ============================================================
+# LANGUAGE ROUTE
+# ============================================================
+
+@app.route(
+    "/set-language/<language>"
+)
+def set_language(language):
+
+    if language not in ["English", "Tamil"]:
+
+        language = "English"
+
+    session["language"] = language
+
+    return redirect(
+        request.referrer
+        or url_for("index")
+    )
+
+
+# ============================================================
+# LANGUAGE POST ROUTE
+# ============================================================
+
+@app.route(
+    "/set-language",
+    methods=["POST"]
+)
+def set_language_post():
+
+    language = request.form.get(
+        "language",
+        "English"
+    )
+
+    if language not in ["English", "Tamil"]:
+
+        language = "English"
+
+    session["language"] = language
+
+    return redirect(
+        request.referrer
+        or url_for("dashboard")
+    )
+
+
+# ============================================================
+# HOME
+# ============================================================
+
+@app.route("/")
+def index():
+
+    return render_template(
+        "index.html"
+    )
+
+
+# ============================================================
+# REGISTER
+# ============================================================
+
+@app.route(
+    "/register",
+    methods=["GET", "POST"]
+)
+def register():
+
+    if request.method == "POST":
+
+        name = request.form.get(
+            "name",
+            ""
+        ).strip()
+
+        email = request.form.get(
+            "email",
+            ""
+        ).strip().lower()
+
+        password = request.form.get(
+            "password",
+            ""
+        )
+
+        confirm_password = request.form.get(
+            "confirm_password",
+            ""
+        )
+
+
+        # ----------------------------------------------------
+        # VALIDATION
+        # ----------------------------------------------------
+
+        if not name:
+
+            flash(
+                "Please enter your name.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("register")
+            )
+
+
+        if not email:
+
+            flash(
+                "Please enter your email.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("register")
+            )
+
+
+        if not password:
+
+            flash(
+                "Please enter a password.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("register")
+            )
+
+
+        if password != confirm_password:
+
+            flash(
+                "Passwords do not match.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("register")
+            )
+
+
+        if len(password) < 6:
+
+            flash(
+                "Password must contain at least 6 characters.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("register")
+            )
+
+
+        connection = get_db()
+
+
+        try:
+
+            # ------------------------------------------------
+            # CHECK EXISTING EMAIL
+            # ------------------------------------------------
+
+            existing_user = connection.execute(
+                """
+                SELECT id
+                FROM users
+                WHERE email = ?
+                """,
+                (email,)
+            ).fetchone()
+
+
+            if existing_user:
+
+                flash(
+                    "Email address already exists.",
+                    "warning"
+                )
+
+                return redirect(
+                    url_for("register")
+                )
+
+
+            # ------------------------------------------------
+            # HASH PASSWORD
+            # ------------------------------------------------
+
+            hashed_password = generate_password_hash(
+                password
+            )
+
+
+            # ------------------------------------------------
+            # INSERT USER
+            # ------------------------------------------------
+
+            connection.execute(
+                """
+                INSERT INTO users
+                (
+                    name,
+                    email,
+                    password
+                )
+                VALUES (?, ?, ?)
+                """,
+                (
+                    name,
+                    email,
+                    hashed_password
+                )
+            )
+
+
+            connection.commit()
+
+
+            flash(
+                "Registration successful. Please login.",
+                "success"
+            )
+
+
+            return redirect(
+                url_for("login")
+            )
+
+
+        except sqlite3.IntegrityError:
+
+            flash(
+                "This email address is already registered.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("register")
+            )
+
+
+        except Exception as error:
+
+            print(
+                "Registration Error:",
+                error
+            )
+
+            flash(
+                "Registration failed. Please try again.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("register")
+            )
+
+
+        finally:
+
+            connection.close()
+
+
+    return render_template(
+        "register.html"
+    )
+
+
+# ============================================================
+# LOGIN
+# ============================================================
+
+@app.route(
+    "/login",
+    methods=["GET", "POST"]
+)
+def login():
+
+    if request.method == "POST":
+
+        email = request.form.get(
+            "email",
+            ""
+        ).strip().lower()
+
+        password = request.form.get(
+            "password",
+            ""
+        )
+
+
+        if not email or not password:
+
+            flash(
+                "Please enter your email and password.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("login")
+            )
+
+
+        connection = get_db()
+
+        user = None
+
+
+        try:
+
+            user = connection.execute(
+                """
+                SELECT *
+                FROM users
+                WHERE email = ?
+                """,
+                (email,)
+            ).fetchone()
+
+
+        except Exception as error:
+
+            print(
+                "Login database error:",
+                error
+            )
+
+
+        finally:
+
+            connection.close()
+
+
+        # ----------------------------------------------------
+        # CHECK USER
+        # ----------------------------------------------------
+
+        if user:
+
+            stored_password = user["password"]
+
+            password_valid = False
+
+
+            # ------------------------------------------------
+            # CHECK HASHED PASSWORD
+            # ------------------------------------------------
+
+            try:
+
+                password_valid = check_password_hash(
+                    stored_password,
+                    password
+                )
+
+            except (
+                ValueError,
+                TypeError
+            ):
+
+                password_valid = False
+
+
+            # ------------------------------------------------
+            # OLD PLAIN TEXT PASSWORD SUPPORT
+            # ------------------------------------------------
+
+            if (
+                not password_valid
+                and stored_password == password
+            ):
+
+                password_valid = True
+
+
+                # Upgrade old password to secure hash
+                new_password = generate_password_hash(
+                    password
+                )
+
+
+                connection = get_db()
+
+                try:
+
+                    connection.execute(
+                        """
+                        UPDATE users
+                        SET password = ?
+                        WHERE id = ?
+                        """,
+                        (
+                            new_password,
+                            user["id"]
+                        )
+                    )
+
+                    connection.commit()
+
+                except Exception as error:
+
+                    print(
+                        "Password upgrade error:",
+                        error
+                    )
+
+                finally:
+
+                    connection.close()
+
+
+            # ------------------------------------------------
+            # LOGIN SUCCESS
+            # ------------------------------------------------
+
+            if password_valid:
+
+                # Preserve selected language
+                selected_language = session.get(
+                    "language",
+                    "English"
+                )
+
+                session.clear()
+
+                session["language"] = selected_language
+
+                session["user_id"] = user["id"]
+
+                session["user"] = user["name"]
+
+                session["email"] = user["email"]
+
+
+                flash(
+                    "Login successful.",
+                    "success"
+                )
+
+
+                return redirect(
+                    url_for("dashboard")
+                )
+
+
+        # ----------------------------------------------------
+        # LOGIN FAILED
+        # ----------------------------------------------------
+
+        flash(
+            "Invalid email or password.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("login")
+        )
+
+
+    return render_template(
+        "login.html"
+    )
+
+
+# ============================================================
+# LOGIN REQUIRED HELPER
+# ============================================================
+
+def login_required():
+
+    if "user_id" not in session:
+
+        flash(
+            "Please login to continue.",
+            "warning"
+        )
+
+        return False
+
+    return True
+
+
+# ============================================================
+# DASHBOARD
+# ============================================================
+
+@app.route("/dashboard")
+def dashboard():
+
+    if not login_required():
+
+        return redirect(
+            url_for("login")
+        )
+
+
+    connection = get_db()
+
+
+    try:
+
+        # User prediction count
+        prediction_count = connection.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM predictions
+            WHERE user_id = ?
+            """,
+            (
+                session["user_id"],
+            )
+        ).fetchone()["count"]
+
+
+        # Recent predictions
+        recent_predictions = connection.execute(
+            """
+            SELECT
+                disease,
+                prediction,
+                risk,
+                created_at
+            FROM predictions
+            WHERE user_id = ?
+            ORDER BY id DESC
+            LIMIT 5
+            """,
+            (
+                session["user_id"],
+            )
+        ).fetchall()
+
+
+    except Exception as error:
+
+        print(
+            "Dashboard Error:",
+            error
+        )
+
+        prediction_count = 0
+
+        recent_predictions = []
+
+
+    finally:
+
+        connection.close()
+
+
+    return render_template(
+        "dashboard.html",
+        name=session.get(
+            "user",
+            "User"
+        ),
+        prediction_count=prediction_count,
+        recent_predictions=recent_predictions
+    )
+
+
+# ============================================================
+# PROFILE
+# ============================================================
+
+@app.route("/profile")
+def profile():
+
+    if not login_required():
+
+        return redirect(
+            url_for("login")
+        )
+
+
+    connection = get_db()
+
+    user = None
+
+
+    try:
+
+        user = connection.execute(
+            """
+            SELECT
+                id,
+                name,
+                email,
+                created_at
+            FROM users
+            WHERE id = ?
+            """,
+            (
+                session["user_id"],
+            )
+        ).fetchone()
+
+
+    except Exception as error:
+
+        print(
+            "Profile Error:",
+            error
+        )
+
+
+    finally:
+
+        connection.close()
+
+
+    if user is None:
+
+        flash(
+            "User profile not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("dashboard")
+        )
+
+
+    return render_template(
+        "profile.html",
+        user=user
+    )
+
+
+# ============================================================
+# SETTINGS
+# ============================================================
+
+@app.route("/settings")
+def settings():
+
+    if not login_required():
+
+        return redirect(
+            url_for("login")
+        )
+
+
+    return render_template(
+        "settings.html"
+    )
+
+
+# ============================================================
+# SAFE FLOAT CONVERSION
+# ============================================================
+
+def get_float(form, field):
+
+    value = form.get(
+        field,
+        ""
+    ).strip()
+
+
+    if value == "":
+
+        raise ValueError(
+            f"{field} is required."
+        )
+
+
+    try:
+
+        return float(value)
+
+    except (
+        ValueError,
+        TypeError
+    ):
+
+        raise ValueError(
+            f"Invalid value for {field}."
+        )
+
+
+# ============================================================
+# SAVE PREDICTION
+# ============================================================
+
+def save_prediction(
+    disease,
+    prediction,
+    risk
+):
+
+    user_id = session.get(
+        "user_id"
+    )
+
+
+    if not user_id:
+
+        return
+
+
+    connection = get_db()
+
+
+    try:
+
+        connection.execute(
+            """
+            INSERT INTO predictions
+            (
+                user_id,
+                disease,
+                prediction,
+                risk
+            )
+            VALUES (?, ?, ?, ?)
+            """,
+            (
+                user_id,
+                disease,
+                prediction,
+                risk
+            )
+        )
+
+
+        connection.commit()
+
+
+    except Exception as error:
+
+        print(
+            "Could not save prediction:",
+            error
+        )
+
+
+    finally:
+
+        connection.close()
+
+
+# ============================================================
+# PREDICTION HISTORY
+# ============================================================
+
+@app.route("/history")
+def history():
+
+    if not login_required():
+
+        return redirect(
+            url_for("login")
+        )
+
+
+    connection = get_db()
+
+
+    try:
+
+        predictions = connection.execute(
+            """
+            SELECT
+                id,
+                disease,
+                prediction,
+                risk,
+                created_at
+            FROM predictions
+            WHERE user_id = ?
+            ORDER BY id DESC
+            """,
+            (
+                session["user_id"],
+            )
+        ).fetchall()
+
+
+    except Exception as error:
+
+        print(
+            "History Error:",
+            error
+        )
+
+        predictions = []
+
+
+    finally:
+
+        connection.close()
+
+
+    return render_template(
+        "history.html",
+        predictions=predictions
+    )
+
+
+# ============================================================
+# STATISTICS
+# ============================================================
+
+@app.route("/statistics")
+def statistics():
+
+    if not login_required():
+
+        return redirect(
+            url_for("login")
+        )
+
+
+    connection = get_db()
+
+
+    try:
+
+        # ----------------------------------------------------
+        # TOTAL REGISTERED USERS
+        # ----------------------------------------------------
+
+        total_users = connection.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM users
+            """
+        ).fetchone()["count"]
+
+
+        # ----------------------------------------------------
+        # TOTAL PREDICTIONS
+        # ----------------------------------------------------
+
+        total_predictions = connection.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM predictions
+            """
+        ).fetchone()["count"]
+
+
+        # ----------------------------------------------------
+        # TOTAL UNIQUE USERS WHO MADE PREDICTIONS
+        # ----------------------------------------------------
+
+        active_prediction_users = connection.execute(
+            """
+            SELECT COUNT(DISTINCT user_id) AS count
+            FROM predictions
+            """
+        ).fetchone()["count"]
+
+
+        # ----------------------------------------------------
+        # DIABETES COUNT
+        # ----------------------------------------------------
+
+        diabetes_count = connection.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM predictions
+            WHERE disease = 'Diabetes'
+            """
+        ).fetchone()["count"]
+
+
+        # ----------------------------------------------------
+        # HEART DISEASE COUNT
+        # ----------------------------------------------------
+
+        heart_count = connection.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM predictions
+            WHERE disease = 'Heart Disease'
+            """
+        ).fetchone()["count"]
+
+
+        # ----------------------------------------------------
+        # BREAST CANCER COUNT
+        # ----------------------------------------------------
+
+        cancer_count = connection.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM predictions
+            WHERE disease = 'Breast Cancer'
+            """
+        ).fetchone()["count"]
+
+
+        # ----------------------------------------------------
+        # UNIQUE USERS BY DISEASE
+        # ----------------------------------------------------
+
+        diabetes_users = connection.execute(
+            """
+            SELECT COUNT(DISTINCT user_id) AS count
+            FROM predictions
+            WHERE disease = 'Diabetes'
+            """
+        ).fetchone()["count"]
+
+
+        heart_users = connection.execute(
+            """
+            SELECT COUNT(DISTINCT user_id) AS count
+            FROM predictions
+            WHERE disease = 'Heart Disease'
+            """
+        ).fetchone()["count"]
+
+
+        cancer_users = connection.execute(
+            """
+            SELECT COUNT(DISTINCT user_id) AS count
+            FROM predictions
+            WHERE disease = 'Breast Cancer'
+            """
+        ).fetchone()["count"]
+
+
+        # ----------------------------------------------------
+        # CALCULATE PERCENTAGES
+        # ----------------------------------------------------
+
+        if total_predictions > 0:
+
+            diabetes_percentage = round(
+                diabetes_count /
+                total_predictions *
+                100,
+                1
+            )
+
+            heart_percentage = round(
+                heart_count /
+                total_predictions *
+                100,
+                1
+            )
+
+            cancer_percentage = round(
+                cancer_count /
+                total_predictions *
+                100,
+                1
+            )
+
+        else:
+
+            diabetes_percentage = 0
+
+            heart_percentage = 0
+
+            cancer_percentage = 0
+
+
+    except Exception as error:
+
+        print(
+            "Statistics Error:",
+            error
+        )
+
+        total_users = 0
+
+        total_predictions = 0
+
+        active_prediction_users = 0
+
+        diabetes_count = 0
+
+        heart_count = 0
+
+        cancer_count = 0
+
+        diabetes_users = 0
+
+        heart_users = 0
+
+        cancer_users = 0
+
+        diabetes_percentage = 0
+
+        heart_percentage = 0
+
+        cancer_percentage = 0
+
+
+    finally:
+
+        connection.close()
+
+
+    return render_template(
+        "statistics.html",
+
+        total_users=total_users,
+
+        total_predictions=total_predictions,
+
+        active_prediction_users=active_prediction_users,
+
+        diabetes_count=diabetes_count,
+
+        heart_count=heart_count,
+
+        cancer_count=cancer_count,
+
+        diabetes_users=diabetes_users,
+
+        heart_users=heart_users,
+
+        cancer_users=cancer_users,
+
+        diabetes_percentage=diabetes_percentage,
+
+        heart_percentage=heart_percentage,
+
+        cancer_percentage=cancer_percentage
+    )
+
+
+# ============================================================
+# COMMON PREDICTION FUNCTION
+# ============================================================
+
+def predict_page(
+    template,
+    model,
+    scaler,
+    disease,
+    positive,
+    negative
+):
+
+    # --------------------------------------------------------
+    # LOGIN CHECK
+    # --------------------------------------------------------
+
+    if not login_required():
+
+        return redirect(
+            url_for("login")
+        )
+
+
+    # --------------------------------------------------------
+    # GET PAGE
+    # --------------------------------------------------------
+
+    if request.method == "GET":
+
+        return render_template(
+            template
+        )
+
+
+    try:
+
+        # ----------------------------------------------------
+        # MODEL CHECK
+        # ----------------------------------------------------
+
+        if model is None:
+
+            flash(
+                f"{disease} model is not available.",
+                "danger"
+            )
+
+            return render_template(
+                template
+            )
+
+
+        values = request.form
+
+
+        # ====================================================
+        # DIABETES FEATURES
+        # ====================================================
+
+        if disease == "Diabetes":
+
+            features = [
+
+                get_float(
+                    values,
+                    "pregnancies"
+                ),
+
+                get_float(
+                    values,
+                    "glucose"
+                ),
+
+                get_float(
+                    values,
+                    "bloodpressure"
+                ),
+
+                get_float(
+                    values,
+                    "skinthickness"
+                ),
+
+                get_float(
+                    values,
+                    "insulin"
+                ),
+
+                get_float(
+                    values,
+                    "bmi"
+                ),
+
+                get_float(
+                    values,
+                    "dpf"
+                ),
+
+                get_float(
+                    values,
+                    "age"
+                )
+
+            ]
+
+
+        # ====================================================
+        # HEART DISEASE FEATURES
+        # ====================================================
+
+        elif disease == "Heart Disease":
+
+            features = [
+
+                get_float(
+                    values,
+                    "age"
+                ),
+
+                get_float(
+                    values,
+                    "sex"
+                ),
+
+                get_float(
+                    values,
+                    "cp"
+                ),
+
+                get_float(
+                    values,
+                    "trestbps"
+                ),
+
+                get_float(
+                    values,
+                    "chol"
+                ),
+
+                get_float(
+                    values,
+                    "fbs"
+                ),
+
+                get_float(
+                    values,
+                    "restecg"
+                ),
+
+                get_float(
+                    values,
+                    "thalach"
+                ),
+
+                get_float(
+                    values,
+                    "exang"
+                ),
+
+                get_float(
+                    values,
+                    "oldpeak"
+                ),
+
+                get_float(
+                    values,
+                    "slope"
+                ),
+
+                get_float(
+                    values,
+                    "ca"
+                ),
+
+                get_float(
+                    values,
+                    "thal"
+                )
+
+            ]
+
+
+        # ====================================================
+        # BREAST CANCER FEATURES
+        # ====================================================
+
+        elif disease == "Breast Cancer":
+
+            cancer_features = [
+
+                "radius_mean",
+                "texture_mean",
+                "perimeter_mean",
+                "area_mean",
+                "smoothness_mean",
+                "compactness_mean",
+                "concavity_mean",
+                "concave_points_mean",
+                "symmetry_mean",
+                "fractal_dimension_mean",
+
+                "radius_se",
+                "texture_se",
+                "perimeter_se",
+                "area_se",
+                "smoothness_se",
+                "compactness_se",
+                "concavity_se",
+                "concave_points_se",
+                "symmetry_se",
+                "fractal_dimension_se",
+
+                "radius_worst",
+                "texture_worst",
+                "perimeter_worst",
+                "area_worst",
+                "smoothness_worst",
+                "compactness_worst",
+                "concavity_worst",
+                "concave_points_worst",
+                "symmetry_worst",
+                "fractal_dimension_worst"
+
+            ]
+
+
+            features = [
+
+                get_float(
+                    values,
+                    feature
+                )
+
+                for feature in cancer_features
+
+            ]
+
+
+        else:
+
+            raise ValueError(
+                "Unknown disease type."
+            )
+
+
+        # ====================================================
+        # PREPARE INPUT DATA
+        # ====================================================
+
+        test_data = [features]
+
+
+        # ----------------------------------------------------
+        # APPLY SCALER
+        # ----------------------------------------------------
+
+        if scaler is not None:
+
+            test_data = scaler.transform(
+                test_data
+            )
+
+
+        # ====================================================
+        # PREDICTION
+        # ====================================================
+
+        prediction_value = model.predict(
+            test_data
+        )[0]
+
+
+        # Convert numpy integer / similar values
+        # into normal Python integer where possible.
+        try:
+
+            prediction_value = int(
+                prediction_value
+            )
+
+        except (
+            ValueError,
+            TypeError
+        ):
+
+            pass
+
+
+        # ====================================================
+        # RISK PERCENTAGE
+        # ====================================================
+
+        risk = None
+
+
+        if hasattr(
+            model,
+            "predict_proba"
+        ):
+
+            probabilities = model.predict_proba(
+                test_data
+            )[0]
+
+
+            if len(probabilities) > 1:
+
+                # Existing project convention:
+                # class 1 is treated as positive risk.
+                try:
+
+                    classes = list(
+                        model.classes_
+                    )
+
+                    if 1 in classes:
+
+                        positive_index = classes.index(1)
+
+                        risk = round(
+                            float(
+                                probabilities[
+                                    positive_index
+                                ]
+                            ) * 100,
+                            2
+                        )
+
+                    else:
+
+                        risk = round(
+                            float(
+                                probabilities[-1]
+                            ) * 100,
+                            2
+                        )
+
+                except Exception:
+
+                    risk = round(
+                        float(
+                            probabilities[-1]
+                        ) * 100,
+                        2
+                    )
+
+
+        # ====================================================
+        # DEFAULT RESULT INFORMATION
+        # ====================================================
+
+        reasons = []
+
+        diet = []
+
+        avoid = []
+
+        exercise = []
+
+        advice = ""
+
+
+        # ====================================================
+        # DIABETES
+        # ====================================================
+
+        if disease == "Diabetes":
+
+            glucose = get_float(
+                values,
+                "glucose"
+            )
+
+            bloodpressure = get_float(
+                values,
+                "bloodpressure"
+            )
+
+            insulin = get_float(
+                values,
+                "insulin"
+            )
+
+            bmi = get_float(
+                values,
+                "bmi"
+            )
+
+            dpf = get_float(
+                values,
+                "dpf"
+            )
+
+            age = get_float(
+                values,
+                "age"
+            )
+
+            pregnancies = get_float(
+                values,
+                "pregnancies"
+            )
+
+
+            if prediction_value == 1:
+
+                prediction = positive
+
+
+                if glucose >= 200:
+
+                    reasons.append(
+                        {
+                            "emoji": "🩸",
+                            "text":
+                            "The entered blood glucose level is very high."
+                        }
+                    )
+
+                elif glucose >= 140:
+
+                    reasons.append(
+                        {
+                            "emoji": "🩸",
+                            "text":
+                            "The entered blood glucose level is elevated."
+                        }
+                    )
+
+
+                if bmi >= 35:
+
+                    reasons.append(
+                        {
+                            "emoji": "⚖️",
+                            "text":
+                            "The entered BMI is in a high range."
+                        }
+                    )
+
+                elif bmi >= 30:
+
+                    reasons.append(
+                        {
+                            "emoji": "⚖️",
+                            "text":
+                            "The entered BMI is in the obesity range."
+                        }
+                    )
+
+
+                if bloodpressure >= 140:
+
+                    reasons.append(
+                        {
+                            "emoji": "❤️",
+                            "text":
+                            "The entered blood pressure value is elevated."
+                        }
+                    )
+
+
+                if insulin > 180:
+
+                    reasons.append(
+                        {
+                            "emoji": "💉",
+                            "text":
+                            "The entered insulin value is relatively high."
+                        }
+                    )
+
+
+                if dpf > 0.5:
+
+                    reasons.append(
+                        {
+                            "emoji": "🧬",
+                            "text":
+                            "The diabetes pedigree value indicates increased familial risk."
+                        }
+                    )
+
+
+                if age >= 45:
+
+                    reasons.append(
+                        {
+                            "emoji": "🎂",
+                            "text":
+                            "Age can be an important risk factor for type 2 diabetes."
+                        }
+                    )
+
+
+                if pregnancies >= 4:
+
+                    reasons.append(
+                        {
+                            "emoji": "👩",
+                            "text":
+                            "The entered pregnancy count may be associated with metabolic risk."
+                        }
+                    )
+
+
+                if not reasons:
+
+                    reasons.append(
+                        {
+                            "emoji": "📊",
+                            "text":
+                            "The machine learning model identified a pattern associated with diabetes risk."
+                        }
+                    )
+
+
+                diet = [
+
+                    {
+                        "emoji": "🥬",
+                        "text":
+                        "Choose green leafy and non-starchy vegetables."
+                    },
+
+                    {
+                        "emoji": "🌾",
+                        "text":
+                        "Choose whole grains such as oats and brown rice."
+                    },
+
+                    {
+                        "emoji": "🌱",
+                        "text":
+                        "Include beans, lentils and other fibre-rich foods."
+                    },
+
+                    {
+                        "emoji": "🐟",
+                        "text":
+                        "Choose lean protein such as fish."
+                    },
+
+                    {
+                        "emoji": "💧",
+                        "text":
+                        "Drink sufficient water throughout the day."
+                    }
+
+                ]
+
+
+                avoid = [
+
+                    {
+                        "emoji": "🥤",
+                        "text":
+                        "Avoid or limit sugary drinks."
+                    },
+
+                    {
+                        "emoji": "🍬",
+                        "text":
+                        "Limit foods containing large amounts of added sugar."
+                    },
+
+                    {
+                        "emoji": "🍔",
+                        "text":
+                        "Reduce fried and highly processed foods."
+                    },
+
+                    {
+                        "emoji": "🍪",
+                        "text":
+                        "Limit cakes, biscuits and processed snacks."
+                    }
+
+                ]
+
+
+                exercise = [
+
+                    {
+                        "emoji": "🚶",
+                        "text":
+                        "Walking for around 30 minutes on most days, when appropriate."
+                    },
+
+                    {
+                        "emoji": "🚴",
+                        "text":
+                        "Cycling or another suitable aerobic activity."
+                    },
+
+                    {
+                        "emoji": "🧘",
+                        "text":
+                        "Yoga and gentle stretching."
+                    },
+
+                    {
+                        "emoji": "🏋️",
+                        "text":
+                        "Light-to-moderate strength training when appropriate."
+                    }
+
+                ]
+
+
+                advice = (
+                    "The result is an AI-assisted prediction and is not "
+                    "a confirmed medical diagnosis. Please consult a "
+                    "qualified healthcare professional for proper evaluation."
+                )
+
+
+            else:
+
+                prediction = negative
+
+
+                reasons = [
+
+                    {
+                        "emoji": "✅",
+                        "text":
+                        "The model did not classify the submitted feature pattern as diabetes-positive."
+                    },
+
+                    {
+                        "emoji": "📊",
+                        "text":
+                        "The submitted values were classified as a lower-risk pattern by the model."
+                    },
+
+                    {
+                        "emoji": "❤️",
+                        "text":
+                        "Continue healthy lifestyle practices and routine health monitoring."
+                    }
+
+                ]
+
+
+                diet = [
+
+                    {
+                        "emoji": "🥬",
+                        "text":
+                        "Eat a variety of vegetables."
+                    },
+
+                    {
+                        "emoji": "🍎",
+                        "text":
+                        "Include fresh fruits in suitable portions."
+                    },
+
+                    {
+                        "emoji": "🌾",
+                        "text":
+                        "Choose whole grains and fibre-rich foods."
+                    }
+
+                ]
+
+
+                avoid = [
+
+                    {
+                        "emoji": "🥤",
+                        "text":
+                        "Limit sugar-sweetened beverages."
+                    },
+
+                    {
+                        "emoji": "🍔",
+                        "text":
+                        "Limit highly processed fast foods."
+                    }
+
+                ]
+
+
+                exercise = [
+
+                    {
+                        "emoji": "🚶",
+                        "text":
+                        "Regular walking or suitable aerobic activity."
+                    },
+
+                    {
+                        "emoji": "🧘",
+                        "text":
+                        "Yoga and gentle stretching."
+                    }
+
+                ]
+
+
+                advice = (
+                    "A lower-risk prediction does not guarantee the "
+                    "absence of diabetes. Continue healthy habits and "
+                    "routine health check-ups."
+                )
+
+
+        # ====================================================
+        # HEART DISEASE
+        # ====================================================
+
+        elif disease == "Heart Disease":
+
+            age = get_float(
+                values,
+                "age"
+            )
+
+            trestbps = get_float(
+                values,
+                "trestbps"
+            )
+
+            chol = get_float(
+                values,
+                "chol"
+            )
+
+            thalach = get_float(
+                values,
+                "thalach"
+            )
+
+            oldpeak = get_float(
+                values,
+                "oldpeak"
+            )
+
+            exang = int(
+                get_float(
+                    values,
+                    "exang"
+                )
+            )
+
+            ca = int(
+                get_float(
+                    values,
+                    "ca"
+                )
+            )
+
+
+            if prediction_value == 1:
+
+                prediction = positive
+
+
+                reasons.append(
+                    {
+                        "emoji": "❤️",
+                        "text":
+                        "The machine learning model identified a feature pattern associated with cardiovascular risk."
+                    }
+                )
+
+
+                if age >= 55:
+
+                    reasons.append(
+                        {
+                            "emoji": "🎂",
+                            "text":
+                            "Age is an important cardiovascular risk factor."
+                        }
+                    )
+
+
+                if trestbps >= 140:
+
+                    reasons.append(
+                        {
+                            "emoji": "🩺",
+                            "text":
+                            "The entered resting blood pressure is elevated."
+                        }
+                    )
+
+
+                if chol >= 240:
+
+                    reasons.append(
+                        {
+                            "emoji": "🧪",
+                            "text":
+                            "The entered total cholesterol value is high."
+                        }
+                    )
+
+
+                if thalach < 100:
+
+                    reasons.append(
+                        {
+                            "emoji": "❤️",
+                            "text":
+                            "The entered maximum heart-rate value is relatively low."
+                        }
+                    )
+
+
+                if oldpeak > 2:
+
+                    reasons.append(
+                        {
+                            "emoji": "📈",
+                            "text":
+                            "The entered ST depression value is elevated."
+                        }
+                    )
+
+
+                if exang == 1:
+
+                    reasons.append(
+                        {
+                            "emoji": "🏃",
+                            "text":
+                            "Exercise-induced angina was indicated in the submitted data."
+                        }
+                    )
+
+
+                if ca > 0:
+
+                    reasons.append(
+                        {
+                            "emoji": "🫀",
+                            "text":
+                            "The coronary-vessel-related feature has an abnormal value."
+                        }
+                    )
+
+
+                diet = [
+
+                    {
+                        "emoji": "🥬",
+                        "text":
+                        "Choose vegetables and leafy greens."
+                    },
+
+                    {
+                        "emoji": "🍎",
+                        "text":
+                        "Include fresh fruits in suitable portions."
+                    },
+
+                    {
+                        "emoji": "🌾",
+                        "text":
+                        "Choose whole grains and fibre-rich foods."
+                    },
+
+                    {
+                        "emoji": "🐟",
+                        "text":
+                        "Choose fish and other lean protein sources."
+                    }
+
+                ]
+
+
+                avoid = [
+
+                    {
+                        "emoji": "🍔",
+                        "text":
+                        "Reduce fast food and heavily fried foods."
+                    },
+
+                    {
+                        "emoji": "🥓",
+                        "text":
+                        "Limit processed meats and high-fat meats."
+                    },
+
+                    {
+                        "emoji": "🧂",
+                        "text":
+                        "Limit excessive salt and high-sodium foods."
+                    },
+
+                    {
+                        "emoji": "🥤",
+                        "text":
+                        "Limit sugar-sweetened beverages."
+                    }
+
+                ]
+
+
+                exercise = [
+
+                    {
+                        "emoji": "🚶",
+                        "text":
+                        "Walking at a comfortable pace when medically appropriate."
+                    },
+
+                    {
+                        "emoji": "🚴",
+                        "text":
+                        "Cycling when appropriate."
+                    },
+
+                    {
+                        "emoji": "🧘",
+                        "text":
+                        "Gentle yoga and stretching."
+                    }
+
+                ]
+
+
+                advice = (
+                    "Please consult a qualified healthcare professional "
+                    "for further evaluation. Do not rely on the machine "
+                    "learning prediction alone."
+                )
+
+
+            else:
+
+                prediction = negative
+
+
+                reasons = [
+
+                    {
+                        "emoji": "✅",
+                        "text":
+                        "The model did not classify the submitted feature pattern as heart-disease-positive."
+                    },
+
+                    {
+                        "emoji": "📊",
+                        "text":
+                        "The submitted clinical features resulted in a lower-risk model classification."
+                    },
+
+                    {
+                        "emoji": "❤️",
+                        "text":
+                        "Continue healthy habits and routine cardiovascular monitoring."
+                    }
+
+                ]
+
+
+                diet = [
+
+                    {
+                        "emoji": "🥬",
+                        "text":
+                        "Eat a variety of vegetables."
+                    },
+
+                    {
+                        "emoji": "🍎",
+                        "text":
+                        "Include fresh fruits in balanced portions."
+                    },
+
+                    {
+                        "emoji": "🌾",
+                        "text":
+                        "Choose whole grains and fibre-rich foods."
+                    }
+
+                ]
+
+
+                avoid = [
+
+                    {
+                        "emoji": "🍔",
+                        "text":
+                        "Limit fast food and fried foods."
+                    },
+
+                    {
+                        "emoji": "🧂",
+                        "text":
+                        "Avoid excessive salt."
+                    },
+
+                    {
+                        "emoji": "🥤",
+                        "text":
+                        "Limit sugary beverages."
+                    }
+
+                ]
+
+
+                exercise = [
+
+                    {
+                        "emoji": "🚶",
+                        "text":
+                        "Regular walking at a comfortable pace."
+                    },
+
+                    {
+                        "emoji": "🚴",
+                        "text":
+                        "Cycling or suitable aerobic activity."
+                    }
+
+                ]
+
+
+                advice = (
+                    "The model prediction does not guarantee the absence "
+                    "of heart disease. Continue healthy habits and attend "
+                    "routine medical check-ups."
+                )
+
+
+        # ====================================================
+        # BREAST CANCER
+        # ====================================================
+
+        elif disease == "Breast Cancer":
+
+            if prediction_value == 1:
+
+                prediction = positive
+
+
+                reasons = [
+
+                    {
+                        "emoji": "🔬",
+                        "text":
+                        "The machine learning model identified a tumour feature pattern associated with the positive class."
+                    },
+
+                    {
+                        "emoji": "📏",
+                        "text":
+                        "The model evaluates tumour size and shape-related measurements."
+                    },
+
+                    {
+                        "emoji": "📊",
+                        "text":
+                        "The prediction is based on a combination of multiple tumour measurements."
+                    },
+
+                    {
+                        "emoji": "👨‍⚕️",
+                        "text":
+                        "The result should be confirmed through appropriate clinical evaluation."
+                    }
+
+                ]
+
+
+                diet = [
+
+                    {
+                        "emoji": "🥦",
+                        "text":
+                        "Eat a variety of colourful vegetables."
+                    },
+
+                    {
+                        "emoji": "🍊",
+                        "text":
+                        "Include fresh fruits in a balanced diet."
+                    },
+
+                    {
+                        "emoji": "🌾",
+                        "text":
+                        "Choose whole grains and fibre-rich foods."
+                    },
+
+                    {
+                        "emoji": "🫘",
+                        "text":
+                        "Include beans, lentils and plant-based protein."
+                    }
+
+                ]
+
+
+                avoid = [
+
+                    {
+                        "emoji": "🍟",
+                        "text":
+                        "Limit highly processed foods and fast food."
+                    },
+
+                    {
+                        "emoji": "🥤",
+                        "text":
+                        "Limit sugar-sweetened beverages."
+                    },
+
+                    {
+                        "emoji": "🧈",
+                        "text":
+                        "Limit foods very high in saturated fat."
+                    }
+
+                ]
+
+
+                exercise = [
+
+                    {
+                        "emoji": "🚶",
+                        "text":
+                        "Walking or another moderate activity when medically appropriate."
+                    },
+
+                    {
+                        "emoji": "🧘",
+                        "text":
+                        "Gentle yoga and flexibility exercises."
+                    },
+
+                    {
+                        "emoji": "🏊",
+                        "text":
+                        "Low-impact exercise when appropriate."
+                    }
+
+                ]
+
+
+                advice = (
+                    "A positive prediction from this system is not a "
+                    "confirmed cancer diagnosis. Please consult a qualified "
+                    "doctor or specialist for appropriate clinical evaluation."
+                )
+
+
+            else:
+
+                prediction = negative
+
+
+                reasons = [
+
+                    {
+                        "emoji": "✅",
+                        "text":
+                        "The machine learning model classified the submitted tumour feature pattern as the negative class."
+                    },
+
+                    {
+                        "emoji": "🔬",
+                        "text":
+                        "The analysed measurements did not produce the positive classification used by the model."
+                    },
+
+                    {
+                        "emoji": "📊",
+                        "text":
+                        "The combined tumour measurements resulted in a negative model prediction."
+                    }
+
+                ]
+
+
+                diet = [
+
+                    {
+                        "emoji": "🥬",
+                        "text":
+                        "Eat a variety of vegetables."
+                    },
+
+                    {
+                        "emoji": "🍇",
+                        "text":
+                        "Include fresh fruits as part of a balanced diet."
+                    },
+
+                    {
+                        "emoji": "🌰",
+                        "text":
+                        "Choose whole grains and fibre-rich foods."
+                    }
+
+                ]
+
+
+                avoid = [
+
+                    {
+                        "emoji": "🍔",
+                        "text":
+                        "Limit highly processed fast foods."
+                    },
+
+                    {
+                        "emoji": "🥤",
+                        "text":
+                        "Limit sugar-sweetened beverages."
+                    }
+
+                ]
+
+
+                exercise = [
+
+                    {
+                        "emoji": "🚶",
+                        "text":
+                        "Regular walking or another suitable aerobic activity."
+                    },
+
+                    {
+                        "emoji": "🧘",
+                        "text":
+                        "Yoga and gentle stretching."
+                    }
+
+                ]
+
+
+                advice = (
+                    "The model prediction does not guarantee the absence "
+                    "of cancer. Continue recommended screening and consult "
+                    "a healthcare professional when appropriate."
+                )
+
+
+        # ====================================================
+        # SAVE PREDICTION
+        # ====================================================
+
+        save_prediction(
+            disease=disease,
+            prediction=prediction,
+            risk=risk
+        )
+
+
+        # ====================================================
+        # RESULT PAGE
+        # ====================================================
+
+        return render_template(
+
+            "result.html",
+
+            disease=disease,
+
+            prediction=prediction,
+
+            risk=risk,
+
+            reasons=reasons,
+
+            diet=diet,
+
+            avoid=avoid,
+
+            exercise=exercise,
+
+            advice=advice
+
+        )
+
+
+    except Exception as error:
+
+        print(
+            "Prediction Error:",
+            error
+        )
+
+
+        flash(
+            f"Prediction Error: {error}",
+            "danger"
+        )
+
+
+        return render_template(
+            template
+        )
+
+
+# ============================================================
+# DIABETES ROUTE
+# ============================================================
+
+@app.route(
+    "/diabetes",
+    methods=["GET", "POST"]
+)
+def diabetes():
+
+    return predict_page(
+
+        "diabetes.html",
+
+        diabetes_model,
+
+        diabetes_scaler,
+
+        "Diabetes",
+
+        "Diabetic",
+
+        "Not Diabetic"
+
+    )
+
+
+# ============================================================
+# HEART DISEASE ROUTE
+# ============================================================
+
+@app.route(
+    "/heart",
+    methods=["GET", "POST"]
+)
+def heart():
+
+    return predict_page(
+
+        "heart.html",
+
+        heart_model,
+
+        heart_scaler,
+
+        "Heart Disease",
+
+        "Heart Disease Detected",
+
+        "Healthy"
+
+    )
+
+
+# ============================================================
+# BREAST CANCER ROUTE
+# ============================================================
+
+@app.route(
+    "/cancer",
+    methods=["GET", "POST"]
+)
+def cancer():
+
+    return predict_page(
+
+        "cancer.html",
+
+        cancer_model,
+
+        cancer_scaler,
+
+        "Breast Cancer",
+
+        "Malignant",
+
+        "Benign"
+
+    )
+
+
+# ============================================================
+# ABOUT
+# ============================================================
+
+@app.route("/about")
+def about():
+
+    return render_template(
+        "about.html"
+    )
+
+
+# ============================================================
+# LOGOUT
+# ============================================================
+
+@app.route("/logout")
+def logout():
+
+    # Preserve language after logout
+    selected_language = session.get(
+        "language",
+        "English"
+    )
+
+    session.clear()
+
+    session["language"] = selected_language
+
+
+    flash(
+        "You have successfully logged out.",
+        "success"
+    )
+
+
+    return redirect(
+        url_for("login")
+    )
+
+
+# ============================================================
+# 404 ERROR
+# ============================================================
+
+@app.errorhandler(404)
+def page_not_found(error):
+
+    return render_template(
+        "404.html"
+    ), 404
+
+
+# ============================================================
+# 500 ERROR
+# ============================================================
+
+@app.errorhandler(500)
+def internal_server_error(error):
+
+    return render_template(
+        "500.html"
+    ), 500
+
+
+# ============================================================
+# MAIN
+# ============================================================
+
+if __name__ == "__main__":
+
+    print("=" * 70)
+
+    print(
+        "MULTI DISEASE PREDICTION SYSTEM"
+    )
+
+    print("=" * 70)
+
+    print(
+        "Database:",
+        DATABASE
+    )
+
+    print(
+        "Model Directory:",
+        MODEL_DIR
+    )
+
+    print(
+        "Diabetes Model:",
+        "Loaded"
+        if diabetes_model is not None
+        else "NOT FOUND"
+    )
+
+    print(
+        "Heart Model:",
+        "Loaded"
+        if heart_model is not None
+        else "NOT FOUND"
+    )
+
+    print(
+        "Cancer Model:",
+        "Loaded"
+        if cancer_model is not None
+        else "NOT FOUND"
+    )
+
+    print("=" * 70)
+
+    print(
+        "Server:"
+    )
+
+    print(
+        "http://127.0.0.1:5000"
+    )
+
+    print("=" * 70)
+
+
+    app.run(
+        debug=True
+    )

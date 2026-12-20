@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="{{ 'ta' if current_language == 'Tamil' else 'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ t.get('heart_prediction', 'Heart Disease Prediction') }}
+        |
+        {{ t.get('app_name', 'Multi Disease Prediction System') }}
+    </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+
+            background:
+                radial-gradient(circle at 10% 15%, rgba(239, 68, 68, 0.18), transparent 25%),
+                radial-gradient(circle at 90% 20%, rgba(220, 38, 38, 0.15), transparent 25%),
+                radial-gradient(circle at 50% 100%, rgba(153, 27, 27, 0.12), transparent 30%),
+                linear-gradient(
+                    135deg,
+                    #fff1f2 0%,
+                    #ffffff 45%,
+                    #fef2f2 75%,
+                    #fee2e2 100%
+                );
+
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative background circles */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.08);
+            top: 120px;
+            left: -120px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(185, 28, 28, 0.07);
+            right: -150px;
+            bottom: 50px;
+            z-index: -1;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            background: linear-gradient(
+                135deg,
+                #dc2626,
+                #991b1b
+            );
+
+            padding: 15px 5%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+
+            box-shadow:
+                0 6px 25px rgba(127, 29, 29, 0.25);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 11px;
+
+            background: rgba(255, 255, 255, 0.18);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 21px;
+
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+
+            padding: 9px 12px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+        .nav-right a:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .language-form {
+            margin: 0;
+        }
+
+        .language-select {
+            background: #7f1d1d;
+            color: white;
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+
+            border-radius: 8px;
+
+            padding: 8px 10px;
+
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .language-select option {
+            background: white;
+            color: #111827;
+        }
+
+        .logout {
+            background: #450a0a;
+        }
+
+        .logout:hover {
+            background: #7f1d1d !important;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================== */
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 45px 0 60px;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heart-icon {
+            width: 82px;
+            height: 82px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fee2e2,
+                    #fecaca
+                );
+
+            color: #dc2626;
+
+            font-size: 40px;
+
+            box-shadow:
+                0 12px 35px rgba(220, 38, 38, 0.22);
+
+            border: 4px solid white;
+        }
+
+        .header h1 {
+            font-size: 35px;
+            font-weight: 800;
+
+            color: #111827;
+
+            margin-bottom: 10px;
+        }
+
+        .header h1 span {
+            color: #dc2626;
+        }
+
+        .header p {
+            color: #6b7280;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            max-width: 700px;
+
+            margin: auto;
+        }
+
+        /* =========================
+           MAIN CARD
+        ========================== */
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+
+            border: 1px solid #fecaca;
+
+            border-radius: 22px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 25px 65px rgba(127, 29, 29, 0.12);
+
+            backdrop-filter: blur(8px);
+        }
+
+        /* =========================
+           CARD HEADER
+        ========================== */
+
+        .card-header {
+            background:
+                linear-gradient(
+                    135deg,
+                    #dc2626,
+                    #b91c1c,
+                    #991b1b
+                );
+
+            color: white;
+
+            border-radius: 15px;
+
+            padding: 23px 25px;
+
+            margin-bottom: 30px;
+
+            box-shadow:
+                0 10px 25px rgba(185, 28, 28, 0.18);
+        }
+
+        .card-header h2 {
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .card-header p {
+            font-size: 13px;
+            margin: 0;
+            opacity: 0.93;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           SECTION TITLE
+        ========================== */
+
+        .section-title {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            margin: 28px 0 18px;
+
+            padding: 13px 15px;
+
+            border-radius: 11px;
+
+            background: #fff5f5;
+
+            border-left: 5px solid #dc2626;
+
+            color: #991b1b;
+
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+
+            border-radius: 9px;
+
+            background: #fee2e2;
+
+            color: #dc2626;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        /* =========================
+           GRID
+        ========================== */
+
+        .grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+
+            padding: 16px;
+
+            border: 1px solid #f3d1d1;
+
+            border-radius: 13px;
+
+            background: #fffafa;
+
+            transition: 0.2s;
+        }
+
+        .form-group:hover {
+            border-color: #fca5a5;
+
+            box-shadow:
+                0 6px 18px rgba(220, 38, 38, 0.07);
+
+            transform: translateY(-1px);
+        }
+
+        label {
+            margin-bottom: 8px;
+
+            color: #374151;
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        input,
+        select.input-select {
+            width: 100%;
+
+            min-height: 48px;
+
+            padding: 12px 13px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            color: #1f2937;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select.input-select:focus {
+            outline: none;
+
+            border-color: #dc2626;
+
+            box-shadow:
+                0 0 0 3px rgba(220, 38, 38, 0.10);
+        }
+
+        input::placeholder {
+            color: #9ca3af;
+        }
+
+        small {
+            color: #6b7280;
+
+            font-size: 11px;
+
+            margin-top: 7px;
+
+            line-height: 1.5;
+        }
+
+        .range {
+            color: #b91c1c;
+            font-weight: 600;
+        }
+
+        /* =========================
+           INFORMATION BOX
+        ========================== */
+
+        .info-box {
+            margin-top: 25px;
+
+            padding: 15px 17px;
+
+            border-radius: 12px;
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+            color: #9a3412;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+        /* =========================
+           DISCLAIMER
+        ========================== */
+
+        .notice {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            margin-top: 28px;
+
+            padding: 17px;
+
+            border-radius: 12px;
+
+            background: #fff1f2;
+
+            border: 1px solid #fecaca;
+
+            color: #7f1d1d;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+        .notice-icon {
+            font-size: 18px;
+
+            flex-shrink: 0;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================== */
+
+        .actions {
+            display: flex;
+
+            gap: 15px;
+
+            margin-top: 28px;
+
+            flex-wrap: wrap;
+        }
+
+        .predict-button,
+        .back-button {
+            min-height: 50px;
+
+            padding: 13px 24px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            transition: 0.2s;
+        }
+
+        .predict-button {
+            flex: 1;
+
+            border: none;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef4444,
+                    #dc2626,
+                    #991b1b
+                );
+
+            box-shadow:
+                0 10px 24px rgba(220, 38, 38, 0.22);
+        }
+
+        .predict-button:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 13px 28px rgba(220, 38, 38, 0.30);
+        }
+
+        .back-button {
+            min-width: 210px;
+
+            color: #991b1b;
+
+            background: white;
+
+            border: 1px solid #fecaca;
+        }
+
+        .back-button:hover {
+            background: #fff1f2;
+
+            border-color: #fca5a5;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            text-align: center;
+
+            padding: 28px 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #111827,
+                    #1f2937
+                );
+
+            color: white;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+        footer small {
+            color: #9ca3af;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .nav-right {
+                width: 100%;
+
+                justify-content: flex-start;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                width: 94%;
+
+                padding: 30px 0 45px;
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .nav-right a {
+                font-size: 12px;
+
+                padding: 7px 9px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header p {
+                font-size: 12px;
+            }
+
+            .heart-icon {
+                width: 68px;
+                height: 68px;
+
+                font-size: 32px;
+            }
+
+            .card {
+                border-radius: 16px;
+
+                padding: 17px;
+            }
+
+            .card-header {
+                padding: 18px;
+            }
+
+            .section-title {
+                font-size: 16px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .predict-button,
+            .back-button {
+                width: 100%;
+            }
+
+            .form-group {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <a href="{{ url_for('dashboard') }}" class="brand">
+
+            <span class="brand-icon">❤️</span>
+
+            {{ t.get('app_name', 'Multi Disease Prediction System') }}
+
+        </a>
+
+        <div class="nav-right">
+
+            <a href="{{ url_for('dashboard') }}">
+                {{ t.get('dashboard', 'Dashboard') }}
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                {{ t.get('history', 'Prediction History') }}
+            </a>
+
+            {% if 'statistics' in t %}
+            <a href="{{ url_for('statistics') }}">
+                {{ t.get('statistics', 'Statistics') }}
+            </a>
+            {% endif %}
+
+            <form
+                action="{{ url_for('set_language') }}"
+                method="POST"
+                class="language-form"
+            >
+
+                <select
+                    name="language"
+                    class="language-select"
+                    onchange="this.form.submit()"
+                >
+
+                    <option
+                        value="English"
+                        {% if current_language == 'English' %}selected{% endif %}
+                    >
+                        {{ t.get('english', 'English') }}
+                    </option>
+
+                    <option
+                        value="Tamil"
+                        {% if current_language == 'Tamil' %}selected{% endif %}
+                    >
+                        {{ t.get('tamil', 'தமிழ்') }}
+                    </option>
+
+                </select>
+
+            </form>
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="logout"
+            >
+                {{ t.get('logout', 'Logout') }}
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="container">
+
+        <!-- PAGE HEADER -->
+
+        <section class="header">
+
+            <div class="heart-icon">
+                ❤️
+            </div>
+
+            <h1>
+                {{ t.get(
+                    'heart_prediction',
+                    'Heart Disease Prediction'
+                ) }}
+            </h1>
+
+            <p>
+                {{ t.get(
+                    'heart_subtitle',
+                    'Enter the required health information for heart disease prediction.'
+                ) }}
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             PREDICTION CARD
+        ========================== -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2>
+                    ❤️
+                    {{ t.get(
+                        'patient_health_information',
+                        'Patient Health Information'
+                    ) }}
+                </h2>
+
+                <p>
+                    {{ t.get(
+                        'accurate_information',
+                        'Please enter accurate information for better prediction results.'
+                    ) }}
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('heart') }}"
+            >
+
+                <!-- =========================
+                     BASIC INFORMATION
+                ========================== -->
+
+                <div class="section-title">
+
+                    <div class="section-icon">
+                        👤
+                    </div>
+
+                    {{ t.get(
+                        'basic_information',
+                        'Basic Information'
+                    ) }}
+
+                </div>
+
+
+                <div class="grid">
+
+                    <!-- AGE -->
+
+                    <div class="form-group">
+
+                        <label for="age">
+
+                            {{ t.get('age', 'Age') }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            min="1"
+                            max="120"
+                            step="1"
+                            placeholder="Enter age"
+                            required
+                        >
+
+                        <small>
+                            {{ t.get(
+                                'age_help',
+                                'Age in years'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Range: 1 - 120 years
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- SEX -->
+
+                    <div class="form-group">
+
+                        <label for="sex">
+
+                            {{ t.get('sex', 'Sex') }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select
+                            id="sex"
+                            name="sex"
+                            class="input-select"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                selected
+                                disabled
+                            >
+                                {{ t.get(
+                                    'select_option',
+                                    'Select'
+                                ) }}
+                            </option>
+
+                            <option value="0">
+                                0
+                            </option>
+
+                            <option value="1">
+                                1
+                            </option>
+
+                        </select>
+
+                        <small>
+                            {{ t.get(
+                                'sex_help',
+                                'Dataset encoded value: 0 or 1'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Allowed: 0 or 1
+                            </span>
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     CLINICAL INFORMATION
+                ========================== -->
+
+                <div class="section-title">
+
+                    <div class="section-icon">
+                        🩺
+                    </div>
+
+                    {{ t.get(
+                        'clinical_information',
+                        'Clinical Information'
+                    ) }}
+
+                </div>
+
+
+                <div class="grid">
+
+                    <!-- CHEST PAIN -->
+
+                    <div class="form-group">
+
+                        <label for="cp">
+
+                            {{ t.get(
+                                'chest_pain',
+                                'Chest Pain Type'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select
+                            id="cp"
+                            name="cp"
+                            class="input-select"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                selected
+                                disabled
+                            >
+                                {{ t.get(
+                                    'select_option',
+                                    'Select'
+                                ) }}
+                            </option>
+
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+
+                        </select>
+
+                        <small>
+                            {{ t.get(
+                                'chest_pain_help',
+                                'Chest pain type encoded from 0 to 3'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Range: 0 - 3
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- RESTING BLOOD PRESSURE -->
+
+                    <div class="form-group">
+
+                        <label for="trestbps">
+
+                            {{ t.get(
+                                'resting_bp',
+                                'Resting Blood Pressure'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="trestbps"
+                            name="trestbps"
+                            min="50"
+                            max="250"
+                            step="1"
+                            placeholder="e.g. 120"
+                            required
+                        >
+
+                        <small>
+                            {{ t.get(
+                                'resting_bp_help',
+                                'Resting blood pressure in mm Hg'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Range: 50 - 250 mm Hg
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- CHOLESTEROL -->
+
+                    <div class="form-group">
+
+                        <label for="chol">
+
+                            {{ t.get(
+                                'cholesterol',
+                                'Cholesterol'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="chol"
+                            name="chol"
+                            min="50"
+                            max="700"
+                            step="1"
+                            placeholder="e.g. 200"
+                            required
+                        >
+
+                        <small>
+                            {{ t.get(
+                                'cholesterol_help',
+                                'Serum cholesterol in mg/dl'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Range: 50 - 700 mg/dL
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- FASTING BLOOD SUGAR -->
+
+                    <div class="form-group">
+
+                        <label for="fbs">
+
+                            {{ t.get(
+                                'fasting_blood_sugar',
+                                'Fasting Blood Sugar'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select
+                            id="fbs"
+                            name="fbs"
+                            class="input-select"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                selected
+                                disabled
+                            >
+                                {{ t.get(
+                                    'select_option',
+                                    'Select'
+                                ) }}
+                            </option>
+
+                            <option value="0">
+                                0
+                            </option>
+
+                            <option value="1">
+                                1
+                            </option>
+
+                        </select>
+
+                        <small>
+                            {{ t.get(
+                                'fasting_blood_sugar_help',
+                                'Dataset encoded value: 0 or 1'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Allowed: 0 or 1
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- RESTING ECG -->
+
+                    <div class="form-group">
+
+                        <label for="restecg">
+
+                            {{ t.get(
+                                'resting_ecg',
+                                'Resting ECG'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select
+                            id="restecg"
+                            name="restecg"
+                            class="input-select"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                selected
+                                disabled
+                            >
+                                {{ t.get(
+                                    'select_option',
+                                    'Select'
+                                ) }}
+                            </option>
+
+                            <option value="0">
+                                0
+                            </option>
+
+                            <option value="1">
+                                1
+                            </option>
+
+                            <option value="2">
+                                2
+                            </option>
+
+                        </select>
+
+                        <small>
+                            {{ t.get(
+                                'resting_ecg_help',
+                                'Resting ECG encoded from 0 to 2'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Range: 0 - 2
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- MAX HEART RATE -->
+
+                    <div class="form-group">
+
+                        <label for="thalach">
+
+                            {{ t.get(
+                                'max_heart_rate',
+                                'Maximum Heart Rate'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="thalach"
+                            name="thalach"
+                            min="50"
+                            max="250"
+                            step="1"
+                            placeholder="e.g. 150"
+                            required
+                        >
+
+                        <small>
+                            {{ t.get(
+                                'max_heart_rate_help',
+                                'Maximum heart rate achieved'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Range: 50 - 250 bpm
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- EXERCISE ANGINA -->
+
+                    <div class="form-group">
+
+                        <label for="exang">
+
+                            {{ t.get(
+                                'exercise_angina',
+                                'Exercise-Induced Angina'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select
+                            id="exang"
+                            name="exang"
+                            class="input-select"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                selected
+                                disabled
+                            >
+                                {{ t.get(
+                                    'select_option',
+                                    'Select'
+                                ) }}
+                            </option>
+
+                            <option value="0">
+                                0
+                            </option>
+
+                            <option value="1">
+                                1
+                            </option>
+
+                        </select>
+
+                        <small>
+                            {{ t.get(
+                                'exercise_angina_help',
+                                'Dataset encoded value: 0 or 1'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Allowed: 0 or 1
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- ST DEPRESSION -->
+
+                    <div class="form-group">
+
+                        <label for="oldpeak">
+
+                            {{ t.get(
+                                'st_depression',
+                                'ST Depression'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="oldpeak"
+                            name="oldpeak"
+                            min="0"
+                            max="10"
+                            step="0.01"
+                            placeholder="e.g. 1.0"
+                            required
+                        >
+
+                        <small>
+                            {{ t.get(
+                                'st_depression_help',
+                                'ST depression value'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Range: 0.00 - 10.00
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- SLOPE -->
+
+                    <div class="form-group">
+
+                        <label for="slope">
+
+                            {{ t.get(
+                                'slope',
+                                'Slope'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select
+                            id="slope"
+                            name="slope"
+                            class="input-select"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                selected
+                                disabled
+                            >
+                                {{ t.get(
+                                    'select_option',
+                                    'Select'
+                                ) }}
+                            </option>
+
+                            <option value="0">
+                                0
+                            </option>
+
+                            <option value="1">
+                                1
+                            </option>
+
+                            <option value="2">
+                                2
+                            </option>
+
+                        </select>
+
+                        <small>
+                            {{ t.get(
+                                'slope_help',
+                                'Exercise ST segment slope encoded from 0 to 2'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Range: 0 - 2
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- CA -->
+
+                    <div class="form-group">
+
+                        <label for="ca">
+
+                            {{ t.get(
+                                'ca',
+                                'Number of Major Vessels'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select
+                            id="ca"
+                            name="ca"
+                            class="input-select"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                selected
+                                disabled
+                            >
+                                {{ t.get(
+                                    'select_option',
+                                    'Select'
+                                ) }}
+                            </option>
+
+                            <option value="0">
+                                0
+                            </option>
+
+                            <option value="1">
+                                1
+                            </option>
+
+                            <option value="2">
+                                2
+                            </option>
+
+                            <option value="3">
+                                3
+                            </option>
+
+                            <option value="4">
+                                4
+                            </option>
+
+                        </select>
+
+                        <small>
+                            {{ t.get(
+                                'ca_help',
+                                'Number of major vessels encoded from 0 to 4'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Range: 0 - 4
+                            </span>
+                        </small>
+
+                    </div>
+
+
+                    <!-- THAL -->
+
+                    <div class="form-group">
+
+                        <label for="thal">
+
+                            {{ t.get(
+                                'thal',
+                                'Thalassemia'
+                            ) }}
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select
+                            id="thal"
+                            name="thal"
+                            class="input-select"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                selected
+                                disabled
+                            >
+                                {{ t.get(
+                                    'select_option',
+                                    'Select'
+                                ) }}
+                            </option>
+
+                            <option value="1">
+                                1
+                            </option>
+
+                            <option value="2">
+                                2
+                            </option>
+
+                            <option value="3">
+                                3
+                            </option>
+
+                        </select>
+
+                        <small>
+                            {{ t.get(
+                                'thal_help',
+                                'Dataset encoded value'
+                            ) }}
+
+                            <br>
+
+                            <span class="range">
+                                Allowed: 1 - 3
+                            </span>
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     EXTRA INFORMATION
+                ========================== -->
+
+                <div class="info-box">
+
+                    <strong>
+                        💡
+                        {{ t.get(
+                            'input_information',
+                            'Input Information'
+                        ) }}
+                    </strong>
+
+                    <br>
+
+                    {{ t.get(
+                        'heart_input_info',
+                        'Please enter values within the specified ranges. The encoded values are based on the dataset used to train the machine learning model.'
+                    ) }}
+
+                </div>
+
+
+                <!-- =========================
+                     DISCLAIMER
+                ========================== -->
+
+                <div class="notice">
+
+                    <div class="notice-icon">
+                        ⚠️
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            {{ t.get(
+                                'important',
+                                'Important'
+                            ) }}:
+                        </strong>
+
+                        {{ t.get(
+                            'disclaimer',
+                            'This system provides a machine-learning prediction for educational and informational purposes. It is not a medical diagnosis. Please consult a qualified healthcare professional for medical decisions.'
+                        ) }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     BUTTONS
+                ========================== -->
+
+                <div class="actions">
+
+                    <button
+                        type="submit"
+                        class="predict-button"
+                    >
+                        ❤️
+                        &nbsp;
+
+                        {{ t.get(
+                            'predict_heart',
+                            'Predict Heart Disease'
+                        ) }}
+
+                    </button>
+
+
+                    <a
+                        href="{{ url_for('dashboard') }}"
+                        class="back-button"
+                    >
+                        ←
+                        &nbsp;
+
+                        {{ t.get(
+                            'back_dashboard',
+                            'Back to Dashboard'
+                        ) }}
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        {{ t.get(
+            'app_name',
+            'Multi Disease Prediction System'
+        ) }}
+
+        <br>
+
+        <small>
+
+            {{ t.get(
+                'footer_ml',
+                'Developed using Flask, SQLite and Machine Learning'
+            ) }}
+
+        </small>
+
+    </footer>
+
+</body>
+
+</html>
